@@ -76,15 +76,10 @@
 
 ---
 
-## 5. One-Minute Public Hosting Checklist (For Mandatory Public URLs)
+## 5. Live Public Hosting Status (LIVE & Auto-Deployed!)
 
-All four Phase 1 contests require a live, clean public HTTPS URL pointing to `c:\Users\thswn\Downloads\문학\errata_project\web\`:
-
-1. **Option A — Netlify Drop (Fastest, 30 seconds, Free):**
-   - Go to [app.netlify.com/drop](https://app.netlify.com/drop) and drag the `errata_project/web` folder straight onto the page → instant HTTPS URL (rename site slug to e.g. `errata-for-a-living-man.netlify.app`).
-2. **Option B — GitHub Pages (Best for ELO / Ars Long-Term Archival URL, Free):**
-   - Create a public GitHub repo (e.g. `errata-for-a-living-man`), upload the full contents of `web/` (`index.html`, `styles.css`, `main.js`, `world_rooms.js`, `archive_ui.js`, `data.js`, `audio.js`, `engine/` folder, `favicon.svg`, `og-cover.svg`, `.nojekyll`, `README.md`) to the root of `main`, enable **Settings → Pages → Deploy from branch (`main / root`)** → permanent URL `https://<username>.github.io/errata-for-a-living-man/`.
-3. **Option C — Cloudflare Pages (Free):**
-   - Direct upload of `errata_project/web/` in Cloudflare Dashboard → Workers & Pages → Create → Pages → Upload assets.
+- **Live Contest Submission HTTPS URL:** [https://isaacshon.github.io/errata-for-a-living-man/](https://isaacshon.github.io/errata-for-a-living-man/)
+- **Source Repository & Multi-Device Sync:** [https://github.com/Isaacshon/errata-for-a-living-man](https://github.com/Isaacshon/errata-for-a-living-man)
+- **Automated Deployment:** `.github/workflows/deploy-pages.yml` deploys `web/` automatically on every push to `main` (zero build step, HTTPS enforced).
 
 *(Important: Test the live URL in an incognito window before submitting to NMWP by February 1, 2027 23:59 GMT!)*
