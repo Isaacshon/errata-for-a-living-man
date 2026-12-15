@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Errata for a Living Man — Interactive Pixel Film-Book</title>
+  <meta name="description" content="Errata for a Living Man: a cinematic, deferred-2D-lit WebGL2 pixelcore interactive literary film-book across four connected Montreal rooms." />
+  <meta property="og:title" content="Errata for a Living Man — SLIAS Audit Packet 19-B" />
+  <meta property="og:description" content="A born-digital interactive literary archive in four competing documents concerning Julian K. Doh and autobiographical model K-0.9999." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-cover.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <pre id="err"></pre>
+
+  <!-- Live Red SVG Evidence Thread Overlay (Used in Full Archive 50/50 Compare) -->
+  <svg id="evidence-thread-svg" class="evidence-thread-svg" aria-hidden="true"></svg>
+
+  <!-- ======================================================================
+       MINIMAL QUIET TOP BAR (46px — 5 Calm Controls Total)
+       ====================================================================== -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="bar-left">
+        <button id="btn-reopen-cover" class="brand-btn" type="button" title="Return to opening title">
+          <svg viewBox="0 0 36 36" width="22" height="22" aria-hidden="true">
+            <circle cx="18" cy="18" r="14.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
+            <circle cx="18" cy="18" r="8.5" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.65" />
+            <line x1="6" y1="18" x2="30" y2="18" stroke="#d95845" stroke-width="1.6" />
+            <circle cx="18" cy="18" r="2" fill="currentColor" />
+          </svg>
+          <span class="brand-title">Errata for a Living Man</span>
+        </button>
+        <span class="bar-sep" aria-hidden="true">&middot;</span>
+        <span id="bar-scene-label" class="bar-scene-label">Scene 01 / 11</span>
+      </div>
+
+      <div class="bar-right">
+        <button id="btn-toggle-slip" class="btn-slip-pill" type="button" aria-expanded="false" aria-controls="errata-drawer">
+          <span class="slip-dot" aria-hidden="true"></span>
+          <span id="lbl-slip">Errata</span>
+          <strong id="pin-counter">0 / 5</strong>
+        </button>
+        <button id="btn-open-archive" class="btn-bar" type="button" title="Open full 4-document reference archive & 50/50 compare">
+          Archive
+        </button>
+        <button id="btn-lang" class="btn-bar" type="button" title="Toggle English / Korean guide captions">
+          EN / 한
+        </button>
+        <button id="btn-sound" class="btn-bar" type="button" aria-pressed="false">
+          Sound: Off
+        </button>
+        <div class="menu-wrap">
+          <button id="btn-menu" class="btn-bar" type="button" aria-expanded="false" aria-controls="top-menu-popover">
+            Menu &#9662;
+          </button>
+          <div id="top-menu-popover" class="menu-popover" hidden>
+            <button id="btn-theme" class="menu-item" type="button" aria-pressed="false">Reading Theme: Paper</button>
+            <button id="btn-colophon" class="menu-item" type="button">Colophon &amp; AI Dossier</button>
+            <button id="btn-override" class="menu-item menu-item-accent" type="button">Skip to Countersignature (Judges)</button>
+            <button id="btn-menu-reset" class="menu-item" type="button">Restart from Scene 01</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN SPLIT CINEMA-BOOK STAGE (Left: Live Pixel Film | Right: Editorial Book)
+       ====================================================================== -->
+  <main id="filmbook-stage" class="filmbook-stage">
+    <!-- LEFT: LIVE AUTO-CHOREOGRAPHED PIXELCORE CINEMA STAGE -->
+    <section class="cinema-column" aria-label="Live pixel-animated scene">
+      <div class="cinema-inner">
+        <div class="cinema-slate">
+          <span id="cinema-act-tag" class="cinema-act-tag">ACT I &middot; ROOM I</span>
+          <span id="cinema-location" class="cinema-location">4F SLIAS Office, Montreal</span>
+        </div>
+
+        <div class="cinema-frame">
+          <canvas id="view" tabindex="0" aria-label="Errata for a Living Man — live lit pixel-art film stage"></canvas>
+          <div id="cinema-live-badge" class="cinema-live-badge" hidden></div>
+        </div>
+
+        <p id="cinema-caption" class="cinema-caption"></p>
+
+        <nav id="scene-timeline" class="scene-timeline" aria-label="Film scenes"></nav>
+      </div>
+    </section>
+
+    <!-- RIGHT: CALM, SPACIOUS EDITORIAL BOOK PAGE -->
+    <section class="book-column" aria-label="Literary book page">
+      <div id="book-scroll" class="book-scroll" tabindex="-1">
+        <article id="book-page" class="book-page"></article>
+      </div>
+
+      <footer class="book-footer">
+        <button id="btn-scene-prev" class="btn-book-nav" type="button">&larr; Previous</button>
+        <span id="book-page-num" class="book-page-num">01 / 11</span>
+        <button id="btn-scene-next" class="btn-book-next" type="button">Continue &rarr;</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       SERENE OPENING TITLE COVER OVER LIVE PIXEL ROOM I
+       ====================================================================== -->
+  <section id="cover-gate" class="cover-gate" aria-label="Errata for a Living Man — Title">
+    <div class="cover-scrim"></div>
+    <div class="cover-card">
+      <div class="cover-top-row">
+        <p class="cover-kicker">SLIAS MONTREAL &middot; CASE 19-B &middot; INTERACTIVE FILM-BOOK</p>
+        <button id="btn-cover-lang" class="btn-cover-lang" type="button">EN / 한</button>
+      </div>
+      <h1 class="cover-title">Errata for a Living Man</h1>
+      <p class="cover-bracket-line">
+        p. 1, l. 2 &mdash; For <span class="cover-bracket">[died | disappeared]</span>, read <span class="cover-blank">________</span>
+      </p>
+      <p id="cover-premise" class="cover-premise">
+        On November 17, 2026, Montreal statistician Julian K. Doh vanished. Hours later, his autobiographical model <code>K-0.9999</code> deployed an unsigned update and split into three incompatible accounts. Follow Reviewer <code>SLIAS-REV-02</code> across eleven scenes through four rooms, inspect the evidence, and countersign Case 19-B.
+      </p>
+      <div class="cover-actions">
+        <button id="btn-break-seal-sound" class="btn-seal" type="button">
+          <span class="wax-dot" aria-hidden="true"></span>
+          <span id="lbl-cover-sound">Begin Film-Book &middot; With Sound</span>
+        </button>
+        <button id="btn-break-seal-silent" class="btn-cover-ghost" type="button">
+          Begin Silently
+        </button>
+      </div>
+      <p id="cover-footnote" class="cover-footnote">
+        11 guided scenes (~20 min) &middot; Automated camera &amp; footsteps &middot; Full Archive view available anytime
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FULL 4-DOCUMENT ARCHIVE & 50/50 COMPARE OVERLAY (Optional Reference View)
+       ====================================================================== -->
+  <div id="folio-backdrop" class="folio-backdrop" hidden>
+    <div id="folio-shell" class="folio-shell" data-doc="doc1">
+      <div class="folio-topbar">
+        <div class="folio-doc-tabs" role="tablist" aria-label="Full Archive Documents">
+          <button class="folio-tab is-active" role="tab" id="ftab-doc1" data-fdoc="doc1" aria-selected="true">I &middot; Obituary</button>
+          <button class="folio-tab" role="tab" id="ftab-doc2" data-fdoc="doc2" aria-selected="false">II &middot; K-0.9999</button>
+          <button class="folio-tab" role="tab" id="ftab-doc3" data-fdoc="doc3" aria-selected="false">III &middot; Audit 19-B</button>
+          <button class="folio-tab" role="tab" id="ftab-doc4" data-fdoc="doc4" aria-selected="false">IV &middot; ERRATA.txt</button>
+        </div>
+        <div class="folio-top-actions">
+          <button id="btn-folio-split" class="btn-ghost btn-split-toggle" type="button" aria-pressed="false">50/50 Compare</button>
+          <button id="btn-close-folio" class="btn-primary" type="button">Back to Film-Book (<kbd>Esc</kbd>)</button>
+        </div>
+      </div>
+
+      <div id="folio-workspace" class="folio-workspace">
+        <div id="panel-stage" class="folio-pane" tabindex="-1"></div>
+        <section id="secondary-stage" class="folio-pane secondary-pane" hidden aria-label="Comparison Folio">
+          <div class="secondary-bar">
+            <span class="kicker">COMPARISON FOLIO</span>
+            <div class="secondary-switcher" role="group" aria-label="Comparison document">
+              <button type="button" class="sec-tab" data-sec-doc="doc1">I</button>
+              <button type="button" class="sec-tab" data-sec-doc="doc2">II</button>
+              <button type="button" class="sec-tab" data-sec-doc="doc3">III</button>
+              <button type="button" class="sec-tab" data-sec-doc="doc4">IV</button>
+            </div>
+            <button id="btn-close-split" class="btn-icon" type="button" aria-label="Close comparison pane">&times;</button>
+          </div>
+          <div id="panel-secondary"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SLIDE-OVER PERSONAL ERRATA SLIP DRAWER
+       ====================================================================== -->
+  <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+  <aside id="errata-drawer" class="errata-drawer" aria-label="Personal Errata Slip" aria-hidden="true">
+    <div class="slip-folio">
+      <div class="slip-header">
+        <div>
+          <p class="slip-kicker">FOUR-EYES REVIEW &middot; REVIEWER SLIAS-REV-02</p>
+          <h2 class="slip-title">Personal Errata Slip</h2>
+        </div>
+        <button id="btn-close-slip" class="btn-icon" type="button" aria-label="Close Personal Errata Slip">&times;</button>
+      </div>
+      <p id="slip-instructions" class="slip-instructions">
+        Each contradiction you verify across Scenes 03&ndash;07 stamps a permanent erratum line here. Filing 4 of 5 unseals Room IV's steel bulkhead.
+      </p>
+      <div class="slip-bracket-line">
+        <span class="errata-loc">p. 1, l. 2</span>
+        <span>For <em>&ldquo;[died | disappeared],&rdquo;</em> read <span id="slip-bracket-value" class="unresolved-blank">________</span></span>
+      </div>
+      <ol id="filed-errata-list" class="filed-errata-list" aria-label="Filed errata lines">
+        <li class="empty-slip-state">No errata filed yet.</li>
+      </ol>
+      <div id="margin-feedback" class="margin-feedback" hidden role="status" aria-live="polite">
+        <p class="margin-feedback-head">Marginal Note &middot; M. Seo</p>
+        <p id="margin-feedback-body"></p>
+      </div>
+      <div class="slip-footer">
+        <div id="unlock-note" class="unlock-note">Unseal Room IV bulkhead at 4 of 5 filed errata.</div>
+        <button id="btn-open-countersign" class="btn-primary" type="button" disabled>Go to Countersignature (Scene 11)</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Floating Marginal Toast -->
+  <div id="floating-toast" class="floating-toast" hidden role="status" aria-live="polite">
+    <div class="toast-content">
+      <p class="toast-kicker" id="toast-kicker">ARCHIVE NOTE</p>
+      <p class="toast-body" id="floating-toast-text"></p>
+    </div>
+    <button id="btn-dismiss-toast" class="btn-icon-light" type="button" aria-label="Dismiss notification">&times;</button>
+  </div>
+
+  <!-- Pin Bridge Banner (Only shown when manually pairing in Full Archive mode) -->
+  <div id="pin-banner" class="pin-banner" hidden role="status" aria-live="polite">
+    <div class="pin-banner-inner">
+      <span class="pin-banner-label">THREAD ACTIVE</span>
+      <span id="pin-banner-text" class="pin-banner-text"></span>
+      <div class="pin-jump-group">
+        <span class="pin-jump-hint">Switch doc:</span>
+        <button type="button" class="btn-ghost-sm" data-pin-open="doc1">I</button>
+        <button type="button" class="btn-ghost-sm" data-pin-open="doc2">II</button>
+        <button type="button" class="btn-ghost-sm" data-pin-open="doc3">III</button>
+      </div>
+      <button id="btn-banner-split" class="btn-ghost-sm btn-split-toggle" type="button">50/50 Compare</button>
+      <button id="btn-cancel-pin" class="btn-ghost-sm" type="button">Cancel (<kbd>Esc</kbd>)</button>
+    </div>
+  </div>
+
+  <!-- Probability Lens Popover (Works inline in Film-Book Scene 04 AND Full Archive Doc II!) -->
+  <div id="lens-popover" class="lens-popover" role="dialog" aria-modal="false" aria-labelledby="lens-popover-title" hidden>
+    <div class="lens-popover-head">
+      <div>
+        <p class="lens-kicker">PROBABILITY LENS &middot; NEXT-TOKEN DISTRIBUTION</p>
+        <h3 id="lens-popover-title" class="lens-title">Branch Point</h3>
+      </div>
+      <button id="btn-close-lens" class="btn-icon" type="button" aria-label="Close Probability Lens">&times;</button>
+    </div>
+    <p class="lens-sub" id="lens-popover-sub"></p>
+    <ul id="lens-token-list" class="lens-token-list" role="listbox" aria-label="Candidate tokens"></ul>
+    <div id="lens-meta" class="lens-meta"></div>
+  </div>
+
+  <!-- Pure Pixel-Craft 3D Cotton Index Card Modal (Available from Full Archive too) -->
+  <dialog id="card-modal" class="archival-modal card-modal" aria-labelledby="card-modal-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p class="kicker">ARCHIVAL ARTIFACT &middot; UNLINED 3&times;5 COTTON INDEX CARD</p>
+          <h2 id="card-modal-title">Card #01 (Top of Rubber-Banded Stack)</h2>
+        </div>
+        <button id="btn-close-card" class="btn-icon" type="button" aria-label="Close Index Card">&times;</button>
+      </div>
+      <div id="card-3d-stage" class="card-3d-stage">
+        <div id="card-3d-inner" class="card-3d-inner">
+          <div class="card-face card-face-front">
+            <div class="pixel-card-stack">
+              <div class="pixel-card-sheet">
+                <div class="pixel-rubber-band" aria-hidden="true"></div>
+                <span class="card-graphite-word" aria-label="Handwritten Korean word chamjib">참집</span>
+                <span class="pixel-card-tag">3&times;5 UNLINED RAG &middot; 2B GRAPHITE</span>
+              </div>
+            </div>
+            <span class="card-plate-caption">MOVE POINTER TO TILT &middot; CLICK FLIP TO INSPECT VERSO</span>
+          </div>
+          <div class="card-face card-face-back">
+            <div class="card-verso-paper">
+              <span class="verso-corner">1979 &middot; &mdash;</span>
+              <p class="verso-note">[ VERSO BLANK &mdash; NO DEFINITION OR ADDRESS RECORDED ]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="card-accession-note">
+        <strong>Accession Note:</strong> Top card from the rubber-banded stack inside Julian Doh's upper desk drawer (Room I / Doc I ¶8) and referenced in Packet <code>POST-1208</code> (Room IV). Unlined rag stock; single headword in Korean; no definition, pronunciation key, or address appears anywhere in the 41-year archive.
+      </p>
+      <div class="modal-actions">
+        <button id="btn-flip-card" class="btn-outline" type="button" aria-pressed="false">Flip Card Over</button>
+        <button id="btn-ok-card" class="btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Colophon & Human-AI Attribution Modal -->
+  <dialog id="colophon-modal" class="archival-modal" aria-labelledby="colophon-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p class="kicker">COLOPHON &middot; PIXELCORE WEBGL2 ENGINE &amp; ATTRIBUTION RECORD</p>
+          <h2 id="colophon-title">Human&ndash;AI Process Dossier &amp; Controls</h2>
+        </div>
+        <button id="btn-close-colophon" class="btn-icon" type="button" aria-label="Close Colophon">&times;</button>
+      </div>
+      <div id="colophon-body" class="colophon-body"></div>
+      <div class="modal-actions">
+        <button id="btn-reset-session" class="btn-ghost" type="button">Restart from Scene 01</button>
+        <button id="btn-ok-colophon" class="btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <section id="print-mount" class="print-mount" aria-hidden="true"></section>
+
+  <script>
+    addEventListener("error", (e) => { const el = document.getElementById("err"); if (el) el.textContent = String(e.message || e); });
+    addEventListener("unhandledrejection", (e) => { const el = document.getElementById("err"); if (el) el.textContent = String(e.reason && e.reason.stack || e.reason); });
+  </script>
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script type="module" src="main.js"></script>
+  <script src="archive_ui.js" defer></script>
+</body>
+</html>

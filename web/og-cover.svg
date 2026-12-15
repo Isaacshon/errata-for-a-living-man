@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Inspired by ref_03 (dark sky field, thin geometric circles) & ref_14 (monochrome archival restraint) -->
+  <rect width="1200" height="630" fill="#0e1014"/>
+  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="#2d333f" stroke-width="1"/>
+  <!-- Corner printer registration marks -->
+  <g stroke="#6c7380" stroke-width="1">
+    <line x1="22" y1="34" x2="46" y2="34"/><line x1="34" y1="22" x2="34" y2="46"/>
+    <line x1="1154" y1="34" x2="1178" y2="34"/><line x1="1166" y1="22" x2="1166" y2="46"/>
+    <line x1="22" y1="596" x2="46" y2="596"/><line x1="34" y1="584" x2="34" y2="608"/>
+    <line x1="1154" y1="596" x2="1178" y2="596"/><line x1="1166" y1="584" x2="1166" y2="608"/>
+  </g>
+  <!-- Subtle concentric statistical circles -->
+  <g fill="none" stroke="#e8e4da">
+    <circle cx="885" cy="315" r="215" stroke-width="0.9" opacity="0.26"/>
+    <circle cx="885" cy="315" r="152" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.34"/>
+    <circle cx="885" cy="315" r="88" stroke-width="1" opacity="0.48"/>
+  </g>
+  <!-- Tri-modal fork nodes (A, B, C with C highlighted) -->
+  <circle cx="885" cy="227" r="5" fill="#7eb2dd"/>
+  <circle cx="809" cy="359" r="5" fill="#7eb2dd"/>
+  <circle cx="961" cy="359" r="6.5" fill="#e05a47"/>
+  <!-- Vermilion erratum strike line -->
+  <line x1="720" y1="315" x2="1050" y2="315" stroke="#e05a47" stroke-width="1.6" opacity="0.85"/>
+  <!-- Left Archival Typography -->
+  <text x="92" y="132" font-family="Consolas, monospace" font-size="15" letter-spacing="2.6" fill="#9a968c">SLIAS ARCHIVE · CASE SLIAS-AUD-2026-19B</text>
+  <text x="92" y="256" font-family="Georgia, serif" font-size="68" fill="#e8e4da">Errata for a</text>
+  <text x="92" y="336" font-family="Georgia, serif" font-size="68" fill="#e8e4da">Living Man</text>
+  <text x="92" y="396" font-family="Consolas, monospace" font-size="18" fill="#e05a47">For [died | disappeared], read ________</text>
+  <line x1="92" y1="444" x2="590" y2="444" stroke="#2d333f" stroke-width="1"/>
+  <text x="92" y="484" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#b4b0a6">A born-digital interactive literary archive in four documents.</text>
+  <text x="92" y="524" font-family="Consolas, monospace" font-size="14" fill="#8f8c82">K-0.9999 (v4.2, UNSIGNED) · H_sem = 1.58496 bits · Residual = 0.00010</text>
+</svg>
