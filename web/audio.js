@@ -117,15 +117,15 @@ window.ArchiveAudio = (function () {
     stopAll: stopRoomTone,
     playFootstep(roomId) {
       if (roomId === "doc2") {
-        // Damp concrete vault tap
-        playNoiseBurst({ freq: 950, sweepTo: 320, q: 1.8, duration: 0.055, volume: 0.028 });
-        playTone({ freq: 140, endFreq: 68, duration: 0.05, volume: 0.018, wave: "triangle" });
+        // Salted winter snow & wet Montreal asphalt step
+        playNoiseBurst({ freq: 2400, sweepTo: 1100, q: 0.9, duration: 0.068, volume: 0.032 });
+        playTone({ freq: 115, endFreq: 62, duration: 0.045, volume: 0.015, wave: "triangle" });
       } else if (roomId === "doc3") {
-        // Crisp slate tile step
-        playNoiseBurst({ freq: 2100, sweepTo: 900, q: 2.0, duration: 0.04, volume: 0.024 });
+        // Warm care-residence corridor tile step
+        playNoiseBurst({ freq: 1850, sweepTo: 820, q: 1.8, duration: 0.042, volume: 0.022 });
       } else if (roomId === "doc4") {
-        // Quiet linoleum step
-        playNoiseBurst({ freq: 1300, sweepTo: 600, q: 1.4, duration: 0.042, volume: 0.018 });
+        // Sunlit wood floor & snowy porch step
+        playNoiseBurst({ freq: 1600, sweepTo: 720, q: 1.1, duration: 0.052, volume: 0.022 });
       } else {
         // Warm oak floorboard thud
         playTone({ freq: 120, endFreq: 58, duration: 0.06, volume: 0.022, wave: "triangle" });

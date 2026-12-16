@@ -22,10 +22,12 @@ This file is automatically read by Antigravity (Desktop App, CLI, IDE, and Remot
 3. **UX Direction ("Interactive Pixel Film-Book"):**
    - **Left 52%:** Unobstructed 16:9 live deferred-2D-lit pixel cinema stage with auto-choreographed Reviewer `SLIAS-REV-02` movement (`main.js` `choreographScene`), movie subtitle caption, and 11-dot scene timeline.
    - **Right 48%:** Calm, high-legibility printed editorial book page (`Paper` default / `Dark` toggle in `Menu`), 11 guided linear scenes, one clear tactile interaction per scene, `EN / 한` toggle for captions/guides (keeping the 4 literary manuscripts verbatim in English), plus full 4-document `Archive` & `50/50 Compare` reference view.
-4. **Stage 2 Literary & Mathematical Locks (NEVER Break):**
-   - Exact 4 competing documents verbatim in `web/data.js`, 5 contradiction pins / 14 bidirectional routes (`PIN-01`..`PIN-05`), 18 Probability Lens tokens (`sum <= 1.0000`), Exhibits A–E (Exhibit D gated on `PIN-05`), 4-way Countersignature (`doh`, `seo`, `model`, `undetermined`), printable & strict W3C XML 1.0 `.svg` Personal Errata Slip.
+4. **Literary & Mathematical Locks ("THE KETTLE" Four-Zone Montreal Edition — NEVER Break):**
+   - Protagonists: **Isaac Kwang-su Doh** (54) & **Hana Doh** (59, former lexicographer with svPPA). Four contrasting Montreal zones (`4F SLIAS Office → Open -9°C Rue Saint-Laurent → Résidence Saint-Viateur Courtyard → Room 4E & Snowy Duplex Porch`) with live multi-character dialogue scenes (Desmond, Deschamps, Mina Seo, Director Sylvie Tremblay, Isaac, Hana).
+   - 5 escalating contradiction pins (`PIN-01`..`PIN-05`; `Exhibit D` + Mina's liaison confession gated on `PIN-04`, unlocking Room 4E at 4/5; `PIN-05` Sheet 8 vs. Exhibit G inside Scene 09), unlabelled shrinking Montreal radius circle (`11.4 → 7.8 → 4.9 → 2.6 → SPVM 1.8 → 1.4 km`), 18 Probability Lens tokens (`sum <= 1.0000`, `L2-02` `I → she` reveals Seollal 1999 tteokguk joke only), exact `cl100k_base` 13-token `--annotate` crontab-purge gap (`version: v4.1` header = 13 tokens; `"She said the word first. I did not ask her twice."` = 13 tokens), interactive Sheet 10 (`"She can [not] choose."`, zero-gloss OCR note referencing `SB-2023-0417, line 2` + Dec 3 M. Seo visit), 4 cold bureaucratic endings (`doh`, `undetermined`, `seo`, `model`) omitting Hana from official radios with free-text Hana stamped `NOT FILED — SUBJECT UNDER CAPACITY REVIEW` on both HTML & W3C XML 1.0 `.svg` slips.
+   - **Zero spoilers in left-pane captions/UI** (stage directions & atmosphere only).
    - **Banned phrases (0 allowed anywhere in prose, UI, or captions):** `devastating`, `haunting`, `luminous`, `crystalline`, `tapestry`, `testament`, `delve`, `liminal`, `palimpsest`, `something like grief`, `a kind of`.
-   - **Zero anthropomorphism** of `K-0.9999` (no sentient self-patching; purely `adapt.timer` + `muse.py` + `require_signature: false` + 13-token gap).
+   - **Zero anthropomorphism** of `K-0.9999` and **zero CS jargon inside Doc IV**.
    - **Never define, translate, or gloss `chamjib / 참집`** anywhere in prose, notes, or UI.
    - **No living-author style imitation prompts.**
 
