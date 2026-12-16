@@ -93,6 +93,8 @@ const worldState = {
   desiredFacing: /** @type {number|null} */ (null),
   camOffsetX: 0,
   camOffsetCurrent: 0,
+  scrollCamX: /** @type {number|null} */ (null),
+  scrollCamCurrent: 0,
   activeCue: /** @type {{ x: number, y: number, speaker: string, text: string, actionPropId?: string|null } | null} */ (null),
   gatePropId: /** @type {string|null} */ (null),
   pendingInteractId: /** @type {string|null} */ (null),
@@ -827,19 +829,33 @@ function createSim(app) {
       ps.update(dt, sim.col, wind.sample);
 
       worldState.camOffsetCurrent += (worldState.camOffsetX - worldState.camOffsetCurrent) * 0.06;
-      const activeRm = getRoomForX(ctl.anim.x);
-      let desiredFocusX = ctl.body.x + worldState.camOffsetCurrent;
-      if (worldState.cinemaMode) {
-        const roomCenter = activeRm.x0 + VIEW_W * 0.5;
-        desiredFocusX = roomCenter + (desiredFocusX - roomCenter) * 0.24 + worldState.mouseLookCurrent * 12;
+      const maxCamX = isRoom4Open() ? WORLD_W - VIEW_W : 1920 - VIEW_W;
+      if (worldState.scrollCamX !== null) {
+        const targetCam = Math.max(0, Math.min(maxCamX, worldState.scrollCamX + worldState.mouseLookCurrent * 10));
+        worldState.scrollCamCurrent += (targetCam - worldState.scrollCamCurrent) * 0.11;
+        const focusProxy = {
+          x: worldState.scrollCamCurrent + VIEW_W * 0.5,
+          y: ctl.body.y - 24,
+          w: ctl.body.w,
+          h: ctl.body.h,
+        };
+        cam.update(dt, focusProxy);
+        cam.x = worldState.scrollCamCurrent;
+      } else {
+        const activeRm = getRoomForX(ctl.anim.x);
+        let desiredFocusX = ctl.body.x + worldState.camOffsetCurrent;
+        if (worldState.cinemaMode) {
+          const roomCenter = activeRm.x0 + VIEW_W * 0.5;
+          desiredFocusX = roomCenter + (desiredFocusX - roomCenter) * 0.24 + worldState.mouseLookCurrent * 12;
+        }
+        const focusProxy = {
+          x: Math.max(VIEW_W * 0.5, Math.min(WORLD_W - VIEW_W * 0.5, desiredFocusX)),
+          y: ctl.body.y - 24,
+          w: ctl.body.w,
+          h: ctl.body.h,
+        };
+        cam.update(dt, focusProxy);
       }
-      const focusProxy = {
-        x: Math.max(VIEW_W * 0.5, Math.min(WORLD_W - VIEW_W * 0.5, desiredFocusX)),
-        y: ctl.body.y - 24,
-        w: ctl.body.w,
-        h: ctl.body.h,
-      };
-      cam.update(dt, focusProxy);
 
       const rm = getRoomForX(ctl.anim.x);
       if (rm.id !== worldState.currentRoomId) {
@@ -859,6 +875,17 @@ function createSim(app) {
   return sim;
 }
 
+function getCoverMetrics(rect) {
+  const scale = Math.max(rect.width / VIEW_W, rect.height / VIEW_H);
+  const drawW = VIEW_W * scale;
+  const drawH = VIEW_H * scale;
+  return {
+    scale,
+    offX: (rect.width - drawW) * 0.5,
+    offY: (rect.height - drawH) * 0.5,
+  };
+}
+
 function syncDomCueOverlay(camX, camY) {
   const layer = typeof document !== 'undefined' ? document.getElementById('stage-cue-layer') : null;
   if (!layer) return;
@@ -867,18 +894,23 @@ function syncDomCueOverlay(camX, camY) {
     if (!layer.hidden) layer.hidden = true;
     return;
   }
-  const sx = ((cue.x - camX) / VIEW_W) * 100;
-  const sy = ((cue.y - camY) / VIEW_H) * 100;
-  if (sx < -6 || sx > 106) {
+  const cEl = typeof document !== 'undefined' ? document.getElementById('view') : null;
+  const rect = cEl ? cEl.getBoundingClientRect() : null;
+  if (!rect || !rect.width || !rect.height) return;
+  const { scale, offX, offY } = getCoverMetrics(rect);
+  const sxPx = offX + (cue.x - camX) * scale;
+  const syPx = offY + (cue.y - camY) * scale;
+  if (sxPx < -120 || sxPx > rect.width + 120) {
     if (!layer.hidden) layer.hidden = true;
     return;
   }
   const bubble = layer.firstElementChild;
   if (bubble instanceof HTMLElement) {
-    const clampedX = Math.max(18, Math.min(80, sx));
-    const clampedY = Math.max(24, Math.min(84, sy));
-    bubble.style.left = clampedX.toFixed(2) + '%';
-    bubble.style.top = clampedY.toFixed(2) + '%';
+    const padX = Math.min(170, rect.width * 0.22);
+    const clampedX = Math.max(padX, Math.min(rect.width - padX, sxPx));
+    const clampedY = Math.max(118, Math.min(rect.height - 64, syPx));
+    bubble.style.left = clampedX.toFixed(1) + 'px';
+    bubble.style.top = clampedY.toFixed(1) + 'px';
   }
   if (layer.hidden) layer.hidden = false;
 }
@@ -1373,8 +1405,9 @@ function clientToWorld(clientX, clientY) {
   if (!canvas || !activeSim) return null;
   const r = canvas.getBoundingClientRect();
   if (!r.width || !r.height) return null;
-  const vx = ((clientX - r.left) / r.width) * VIEW_W;
-  const vy = ((clientY - r.top) / r.height) * VIEW_H;
+  const { scale, offX, offY } = getCoverMetrics(r);
+  const vx = (clientX - r.left - offX) / scale;
+  const vy = (clientY - r.top - offY) / scale;
   if (vx < 0 || vx > VIEW_W || vy < 0 || vy > VIEW_H) return null;
   return {
     vx, vy,
@@ -1382,6 +1415,13 @@ function clientToWorld(clientX, clientY) {
     wx: vx + activeSim.cam.x,
     wy: vy + activeSim.cam.y,
   };
+}
+
+function isUiSurfaceTarget(target) {
+  if (!(target instanceof Element)) return false;
+  return Boolean(target.closest(
+    '.story-card, .act-gate-card, .top-bar, .scrolly-rail, .stage-cue-bubble, .errata-drawer, .folio-backdrop, .lens-popover, .cover-hero-card, .floating-toast, .pin-banner, dialog, button, a, input, label'
+  ));
 }
 
 function hitTestProp(wx, wy) {
@@ -1399,27 +1439,21 @@ function hitTestProp(wx, wy) {
 }
 
 if (canvas) {
-  canvas.addEventListener('mousemove', (e) => {
-    if (worldState.modalOpen || worldState.coverOpen) {
+  window.addEventListener('mousemove', (e) => {
+    if (worldState.modalOpen || worldState.coverOpen || isUiSurfaceTarget(e.target)) {
       worldState.hoveredPropId = null;
-      worldState.mouseLookX = 0;
-      canvas.style.cursor = 'default';
+      document.body.style.cursor = '';
       return;
     }
     const pt = clientToWorld(e.clientX, e.clientY);
-    if (!pt) { worldState.hoveredPropId = null; worldState.mouseLookX = 0; canvas.style.cursor = 'default'; return; }
+    if (!pt) { worldState.hoveredPropId = null; worldState.mouseLookX = 0; document.body.style.cursor = ''; return; }
     worldState.mouseLookX = pt.nx;
     const hit = hitTestProp(pt.wx, pt.wy);
     worldState.hoveredPropId = hit ? hit.id : null;
-    canvas.style.cursor = hit ? 'pointer' : 'crosshair';
+    document.body.style.cursor = hit ? 'pointer' : '';
   });
-  canvas.addEventListener('mouseleave', () => {
-    worldState.hoveredPropId = null;
-    worldState.mouseLookX = 0;
-    canvas.style.cursor = 'default';
-  });
-  canvas.addEventListener('click', (e) => {
-    if (worldState.modalOpen || worldState.coverOpen || !activeSim) return;
+  window.addEventListener('click', (e) => {
+    if (worldState.modalOpen || worldState.coverOpen || !activeSim || isUiSurfaceTarget(e.target)) return;
     const pt = clientToWorld(e.clientX, e.clientY);
     if (!pt) return;
     const hit = hitTestProp(pt.wx, pt.wy);
@@ -1447,6 +1481,20 @@ if (canvas) {
   setGoalProp(propId) { worldState.goalPropId = propId || null; },
   setSpotlight(propId) { worldState.spotlightPropId = propId || null; },
   setGateProp(propId) { worldState.gatePropId = propId || null; },
+  getCamX() { return activeSim ? Math.round(activeSim.cam.x) : 0; },
+  setScrollCamera(camX, instant = false) {
+    if (camX === null || camX === undefined) {
+      worldState.scrollCamX = null;
+      return;
+    }
+    const maxCamX = isRoom4Open() ? WORLD_W - VIEW_W : 1920 - VIEW_W;
+    const clamped = Math.max(0, Math.min(maxCamX, Number(camX) || 0));
+    worldState.scrollCamX = clamped;
+    if (instant) {
+      worldState.scrollCamCurrent = clamped;
+      if (activeSim) activeSim.cam.x = clamped;
+    }
+  },
   setCue(cue) {
     worldState.activeCue = cue || null;
     if (activeSim) syncDomCueOverlay(activeSim.cam.x, activeSim.cam.y);

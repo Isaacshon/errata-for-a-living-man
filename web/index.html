@@ -23,7 +23,7 @@
   <svg id="evidence-thread-svg" class="evidence-thread-svg" aria-hidden="true"></svg>
 
   <!-- ======================================================================
-       MINIMAL QUIET TOP BAR (46px — 5 Calm Controls Total)
+       MINIMAL FLOATING GLASS TOP BAR (48px — NYT / The Boat Scrollytelling)
        ====================================================================== -->
   <header class="top-bar" role="banner">
     <div class="top-bar-inner">
@@ -38,10 +38,23 @@
           <span class="brand-title">Errata for a Living Man</span>
         </button>
         <span class="bar-sep" aria-hidden="true">&middot;</span>
-        <span id="bar-scene-label" class="bar-scene-label">Beat 01 / 22</span>
+        <span id="cinema-act-tag" class="cinema-act-tag">ACT I</span>
+        <span class="bar-sep bar-loc-sep" aria-hidden="true">&middot;</span>
+        <span id="cinema-location" class="cinema-location">4F SLIAS Office</span>
+        <span id="spvm-circle-chip" class="spvm-circle-chip" title="Montreal coordinate contour">
+          <svg id="spvm-radar-svg" viewBox="0 0 44 24" width="38" height="20" aria-hidden="true">
+            <line x1="2" y1="12" x2="42" y2="12" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
+            <line x1="22" y1="2" x2="22" y2="22" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
+            <circle cx="22" cy="12" r="10.5" fill="none" stroke="rgba(160,178,198,0.18)" stroke-width="0.6" />
+            <circle id="spvm-radius-ring" cx="22" cy="12" r="10.5" fill="rgba(217,88,69,0.12)" stroke="#e6604c" stroke-width="1.2" stroke-dasharray="2 1.5" />
+            <circle cx="22" cy="12" r="1.4" fill="#e6604c" />
+          </svg>
+          <strong id="tel-state">11.4 km</strong>
+        </span>
       </div>
 
       <div class="bar-right">
+        <span id="bar-scene-label" class="bar-scene-label">01 / 22</span>
         <button id="btn-toggle-slip" class="btn-slip-pill" type="button" aria-expanded="false" aria-controls="errata-drawer">
           <span class="slip-dot" aria-hidden="true"></span>
           <span id="lbl-slip">Errata</span>
@@ -50,7 +63,7 @@
         <button id="btn-open-archive" class="btn-bar" type="button" title="Open full 4-document reference archive & 50/50 compare">
           Archive
         </button>
-        <button id="btn-lang" class="btn-bar" type="button" title="Toggle English / Korean guide captions">
+        <button id="btn-lang" class="btn-bar" type="button" title="Toggle English / Korean reading mode">
           EN / 한
         </button>
         <button id="btn-sound" class="btn-bar" type="button" aria-pressed="false">
@@ -69,66 +82,34 @@
         </div>
       </div>
     </div>
+    <div class="top-progress-track" aria-hidden="true">
+      <div id="cinema-scroll-fill" class="cinema-scroll-fill"></div>
+    </div>
   </header>
 
   <!-- ======================================================================
-       UNIFIED LIVING CINEMA-BOOK STAGE (Top: Full-Width Pixel World | Bottom: Beat Deck)
+       100vw x 100vh FIXED EDGE-TO-EDGE MONTREAL PIXEL BACKDROP
        ====================================================================== -->
-  <main id="filmbook-stage" class="filmbook-stage">
-    <!-- TOP: FULL-WIDTH LIVING MONTREAL PIXEL CINEMA STAGE -->
-    <section class="cinema-column" aria-label="Live pixel-animated Montreal cinema stage">
-      <div class="cinema-inner">
-        <div class="cinema-slate">
-          <div class="slate-left">
-            <span id="cinema-act-tag" class="cinema-act-tag">ACT I &middot; ZONE I</span>
-            <span class="slate-dot" aria-hidden="true">&middot;</span>
-            <span id="cinema-location" class="cinema-location">4F SLIAS Office, Montreal</span>
-          </div>
-          <div class="slate-right">
-            <span class="tel-item"><span class="tel-k">MONTREAL</span> <strong id="tel-calib">&minus;9&deg;C</strong></span>
-            <span id="spvm-circle-chip" class="spvm-circle-chip" title="Montreal coordinate contour">
-              <svg id="spvm-radar-svg" viewBox="0 0 44 24" width="40" height="22" aria-hidden="true">
-                <line x1="2" y1="12" x2="42" y2="12" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
-                <line x1="22" y1="2" x2="22" y2="22" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
-                <circle cx="22" cy="12" r="10.5" fill="none" stroke="rgba(160,178,198,0.18)" stroke-width="0.6" />
-                <circle id="spvm-radius-ring" cx="22" cy="12" r="10.5" fill="rgba(217,88,69,0.12)" stroke="#e6604c" stroke-width="1.2" stroke-dasharray="2 1.5" />
-                <circle cx="22" cy="12" r="1.4" fill="#e6604c" />
-              </svg>
-              <strong id="tel-state">11.4 km</strong>
-            </span>
-          </div>
-        </div>
+  <div id="world-backdrop" class="world-backdrop" aria-hidden="false">
+    <canvas id="view" tabindex="0" aria-label="Errata for a Living Man — live lit pixel-art Montreal world"></canvas>
+    <div class="world-vignette" aria-hidden="true"></div>
+    <div id="cinema-live-badge" class="cinema-live-badge" hidden></div>
+    <div id="stage-cue-layer" class="stage-cue-layer" hidden>
+      <button id="stage-cue-bubble" class="stage-cue-bubble" type="button"></button>
+    </div>
+    <div id="scroll-cue-hint" class="scroll-cue-hint" hidden>
+      <span id="scroll-cue-text">Scroll down to walk through Montreal</span>
+      <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+    </div>
+  </div>
 
-        <div class="cinema-frame">
-          <canvas id="view" tabindex="0" aria-label="Errata for a Living Man — live lit pixel-art Montreal stage"></canvas>
-          <div id="cinema-live-badge" class="cinema-live-badge" hidden></div>
-          <!-- Live World-Anchored Speech & Interactive Object Callout Layer -->
-          <div id="stage-cue-layer" class="stage-cue-layer" hidden>
-            <button id="stage-cue-bubble" class="stage-cue-bubble" type="button"></button>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- VERTICAL RIGHT-EDGE NYT / THE PUDDING CHAPTER SCRUBBER RAIL -->
+  <nav id="scene-timeline" class="scrolly-rail" aria-label="Story progress across Montreal"></nav>
 
-    <!-- BOTTOM: CALM, ULTRA-LEGIBLE SINGLE-BEAT EDITORIAL DECK -->
-    <section class="book-column" aria-label="Story beat deck">
-      <div class="beat-progress-bar" aria-hidden="true">
-        <div id="cinema-scroll-fill" class="cinema-scroll-fill"></div>
-      </div>
-      <div id="book-scroll" class="book-scroll" tabindex="-1">
-        <article id="book-page" class="book-page"></article>
-      </div>
-
-      <footer class="book-footer">
-        <button id="btn-scene-prev" class="btn-book-nav" type="button">&larr; Back</button>
-        <div class="footer-center">
-          <nav id="scene-timeline" class="scene-timeline" aria-label="Story beats"></nav>
-          <span id="book-page-num" class="book-page-num">01 / 22</span>
-        </div>
-        <button id="btn-scene-next" class="btn-book-next" type="button">Next Beat &rarr;</button>
-      </footer>
-    </section>
-  </main>
+  <!-- ======================================================================
+       CONTINUOUS FULL-BLEED SCROLLYTELLING EDITORIAL RIVER
+       ====================================================================== -->
+  <main id="scrolly-track" class="scrolly-track" aria-label="Errata for a Living Man — Interactive Story"></main>
 
   <!-- ======================================================================
        COLD-OPEN TWO-CARD TITLE GATE OVER LIVE WINTER MONTREAL
