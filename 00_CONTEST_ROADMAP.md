@@ -1,30 +1,30 @@
 # Master Submission Roadmap — *Errata for a Living Man* & Literary Portfolio
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16 (Live URL deployed: `https://isaacshon.github.io/errata-for-a-living-man/`)
 Project workspace: `c:\Users\thswn\Downloads\문학\errata_project`
 
 ---
 
 ## Phase 1: Interactive Born-Digital AI Literature (Single Flagship Web Work → 4 Contests)
 
-| Order | Contest | Target Window | Prize / Fee | Core Submission Requirements |
+| Order | Contest | Verified Status (2026-12-16) | Prize / Fee | Core Submission Requirements |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **New Media Writing Prize (NMWP)** (UK / International, `newmediawritingprize.co.uk`) | **Due 2027-02-01 (23:59 GMT)** *(ACTIVE / TOP PRIORITY)* | Main £1,000, Category £500 / Free | Mandatory interactivity + multimedia (no plain PDF/text), English, live public URL, description (≤1,500 chars), explicit AI disclosure (co-creative platform), social impact statement (IDN for Social Good alignment), author bio (50–100 words) |
-| **2** | **Prix Ars Electronica 2027** (Austria / EU, `ars.electronica.art`) | **Opens Jan 2027 – Closes ~Mar 2027** *(40th anniversary categories announced late Dec 2026)* | Golden Nica €10,000 / Free | Live web work + archival walkthrough video + technical/artistic concept dossier (English) |
-| **3** | **S+T+ARTS Prize 2027** (EU / Ars Electronica, `ars.electronica.art`) | **Opens Jan 2027 – Closes ~Mar 2027** | Grand Prize €20,000 / Free | Science/Tech (AI & mathematical epistemology) + Art fusion + societal impact dossier (English) |
-| **4** | **ELO Robert Coover Award** (US / International, `eliterature.org`) | **Feb – Mar 2027** | 1st Prize $1,000 USD / Free | Born-digital electronic literature URL + artist/process statement (English) |
+| **1** | **New Media Writing Prize (NMWP)** (UK / International, `newmediawritingprize.co.uk`) | **OPEN NOW · Due 2027-02-01 (23:59 GMT)** *(TOP PRIORITY — SUBMIT NOW)* | Main £1,000, Category £500 / Free | Live public HTTPS URL (`isaacshon.github.io/errata-for-a-living-man`), English, ≤1,500-char description (`1,418` verified), AI disclosure ("Co-creative platform"), IDN Social Good impact statement, author bio (50–100 words) |
+| **2** | **Prix Ars Electronica 2027** (Austria / EU, `ars.electronica.art`) | **Opens Jan 2027 · Closes ~Mar 2027** | Golden Nica €10,000 / Free | Live web work + 3-minute walkthrough video + artistic/technical concept dossier (English) |
+| **3** | **S+T+ARTS Prize 2027** (EU / Ars Electronica, `ars.electronica.art`) | **Opens Jan 2027 · Closes ~Mar 2027** *(concurrent checkbox on Ars portal)* | Grand Prize €20,000 / Free | Science/Tech (AI & mathematical epistemology) + Art fusion + societal impact dossier (English) |
+| **4** | **ELO Robert Coover Award** (US / International, `eliterature.org`) | **Opens ~Feb – Mar 2027** *(ELO 2027: Barranquilla, Aug 3–6)* | 1st Prize $1,000 USD / Free | Born-digital electronic literature URL + artist/process statement (English) |
 
 ---
 
-## Phase 2: Prose Fiction & Korean AI Literary Track (Spring – Fall 2027)
+## Phase 2: Prose Fiction & Korean AI Literary Track (2026 Closed → Ready for 2027 Cycles)
 
-| Order | Contest | Target Window | Prize / Fee | Adaptation Strategy |
+| Order | Contest | Verified Status (2026-12-16) | Prize / Fee | Ready Asset & Adaptation Strategy |
 | :---: | :--- | :--- | :--- | :--- |
-| **5** | **Hyperstition "Un-Slop" Prize** (US) | Next cycle TBD (2026 was Spring Mar–Apr) | Up to $10,000 USD / Free | Pure 100% AI-generated short story (500–10,000 words, zero post-editing) + full prompt harness |
-| **6** | **Inkshift Writing Contest** (Canada BC) | Fall 2027 (~Sep–Oct) | $1,000 USD / Free | Standalone prose short story (1,000–10,000 words) adapted from *Errata* universe |
-| **7** | **The Inkys — AI-Assisted Category** (Inkitt, US/Global) | Fall 2027 (~Oct close; serialize earlier) | Gold $500 / Silver $250 / Bronze $100 / Free | 20,000+ word serialized novel expansion with Inkitt AI-Assisted label |
-| **8** | **대한민국 AI창작문학상 (Season 2)** (South Korea) | Fall 2027 (~Oct close est.) | Total ~8M–10M KRW | Korean literary adaptation + full Prompt Note & Human–AI Process Dossier |
-| **9** | **국내 플랫폼(교보문고 등)·지자체 AI 스토리 공모전** (South Korea) | Rolling throughout 2027 | 10M–60M KRW pools / Free | Modular Korean story/기획안/prompt dossier ready for rolling calls |
+| **5** | **Hyperstition "Un-Slop" Prize** (`hyperstitionai.com/unslop`) | 2026 closed (winners announced); 2027 TBD | Up to $10,000 USD / Free | Requires 100% zero-edit API pipeline; prepare dedicated pure-pipeline piece if 2027 opens |
+| **6** | **Inkshift Writing Contest** (`inkshift.io`, Canada BC) | 2026 closed Oct 31; next ~Fall 2027 | $1,000 USD / Free | Ready: `submissions/MANUSCRIPT_EN_Errata_for_a_Living_Man.md` (**4,057 words**, fits 1,000–10,000 range) |
+| **7** | **The Inkys — AI-Assisted Category** (`inkitt.com`, US/Global) | 2026 closed Oct 18; next ~Fall 2027 | Gold $500 / Silver $250 / Bronze $100 / Free | Expand EN manuscript to 20,000+ serialized chapters on Inkitt with AI-Assisted label |
+| **8** | **대한민국 AI창작문학상 (차기 2회)** (문예살롱·루멘하우스) | 1회 마감 Nov 30, 2026 (발표 2027.02.15); 2회 ~Fall 2027 | Total ~8M–10M KRW | Ready: `submissions/MANUSCRIPT_KR_살아있는_자의_정오표.md` (**14,026자**) + Prompt/Process Dossier |
+| **9** | **국내 플랫폼(교보문고 등)·지자체 AI 스토리 공모전** (South Korea) | Rolling throughout 2027 | 10M–60M KRW pools / Free | Ready: Korean manuscript + live interactive URL portfolio |
 
 ---
 
