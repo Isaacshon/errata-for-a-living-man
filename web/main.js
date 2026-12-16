@@ -259,7 +259,7 @@ const reviewerRig = createBiped({
   },
 });
 
-// 2) HANA DOH — Quiet Grey Wool Coat Silhouette ("holding her own elbows" in the doorway / snowy street!)
+// 2) HANA SOHN — Quiet Grey Wool Coat Silhouette ("holding her own elbows" in the doorway / snowy street!)
 const hanaRig = createBiped({
   H: 56, head: 0.21, build: 0.90, hem: 0.19, belt: false, folds: 3,
   skin: RAMPS.SKIN, top: RAMPS.PLASTER, legs: RAMPS.TROUSER, shoes: RAMPS.STEEL,

@@ -326,9 +326,9 @@ body.lang-kr .pure-book-sheet .book-half-sub { font-style: normal; font-size: 0.
   position: absolute;
   transform: translate(-50%, -100%);
   pointer-events: auto;
-  min-width: 180px;
-  max-width: min(330px, 68vw);
-  background: rgba(11, 15, 24, 0.86);
+  min-width: 168px;
+  max-width: min(256px, 56vw);
+  background: rgba(11, 15, 24, 0.88);
   color: #f7f2e6;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
@@ -452,22 +452,23 @@ body.lang-kr .act-heading { font-family: "Noto Serif KR", serif; font-weight: 50
 }
 body.lang-kr .act-sub { font-family: var(--font-sans); font-style: normal; font-size: 0.96rem; }
 
-/* INDIVIDUAL SCROLLYTELLING STEPS (Alternating Left / Right / Center around Pixel Focal Points!) */
+/* INDIVIDUAL SCROLLYTELLING STEPS (1-Glance Proximity Right Beside Each Focal Subject!) */
 .scrolly-step {
-  min-height: 86vh;
+  min-height: 82vh;
   display: flex; align-items: center;
-  padding: 6vh clamp(1.25rem, 5.5vw, 5.2rem);
+  padding: 68px 0 5vh;
   pointer-events: none;
 }
-.scrolly-step.align-left { justify-content: flex-start; }
-.scrolly-step.align-right { justify-content: flex-end; }
-.scrolly-step.align-center { justify-content: center; }
+.scrolly-step.align-left,
+.scrolly-step.align-right { justify-content: flex-start; }
+.scrolly-step.align-center { justify-content: center; padding: 5vh 1.5rem; }
 .scrolly-step.step-final { min-height: 92vh; align-items: flex-start; padding-top: 8vh; }
 
 /* FROSTED EDITORIAL STORY CARD */
 .story-card {
   pointer-events: auto;
-  width: min(495px, 90vw);
+  width: min(450px, 88vw);
+  margin-left: var(--card-left, auto);
   background: var(--bg-card);
   color: var(--ink);
   border: 1px solid rgba(255, 255, 255, 0.46);
@@ -475,11 +476,12 @@ body.lang-kr .act-sub { font-family: var(--font-sans); font-style: normal; font-
   box-shadow: 0 26px 70px -14px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
   backdrop-filter: blur(18px) saturate(125%);
   -webkit-backdrop-filter: blur(18px) saturate(125%);
-  padding: clamp(1.35rem, 2.5vw, 1.95rem) clamp(1.45rem, 2.8vw, 2.15rem);
+  padding: clamp(1.2rem, 2.2vw, 1.65rem) clamp(1.3rem, 2.4vw, 1.85rem);
   opacity: 0.44;
   transform: translateY(14px);
   transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out), border-color 240ms ease;
 }
+.scrolly-step.align-center .story-card { margin-left: 0; }
 [data-theme="night"] .story-card {
   border-color: rgba(255, 255, 255, 0.11);
   box-shadow: 0 28px 72px -12px rgba(0, 0, 0, 0.68), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
@@ -604,11 +606,14 @@ body.lang-kr .act-gate-card h3 { font-family: "Noto Serif KR", var(--font-sans);
 
 /* Inline 3D Flippable Cotton Index Card (Scene 02) */
 .inline-card-box {
-  margin: 1.4rem 0; padding: 1.15rem 1.25rem; background: var(--bg);
+  margin: 0.95rem 0; padding: 0.9rem 1.05rem; background: var(--bg);
   border: 1px solid var(--rule); border-radius: 12px;
 }
+.inline-card-box .card-3d-stage { height: 158px; margin: 0; }
+.inline-card-box .card-3d-inner { aspect-ratio: auto; height: 158px; }
+.inline-card-box .card-face { border-radius: 10px; }
 .inline-card-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.85rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.65rem;
 }
 
 /* ==========================================================================
@@ -1087,7 +1092,7 @@ input[type="text"] { font-family: var(--font-mono); font-size: 0.85rem; padding:
 @media (max-width: 1080px) {
   .cinema-location, .bar-loc-sep { display: none; }
   .scrolly-step { padding: 6vh 1.25rem; justify-content: center !important; }
-  .story-card { width: min(560px, 94vw); }
+  .story-card { width: min(540px, 94vw); margin-left: 0 !important; }
   .btn-split-toggle, .secondary-pane { display: none !important; }
   .folio-shell.is-split .folio-workspace { grid-template-columns: 1fr; }
 }

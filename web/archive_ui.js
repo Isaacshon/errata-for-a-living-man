@@ -38,11 +38,11 @@
       kickerKr: "제1막 · 제1구역 · 생로랑 통계연구소 4층",
       titleEn: "The Thing for the Hot",
       titleKr: "그거. 뜨거운 거.",
-      subEn: "December 2, 2026 · Snow clicks against the north glass of Isaac Doh's overheated office.",
-      subKr: "2026년 12월 2일 · 과열된 아이작 도의 4층 연구실 북쪽 유리창에 눈이 부딪힌다.",
+      subEn: "December 2, 2026 · Snow clicks against the north glass of Isaac Sohn's overheated office.",
+      subKr: "2026년 12월 2일 · 과열된 아이작 손의 4층 연구실 북쪽 유리창에 눈이 부딪힌다.",
     },
     {
-      index: 1, beforeBeat: 6, camFrom: 0, camTo: 640,
+      index: 1, beforeBeat: 6, camFrom: 80, camTo: 600,
       kickerEn: "ACT II · ZONE II · RUE SAINT-LAURENT (−9°C)",
       kickerKr: "제2막 · 제2구역 · 영하 9°C 생로랑 거리",
       titleEn: "Out in the Salted Slush",
@@ -51,7 +51,7 @@
       subKr: "유리 출구 밖, 장탈롱 시장 천막과 생로랑 약국, 그리고 꺼지지 않은 K-0.9999 거리 단말기.",
     },
     {
-      index: 2, beforeBeat: 10, camFrom: 640, camTo: 1280,
+      index: 2, beforeBeat: 10, camFrom: 960, camTo: 1240,
       kickerEn: "ACT III · ZONE III · RÉSIDENCE SAINT-VIATEUR",
       kickerKr: "제3막 · 제3구역 · 생비아퇴르 요양원",
       titleEn: "Three Straight Lines in the Winter",
@@ -60,7 +60,7 @@
       subKr: "미나 서 박사의 7차 감사 초고, 눈 내리는 안뜰 창 앞의 트랑블레 원장, 그리고 새벽 02:51의 로그.",
     },
     {
-      index: 3, beforeBeat: 16, camFrom: 1280, camTo: 1920,
+      index: 3, beforeBeat: 16, camFrom: 1440, camTo: 1920,
       kickerEn: "ACT IV · ZONE IV · ROOM 4E & MONTREAL DUPLEX PORCH",
       kickerKr: "제4막 · 제4구역 · 4E호와 눈 쌓인 듀플렉스 현관",
       titleEn: "Definitions Without Headwords",
@@ -74,75 +74,75 @@
      22 SCROLL-COUPLED BEATS (Card alignment leaves the exact pixel prop open!)
      ------------------------------------------------------------------------ */
   const BEATS = [
-    // ---- ACT I · ZONE I: 4F SLIAS OFFICE (camX = 0) ----
+    // ---- ACT I · ZONE I: 4F SLIAS OFFICE ----
     {
-      id: 0, act: "ACT I", doc: "doc1", camX: 0, align: "right", x: 74, pose: "idle", facing: -1,
+      id: 0, act: "ACT I", doc: "doc1", camX: 0, align: "right", nearGap: 165, x: 74, pose: "idle", facing: -1,
       spotlight: "r1-door",
       locEn: "4F SLIAS Office · Doorway", locKr: "SLIAS 4층 연구실 · 문턱",
       voiceEn: "DESMOND ACHTERBERG · HELD NOTICE", voiceKr: "데스몬드 아흐터베르크 · 보류된 부고 초고",
       cue: { x: 52, y: 150, speakerEn: "WOMAN IN GREY COAT", speakerKr: "회색 코트의 여자", textEn: "“The thing. For the hot.”", textKr: "“그거. 뜨거운 거.”", propId: "r1-door" },
     },
     {
-      id: 1, act: "ACT I", doc: "doc1", camX: 0, align: "right", x: 252, pose: "inspect", facing: 1,
+      id: 1, act: "ACT I", doc: "doc1", camX: 0, align: "right", nearGap: 96, x: 252, pose: "inspect", facing: 1,
       spotlight: "r1-kettle", gateProp: "r1-kettle",
       gateCheck: (st) => st.doneGates.includes("kettle"),
-      gatePromptEn: "Click the steaming kettle in the office (or tap below)",
-      gatePromptKr: "왼쪽 화면 속 끓는 주전자를 클릭해 보세요 (또는 아래 버튼)",
+      gatePromptEn: "Click the steaming kettle beside this card (or tap below)",
+      gatePromptKr: "바로 옆 끓는 주전자를 클릭해 보세요 (또는 아래 버튼)",
       gateBtnEn: "Inspect Kettle & Two Mugs", gateBtnKr: "주전자와 머그컵 2개 살피기",
       locEn: "4F SLIAS Office · Tea Console", locKr: "SLIAS 4층 연구실 · 찻상과 주전자",
       voiceEn: "DESMOND ACHTERBERG · HELD NOTICE", voiceKr: "데스몬드 아흐터베르크 · 보류된 부고 초고",
       cue: { x: 266, y: 222, speakerEn: "CLICK IN SCENE · KETTLE", speakerKr: "화면 클릭 · 주전자", textEn: "Two mugs — one white, one cracked blue", textKr: "짝 다른 머그컵 둘 — 흰 컵과 금 간 파란 컵", propId: "r1-kettle" },
     },
     {
-      id: 2, act: "ACT I", doc: "doc1", camX: 0, align: "right", x: 348, pose: "read", facing: 1,
+      id: 2, act: "ACT I", doc: "doc1", camX: 0, align: "right", nearGap: 110, x: 214, pose: "read", facing: -1,
       spotlight: "r1-books",
       locEn: "4F SLIAS Office · Desk & Shelves", locKr: "SLIAS 4층 연구실 · 책상과 41년 서가",
       voiceEn: "OCTOBER 2024 PROFILE · RECALLED", voiceKr: "2024년 10월 프로필 기록",
       cue: { x: 152, y: 122, speakerEn: "2016 MONOGRAPH", speakerKr: "2016년 저서 첫 페이지", textEn: "“The exception is the error.”", textKr: "“예외가 곧 오류다.”", propId: "r1-books" },
     },
     {
-      id: 3, act: "ACT I", doc: "doc1", camX: 0, align: "left", x: 426, pose: "inspect", facing: 1,
+      id: 3, act: "ACT I", doc: "doc1", camX: 0, align: "left", nearGap: 98, x: 426, pose: "inspect", facing: 1,
       spotlight: "r1-drawer", gateProp: "r1-drawer",
       gateCheck: (st) => st.doneGates.includes("drawer"),
-      gatePromptEn: "Click the ajar upper desk drawer on the right (or flip Card #01)",
-      gatePromptKr: "오른쪽 열린 서랍을 클릭하거나 카드 #01을 뒤집어 보세요",
+      gatePromptEn: "Click the ajar upper desk drawer right beside this card (or flip Card #01)",
+      gatePromptKr: "바로 오른쪽 열린 서랍을 클릭하거나 카드 #01을 뒤집어 보세요",
       gateBtnEn: "Open Upper Drawer & X-Ray", gateBtnKr: "상단 서랍 열기 & X-Ray 켜기",
       locEn: "4F SLIAS Office · Upper Drawer", locKr: "SLIAS 4층 연구실 · 상단 서랍",
       voiceEn: "ARCHIVAL ARTIFACT · CARD #01", voiceKr: "서랍 속 유물 · 색인 카드 #01",
       cue: { x: 430, y: 240, speakerEn: "CLICK IN SCENE · DRAWER", speakerKr: "화면 클릭 · 상단 서랍", textEn: "4.85 b/tok · Unlined cotton cards", textKr: "4.85 b/tok · 고무줄 묶인 무지 면지 카드", propId: "r1-drawer" },
     },
     {
-      id: 4, act: "ACT I", doc: "doc1", camX: 0, align: "left", x: 562, pose: "lookup", facing: 1,
+      id: 4, act: "ACT I", doc: "doc1", camX: 80, align: "left", nearGap: 108, x: 562, pose: "lookup", facing: 1,
       spotlight: "r1-zurich",
       locEn: "Saint-Laurent Subway Stairs · Dec 1", locKr: "생로랑 지하철 계단 앞 · 12월 1일",
       voiceEn: "DR. LAURENT DESCHAMPS · IN THE SLEET", voiceKr: "로랑 데샹 박사 · 진눈깨비 속 증언",
       cue: { x: 580, y: 128, speakerEn: "DR. DESCHAMPS", speakerKr: "데샹 박사", textEn: "“Zurich? He never got on the plane.”", textKr: "“취리히? 비행기조차 타지 않았어.”", propId: "r1-zurich" },
     },
     {
-      id: 5, act: "ACT I", doc: "doc1", camX: 0, align: "left", x: 598, pose: "idle", facing: 1,
+      id: 5, act: "ACT I", doc: "doc1", camX: 80, align: "left", nearGap: 108, x: 598, pose: "idle", facing: 1,
       spotlight: "r1-zurich",
       locEn: "SLIAS Glass Exit · Night Snow", locKr: "SLIAS 유리 출구 · 영하 9°C 밤눈",
       voiceEn: "DESMOND ACHTERBERG · CLOSING NOTE", voiceKr: "데스몬드 아흐터베르크 · 취재 마감",
       cue: { x: 594, y: 214, speakerEn: "OUTSIDE · −9°C", speakerKr: "건물 밖 · 영하 9°C", textEn: "Scroll down to step onto Rue Saint-Laurent", textKr: "스크롤해 영하 9°C 생로랑 거리로 나가기", propId: null },
     },
 
-    // ---- ACT II · ZONE II: RUE SAINT-LAURENT −9°C OPEN STREET (camX = 640) ----
+    // ---- ACT II · ZONE II: RUE SAINT-LAURENT −9°C OPEN STREET ----
     {
-      id: 6, act: "ACT II", doc: "doc2", camX: 640, align: "right", x: 742, pose: "lookup", facing: 1,
+      id: 6, act: "ACT II", doc: "doc2", camX: 600, align: "right", nearGap: 135, x: 742, pose: "lookup", facing: 1,
       spotlight: "r2-market",
       locEn: "Rue Saint-Laurent · Jean-Talon Stall", locKr: "생로랑 거리 · 장탈롱 시장 가판대",
       voiceEn: "OUTDOORS · JEAN-TALON MARKET (−9°C)", voiceKr: "야외 현장 · 장탈롱 시장 천막 아래 (−9°C)",
       cue: { x: 756, y: 186, speakerEn: "MARKET VENDOR", speakerKr: "시장 상인", textEn: "“Four pounds, Monsieur? The soft ones?”", textKr: "“무른 배로 4파운드요? 봉투가 찢어질 텐데.”", propId: "r2-market" },
     },
     {
-      id: 7, act: "ACT II", doc: "doc2", camX: 640, align: "left", x: 906, pose: "inspect", facing: 1,
+      id: 7, act: "ACT II", doc: "doc2", camX: 740, align: "right", nearGap: 112, x: 906, pose: "inspect", facing: 1,
       spotlight: "r2-pharmacy",
       locEn: "Pharmacie Saint-Laurent · Neon Cross", locKr: "생로랑 약국 · 초록 네온 십자가",
       voiceEn: "DISPENSING LOG · DEC 9 CHECK", voiceKr: "약국 조제 기록 · 12월 9일 조회",
-      cue: { x: 960, y: 142, speakerEn: "PHARMACIE SAINT-LAURENT", speakerKr: "생로랑 약국", textEn: "H. DOH · Dec 1 · NOT COLLECTED", textKr: "H. DOH · 12월 1일 처방 · 미수령", propId: "r2-pharmacy" },
+      cue: { x: 960, y: 142, speakerEn: "PHARMACIE SAINT-LAURENT", speakerKr: "생로랑 약국", textEn: "H. SOHN · Dec 1 · NOT COLLECTED", textKr: "H. SOHN · 12월 1일 처방 · 미수령", propId: "r2-pharmacy" },
     },
     {
-      id: 8, act: "ACT II", doc: "doc2", camX: 640, align: "left", x: 1038, pose: "inspect", facing: 1,
+      id: 8, act: "ACT II", doc: "doc2", camX: 820, align: "right", nearGap: 122, x: 1038, pose: "inspect", facing: 1,
       spotlight: "r2-depot", gateProp: "r2-depot",
       gateCheck: (st) => st.filedPins.includes("PIN-01"),
       locEn: "Bus Shelter · K-0.9999 Street Feed", locKr: "버스 정류장 · K-0.9999 3중 분기",
@@ -150,7 +150,7 @@
       cue: { x: 1044, y: 158, speakerEn: "CLICK IN SCENE · BUS DEPOT", speakerKr: "화면 클릭 · 버스 정류장 전광판", textEn: "Three accounts of November 16", textKr: "11월 16일에 대한 서로 다른 세 가지 대답", propId: "r2-depot" },
     },
     {
-      id: 9, act: "ACT II", doc: "doc2", camX: 640, align: "left", x: 1178, pose: "inspect", facing: 1,
+      id: 9, act: "ACT II", doc: "doc2", camX: 960, align: "right", nearGap: 115, x: 1178, pose: "inspect", facing: 1,
       spotlight: "r2-console", gateProp: "r2-console",
       gateCheck: (st) => st.filedPins.includes("PIN-02"),
       locEn: "SLIAS Public Kiosk · Probability Lens", locKr: "SLIAS 거리 단말기 · 확률 렌즈",
@@ -158,9 +158,9 @@
       cue: { x: 1184, y: 156, speakerEn: "CLICK IN SCENE · STREET KIOSK", speakerKr: "화면 클릭 · 거리 단말기", textEn: "As [I · 0.9977] once said…", textKr: "“As [I · 0.9977] once said…”", propId: "r2-console" },
     },
 
-    // ---- ACT III · ZONE III: RÉSIDENCE SAINT-VIATEUR (camX = 1280) ----
+    // ---- ACT III · ZONE III: RÉSIDENCE SAINT-VIATEUR ----
     {
-      id: 10, act: "ACT III", doc: "doc3", camX: 1280, align: "right", x: 1356, pose: "idle", facing: 1,
+      id: 10, act: "ACT III", doc: "doc3", camX: 1240, align: "right", nearGap: 135, x: 1356, pose: "idle", facing: 1,
       spotlight: "r3-audit", gateProp: "r3-audit",
       gateCheck: (st) => st.filedPins.includes("PIN-03"),
       locEn: "Résidence Saint-Viateur · Mina's Table", locKr: "생비아퇴르 요양원 · 미나 서의 테이블",
@@ -168,35 +168,35 @@
       cue: { x: 1404, y: 220, speakerEn: "DR. MINA SEO", speakerKr: "미나 서 박사", textEn: "“The model is not malfunctioning.”", textKr: "“모델은 고장 난 게 아닙니다.”", propId: "r3-audit" },
     },
     {
-      id: 11, act: "ACT III", doc: "doc3", camX: 1280, align: "right", x: 1468, pose: "idle", facing: 1,
+      id: 11, act: "ACT III", doc: "doc3", camX: 1280, align: "right", nearGap: 125, x: 1468, pose: "idle", facing: 1,
       spotlight: "r3-director",
       locEn: "Courtyard Corridor · Dec 6 (1/2)", locKr: "안뜰 유리창 앞 · 12월 6일 면담 (1/2)",
       voiceEn: "LIVE CORRIDOR EXCHANGE · MINA & TREMBLAY", voiceKr: "복도 현장 대면 · 미나 서 × 트랑블레 원장",
       cue: { x: 1404, y: 220, speakerEn: "DR. MINA SEO", speakerKr: "미나 서 박사", textEn: "“She missed one noun — kettle.”", textKr: "“명사 하나 — 주전자를 놓쳤을 뿐입니다.”", propId: "r3-audit" },
     },
     {
-      id: 12, act: "ACT III", doc: "doc3", camX: 1280, align: "right", x: 1492, pose: "lookup", facing: 1,
+      id: 12, act: "ACT III", doc: "doc3", camX: 1280, align: "right", nearGap: 125, x: 1492, pose: "lookup", facing: 1,
       spotlight: "r3-director",
       locEn: "Courtyard Corridor · Dec 6 (2/2)", locKr: "안뜰 유리창 앞 · 12월 6일 면담 (2/2)",
       voiceEn: "DIRECTOR SYLVIE TREMBLAY · RÉSIDENCE SAINT-VIATEUR", voiceKr: "실비 트랑블레 원장 · 생비아퇴르 요양원",
       cue: { x: 1528, y: 224, speakerEn: "DIR. TREMBLAY", speakerKr: "트랑블레 원장", textEn: "“You work with numbers. I work with winter.”", textKr: "“박사님은 숫자를 다루지만, 난 겨울을 다뤄요.”", propId: "r3-director" },
     },
     {
-      id: 13, act: "ACT III", doc: "doc3", camX: 1280, align: "left", x: 1716, pose: "lookup", facing: 1,
+      id: 13, act: "ACT III", doc: "doc3", camX: 1360, align: "left", nearGap: 108, x: 1716, pose: "lookup", facing: 1,
       spotlight: "r3-scope",
       locEn: "Corridor Wall · 160-Particle Scope", locKr: "복도 우측 벽면 · 160입자 스코프",
       voiceEn: "DOCUMENT III · SECTION 2", voiceKr: "문서 III · 2절 (안개 vs 세 갈래 길)",
       cue: { x: 1789, y: 126, speakerEn: "WALL SCOPE · CLICK TO CYCLE", speakerKr: "벽면 스코프 · 클릭해 전환", textEn: "Ignorance scatters. This has three straight lines.", textKr: "무지는 흩어지지만, 이건 정확히 세 갈래입니다.", propId: "r3-scope" },
     },
     {
-      id: 14, act: "ACT III", doc: "doc3", camX: 1280, align: "left", x: 1746, pose: "read", facing: 1,
+      id: 14, act: "ACT III", doc: "doc3", camX: 1380, align: "left", nearGap: 108, x: 1746, pose: "read", facing: 1,
       spotlight: "r3-cabinet",
       locEn: "Records Cabinet · 13-Token Gap", locKr: "기록 캐비닛 · 11월 16일 밤의 13토큰",
       voiceEn: "EXHIBITS A & B · cl100k_base AUDIT", voiceKr: "증빙 A & B · cl100k_base 13토큰 대조",
       cue: { x: 1790, y: 178, speakerEn: "OFFBOARD · 00:08:11", speakerKr: "자동 퇴사 · 00:08:11", textEn: "2,118 tokens vs. 2,131 · crontab purged", textKr: "2,118 vs 2,131 토큰 · 크론탭 자동 삭제", propId: "r3-cabinet" },
     },
     {
-      id: 15, act: "ACT III", doc: "doc3", camX: 1280, align: "left", x: 1812, pose: "inspect", facing: 1,
+      id: 15, act: "ACT III", doc: "doc3", camX: 1440, align: "left", nearGap: 112, x: 1812, pose: "inspect", facing: 1,
       spotlight: "r4-seal", gateProp: "r3-cabinet",
       gateCheck: (st) => st.filedPins.includes("PIN-04") || st.overrideUnlocked,
       locEn: "Visitor Ledger & East-Wing Door", locKr: "방문자 장부 & 4E호 자석 보안 문",
@@ -204,23 +204,23 @@
       cue: { x: 1894, y: 132, speakerEn: "MAGNETIC DOOR · 4E", speakerKr: "4E호 보안 문", textEn: "4 / 5 errata releases the east-wing latch", textKr: "정오표 4건 제출 시 4E호 잠금 해제", propId: "r4-seal" },
     },
 
-    // ---- ACT IV · ZONE IV: ROOM 4E & SNOWY MONTREAL DUPLEX PORCH (camX = 1920) ----
+    // ---- ACT IV · ZONE IV: ROOM 4E & SNOWY MONTREAL DUPLEX PORCH ----
     {
-      id: 16, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", x: 1998, pose: "read", facing: 1,
+      id: 16, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", nearGap: 135, x: 1998, pose: "read", facing: 1,
       spotlight: "r4-board",
       locEn: "Room 4E · Corkboard (Morning)", locKr: "4E호 · 코르크 보드 (겨울 아침)",
-      voiceEn: "ISAAC DOH · BEDSIDE ERRATA SHEETS 2, 4, 6", voiceKr: "아이작 도 · 침대 옆 2B 연필 정오표",
+      voiceEn: "ISAAC SOHN · BEDSIDE ERRATA SHEETS 2, 4, 6", voiceKr: "아이작 손 · 침대 옆 2B 연필 정오표",
       cue: { x: 2012, y: 130, speakerEn: "CORKBOARD · ROOM 4E", speakerKr: "4E호 코르크 보드", textEn: "2004 dictionary slips beside pencil cards", textKr: "2004년 사전 정오표 옆 아이작의 연필 카드", propId: "r4-board" },
     },
     {
-      id: 17, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", x: 2142, pose: "read", facing: 1,
+      id: 17, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", nearGap: 108, x: 2142, pose: "read", facing: 1,
       spotlight: "r4-sill",
       locEn: "Room 4E · Sunlit Sill & Orange Chair", locKr: "4E호 · 창턱과 주황색 플라스틱 의자",
       voiceEn: "ISAAC'S NAVY NOTEBOOK · SHEETS 5–9", voiceKr: "아이작의 남색 노트 · 16일 밤의 기록",
       cue: { x: 2224, y: 224, speakerEn: "ROOM 4E · SIXTEEN NIGHTS", speakerKr: "4E호 · 열여섯 번의 밤", textEn: "“Tell him I still know what insufferable means.”", textKr: "“난 아직 ‘참을 수 없다’는 단어 뜻은 안다고 전해.”", propId: "r4-sill" },
     },
     {
-      id: 18, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", x: 2178, pose: "inspect", facing: 1,
+      id: 18, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", nearGap: 108, x: 2178, pose: "inspect", facing: 1,
       spotlight: "r4-sill", gateProp: "r4-sill",
       gateCheck: (st) => st.filedPins.includes("PIN-05") || st.overrideUnlocked,
       locEn: "Room 4E · Sheet 8 & SB-2023-0417", locKr: "4E호 · 시트 8과 2023년 음성 동의서",
@@ -228,14 +228,14 @@
       cue: { x: 2158, y: 194, speakerEn: "TWO NOTEBOOKS · 6 PENCILS", speakerKr: "짝 없는 노트 두 권 · 연필 여섯 자루", textEn: "Signed April 17, 2023 — with assistance", textKr: "2023년 4월 17일 — 보조 하에 서명됨", propId: "r4-sill" },
     },
     {
-      id: 19, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", x: 2216, pose: "read", facing: -1,
+      id: 19, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", nearGap: 108, x: 2216, pose: "read", facing: -1,
       spotlight: "r4-sill",
       locEn: "Room 4E · Hana's Sage Notebook", locKr: "4E호 · 하나의 쑥색 노트",
-      voiceEn: "HANA DOH · UNCONTESTED HAND", voiceKr: "하나 도 · 누구의 대필도 아닌 그녀의 목소리",
+      voiceEn: "HANA SOHN · UNCONTESTED HAND", voiceKr: "하나 손 · 누구의 대필도 아닌 그녀의 목소리",
       cue: { x: 2122, y: 196, speakerEn: "HANA'S SAGE NOTEBOOK", speakerKr: "하나의 쑥색 노트", textEn: "“Bring the grey coat. Don't ask me twice.”", textKr: "“회색 코트 챙겨. 두 번 묻지 마.”", propId: "r4-sill" },
     },
     {
-      id: 20, act: "ACT IV", doc: "doc4", camX: 1920, align: "left", x: 2354, pose: "inspect", facing: 1,
+      id: 20, act: "ACT IV", doc: "doc4", camX: 1920, align: "left", nearGap: 108, x: 2354, pose: "inspect", facing: 1,
       spotlight: "r4-sheet10", gateProp: "r4-sheet10",
       gateCheck: (st) => st.strikeCompleted || st.overrideUnlocked,
       gatePromptEn: "Drag horizontally across “not” on Sheet 10 (or click the porch table)",
@@ -453,7 +453,7 @@
   function entropyInfo(k) { return state.lang === "kr" && DATA.kr?.doc3?.entropyDetails?.[k] ? DATA.kr.doc3.entropyDetails[k] : DATA.doc3.entropyDetails[k]; }
 
   function mentionsHana(str) {
-    return /\bhana\b|hana\s*doh|\bh\.?\s*doh\b|하나/i.test(String(str || ""));
+    return /\bhana\b|hana\s*sohn|\bh\.?\s*sohn\b|하나/i.test(String(str || ""));
   }
   function currentRadiusKm() {
     const radiiKm = ["11.4 km", "7.8 km", "4.9 km", "2.6 km", "1.8 km", "1.4 km"];
@@ -963,8 +963,8 @@
       body = `
         <div class="beat-prose">
           <p>${t(
-            `The last time I saw Isaac Doh, a woman in a grey coat was trying to name his kettle. She stood in the doorway of his fourth-floor office holding her own elbows and said, &ldquo;The thing. For the hot.&rdquo;`,
-            `내가 아이작 도를 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo;`
+            `The last time I saw Isaac Sohn, a woman in a grey coat was trying to name his kettle. She stood in the doorway of his fourth-floor office holding her own elbows and said, &ldquo;The thing. For the hot.&rdquo;`,
+            `내가 아이작 손을 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo;`
           )}</p>
         </div>`;
     } else if (idx === 1) {
@@ -975,8 +975,8 @@
             `아이작은 단어를 대신 말해주지 않았다. 주전자에 물을 채워 받침대에 올리고, 딸깍 소리가 날 때까지 말없이 그녀 곁에 서 있었다. 나는 그때까지 그를 아홉 번 인터뷰했지만, 그가 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 그녀가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그대로 수첩에 적었다.`
           )}</p>
           <p>${t(
-            `The Institute now asks me to finish this notice by choosing one word for a bracket&mdash;Isaac Kwang-su Doh, 54, <button type="button" class="unresolved-bracket" data-bracket-info="true">[died | disappeared]</button> on or about November 17 in Montreal&mdash;and I have been sitting here for some time with the cursor in it.`,
-            `연구소는 이제 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 한다&mdash;아이작 광수 도(54), 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>&mdash;나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`
+            `The Institute now asks me to finish this notice by choosing one word for a bracket&mdash;Isaac Sohn, 54, <button type="button" class="unresolved-bracket" data-bracket-info="true">[died | disappeared]</button> on or about November 17 in Montreal&mdash;and I have been sitting here for some time with the cursor in it.`,
+            `연구소는 이제 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 한다&mdash;아이작 손(54), 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>&mdash;나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`
           )}</p>
         </div>
         ${renderWorldGateBar(1, "kettle", "Steam rose from the kettle beside the two mismatched mugs.", "짝이 다른 두 머그컵 옆 주전자에서 김이 올랐습니다.")}`;
@@ -1002,7 +1002,7 @@
         </div>
         <div class="beat-prose ${state.heatMapOn ? "heat-on" : ""}">
           <p><span class="heat-seg" data-band="hot">${t(
-            `Inside his upper right desk drawer sat a rubber-banded stack of unlined cotton index cards. The top card bore two handwritten Korean syllables&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;with no date, gloss, or street number. When I asked what it meant, Doh slid the drawer shut with his hip and asked whether I took sugar.`,
+            `Inside his upper right desk drawer sat a rubber-banded stack of unlined cotton index cards. The top card bore two handwritten Korean syllables&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;with no date, gloss, or street number. When I asked what it meant, Sohn slid the drawer shut with his hip and asked whether I took sugar.`,
             `오른쪽 상단 서랍 안에는 고무줄로 묶인 무지 면지 색인 카드가 들어 있었다. 맨 위 카드에는 날짜도 뜻풀이도 주소도 없이 손으로 쓴 한글 두 글자&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;만 적혀 있었다. 무슨 뜻이냐고 묻자, 아이작은 엉덩이로 서랍을 밀어 닫으며 설탕을 넣느냐고 되물었다.`
           )}</span></p>
         </div>
@@ -1029,7 +1029,7 @@
       body = `
         <div class="beat-prose">
           <p>${t(
-            `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">On November 12, according to the SLIAS faculty calendar, Doh delivered his keynote in Zurich.</span>`,
+            `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">On November 12, according to the SLIAS faculty calendar, Sohn delivered his keynote in Zurich.</span>`,
             `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">SLIAS 교수 일정표에 따르면 아이작은 11월 12일 취리히 심포지엄 기조연설을 했다.</span>`
           )}</p>
           <p>${t(
@@ -1045,7 +1045,7 @@
             `나는 2024년 프로필 취재 때 썼던 인사 기록표를 다시 확인했다. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">2년 전 그가 직접 검수해 준 문장이 그대로 남아 있었다. &ldquo;미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.&rdquo;</span> 11월 17일 이후 찾아온 혈육은 아무도 없었다.`
           )}</p>
           <p>${t(
-            `Five days after Zurich, at <code>00:08:11 EST</code>, automated offboarding revoked Doh's badge and signing key. Down on Rue Saint-Laurent in minus-nine snow, the public read-only terminal for his forty-one-year model <code>K-0.9999</code> is still answering.`,
+            `Five days after Zurich, at <code>00:08:11 EST</code>, automated offboarding revoked Sohn's badge and signing key. Down on Rue Saint-Laurent in minus-nine snow, the public read-only terminal for his forty-one-year model <code>K-0.9999</code> is still answering.`,
             `취리히 일정 닷새 뒤인 새벽 <code>00:08:11</code>, 자동 퇴사 시스템이 아이작의 출입증과 서명키를 폐기했다. 지금 영하 9도의 눈보라가 치는 바깥 생로랑 거리에는, 그의 41년치 노트를 학습한 모델 <code>K-0.9999</code> 공개 단말기가 아직 켜져 있다.`
           )}</p>
         </div>`;
@@ -1072,8 +1072,8 @@
         <section class="exhibit-h-cold" style="margin:0.85rem 0 0;" aria-label="Exhibit H Pharmacy Log">
           <span class="ex-head">${t("PHARMACIE SAINT-LAURENT · DISPENSING LOG (DEC 9 CHECK)", "생로랑 약국 · 조제 기록 (12월 9일 확인)")}</span>
           ${t(
-            `Patient: <strong>DOH, HANA (DOB 1967-04-09)</strong> &middot; Monthly maintenance prescription filled Dec 1, 2026.<br />Status as of December 9, 17:00 EST: <strong>NOT COLLECTED.</strong>`,
-            `환자: <strong>DOH, HANA (1967-04-09생)</strong> &middot; 월간 정기 유지 처방전 2026년 12월 1일 조제 완료.<br />12월 9일 17:00 현재 상태: <strong>미수령 (NOT COLLECTED).</strong>`
+            `Patient: <strong>SOHN, HANA (DOB 1967-04-09)</strong> &middot; Monthly maintenance prescription filled Dec 1, 2026.<br />Status as of December 9, 17:00 EST: <strong>NOT COLLECTED.</strong>`,
+            `환자: <strong>SOHN, HANA (1967-04-09생)</strong> &middot; 월간 정기 유지 처방전 2026년 12월 1일 조제 완료.<br />12월 9일 17:00 현재 상태: <strong>미수령 (NOT COLLECTED).</strong>`
           )}
         </section>`;
     } else if (idx === 8) {
@@ -1109,7 +1109,7 @@
           kickerEn: "ERRATUM #1 · NOVEMBER 12 (ZURICH vs. MONTREAL)",
           kickerKr: "정오표 #1 · 11월 12일 (취리히 vs. 몬트리올)",
           leftTitle: "DOC I & CLUSTER A",
-          leftQuote: t("“On November 12, Doh delivered his keynote in Zurich.”", "“11월 12일 아이작 도는 취리히 기조연설을 했다.”"),
+          leftQuote: t("“On November 12, Sohn delivered his keynote in Zurich.”", "“11월 12일 아이작 손은 취리히 기조연설을 했다.”"),
           rightTitle: "DESCHAMPS & CLUSTER B",
           rightQuote: t("“He never got on the plane… On the twelfth I bought pears at Jean-Talon.”", "“비행기조차 안 탔어… 12일에 장탈롱에서 배를 샀다.”"),
           btnEn: "File Erratum 1 / 5 (November 12)",
@@ -1125,7 +1125,7 @@
           <section class="terminal-block" style="margin:0 0 0.75rem;">
             <p class="prompt-line">&gt; where did your epigraph come from</p>
             <p style="margin:0 0 0.5rem;">As ${renderLensInline("L2-02")}</p>
-            ${decodedShe && state.lang === "kr" ? `<p style="margin:0.4rem 0 0; font-size:0.92rem; color:var(--ink-muted);"><em>(한국어 번역)</em> &ldquo;1999년 설날, 엄마 앞치마를 두른 채 냄비 바닥의 떡국을 태우며 그녀가 말했다. 간장병에 내 논문 서론을 기대 놓고 CBC 아나운서 목소리로 나무주걱을 두드리며 읽어댔지. ‘광수야, 네 말 좀 들어 봐 — 예외가 곧 오류다. 불쌍한 떡국은 어쩌냐.’ 나를 놀리던 농담이었다.&rdquo;</p>` : ""}
+            ${decodedShe && state.lang === "kr" ? `<p style="margin:0.4rem 0 0; font-size:0.92rem; color:var(--ink-muted);"><em>(한국어 번역)</em> &ldquo;1999년 설날, 엄마 앞치마를 두른 채 냄비 바닥의 떡국을 태우며 그녀가 말했다. 간장병에 내 논문 서론을 기대 놓고 CBC 아나운서 목소리로 나무주걱을 두드리며 읽어댔지. ‘아이작, 네 말 좀 들어 봐 — 예외가 곧 오류다. 불쌍한 떡국은 어쩌냐.’ 나를 놀리던 농담이었다.&rdquo;</p>` : ""}
           </section>
           <p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 0.6rem;">
             ${t("Optional street kiosk probe:", "추가 토큰 탐색 (선택):")} &nbsp;
@@ -1137,7 +1137,7 @@
           kickerEn: "ERRATUM #2 · THE 2016 EPIGRAPH",
           kickerKr: "정오표 #2 · 2016년 책 첫 페이지 문장",
           leftTitle: "DOC I (2016 MONOGRAPH)",
-          leftQuote: t("“‘The exception is the error,’ ran Doh's 2016 epigraph.”", "“‘예외가 곧 오류다’ — 도의 2016년 저서 제사.”"),
+          leftQuote: t("“‘The exception is the error,’ ran Sohn's 2016 epigraph.”", "“‘예외가 곧 오류다’ — 도의 2016년 저서 제사.”"),
           rightTitle: "DOC II LENS (she · p = 0.0003)",
           rightQuote: t("“As she once said on Seollal 1999… ‘God help the poor soup.’ It was a joke about me.”", "“1999년 설날 떡국을 태우며 그녀가 나를 놀리던 농담이었다.”"),
           btnEn: "File Erratum 2 / 5 (Seollal 1999)",
@@ -1163,8 +1163,8 @@
         <div class="clipping-box" style="margin:0.65rem 0;">
           <p class="clipping-head">EXHIBIT F &middot; SPVM 26-1118-041 (NOV 18, 2026)</p>
           <p style="margin:0; font-size:0.9rem;">${t(
-            `<strong>Hana Doh, 59</strong>, former lexicographer (<em>Dictionnaire canadien bilingue</em>, 2004). Resident of R&eacute;sidence Saint-Viateur, Room 4E. Missing since Nov 16. Grey wool coat, no winter gloves. Semantic-variant PPA; may not answer to her name.`,
-            `<strong>하나 도(59)</strong>, 전 사전편찬자(2004년 캐나다 이중언어사전). 생비아퇴르 요양원 4E호 거주. 11월 16일 저녁 실종. 회색 울 코트, 겨울 장갑 없음. 의미변이 원발진행실어증(svPPA); 이름을 불러도 대답하지 않을 수 있음.`
+            `<strong>Hana Sohn, 59</strong>, former lexicographer (<em>Dictionnaire canadien bilingue</em>, 2004). Resident of R&eacute;sidence Saint-Viateur, Room 4E. Missing since Nov 16. Grey wool coat, no winter gloves. Semantic-variant PPA; may not answer to her name.`,
+            `<strong>하나 손(59)</strong>, 전 사전편찬자(2004년 캐나다 이중언어사전). 생비아퇴르 요양원 4E호 거주. 11월 16일 저녁 실종. 회색 울 코트, 겨울 장갑 없음. 의미변이 원발진행실어증(svPPA); 이름을 불러도 대답하지 않을 수 있음.`
           )}</p>
         </div>
         ${renderStampCard({
@@ -1174,7 +1174,7 @@
           leftTitle: "DOC I (2024 PROFILE / HR)",
           leftQuote: t("“Unmarried; no family in Canada; emergency contact: none.”", "“미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.”"),
           rightTitle: "EXHIBIT F & CLUSTER C",
-          rightQuote: t("“Hana Doh, 59, Room 4E… I went to 참집 with H.”", "“하나 도(59), 4E호… 나는 H와 참집에 갔다.”"),
+          rightQuote: t("“Hana Sohn, 59, Room 4E… I went to 참집 with H.”", "“하나 손(59), 4E호… 나는 H와 참집에 갔다.”"),
           btnEn: "File Erratum 3 / 5 (Room 4E)",
           btnKr: "정오표 #3 제출 (4E호 누나)",
         })}`;
@@ -1182,7 +1182,7 @@
       body = `
         <section class="field-transcript" style="margin:0;">
           <p class="field-transcript-head">${t("CORRIDOR INTERVIEW · DEC 6, 15:20 · RÉSIDENCE SAINT-VIATEUR", "복도 현장 면담 · 12월 6일 15:20 · 생비아퇴르 요양원")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("The October 22 voice test used Sorel-Bramwell's <code>DCSA-2.4</code>. You knew Dr. Doh wrote the underlying library.", "10월 22일 음성 검사는 소렐-브람웰의 <code>DCSA-2.4</code>를 썼습니다. 아이작 도 박사가 만든 라이브러리 기반인 걸 아셨잖아요.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("The October 22 voice test used Sorel-Bramwell's <code>DCSA-2.4</code>. You knew Dr. Sohn wrote the underlying library.", "10월 22일 음성 검사는 소렐-브람웰의 <code>DCSA-2.4</code>를 썼습니다. 아이작 손 박사가 만든 라이브러리 기반인 걸 아셨잖아요.")}</p>
           <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("I know what the province approved for intake screening, Dr. Seo. I don't read footnotes. I read night-shift reports.", "나는 주정부가 승인한 검사 도구를 썼을 뿐입니다, 서 박사. 각주 따윈 안 읽어요. 야간 근무 일지를 읽죠.")}</p>
           <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("She missed one noun&mdash;<em>kettle</em>. That was enough to open a capacity hearing on November 12?", "명사 하나&mdash;‘주전자’를 놓쳤을 뿐입니다. 그걸로 11월 12일 역량 박탈 심사를 열었단 말입니까?")}</p>
         </section>`;
@@ -1190,7 +1190,7 @@
       body = `
         <section class="field-transcript" style="margin:0; border-left-color:var(--vermilion);">
           <p class="field-transcript-head" style="color:var(--vermilion);">${t("DIRECTOR SYLVIE TREMBLAY · BY THE SNOWY COURTYARD GLASS", "실비 트랑블레 원장 · 눈 내리는 안뜰 창 앞에서")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("You work with numbers. I work with winter. Twice in October our orderly found Ms. Doh on Rue Saint-Viateur at one in the morning in house slippers, at minus six, asking a lamppost for the word for <em>stair</em>. She didn't know her street number. The hearing on the twelfth wasn't cruelty, Dr. Seo. It was a door lock so she wouldn't freeze to death on the sidewalk.", "박사님은 숫자를 다루지만, 난 겨울을 다룹니다. 10월에만 두 번, 새벽 1시 영하 6도 생로랑 거리에서 실내화 차림의 하나 씨를 직원이 찾아왔어요. 가로등에 대고 ‘계단’이 무슨 단어냐고 묻고 있었죠. 자기 집 번지수도 몰랐어요. 12일 심사는 잔인한 처사가 아닙니다. 길에서 얼어 죽지 않게 문에 잠금장치를 달자는 거였어요.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("You work with numbers. I work with winter. Twice in October our orderly found Ms. Sohn on Rue Saint-Viateur at one in the morning in house slippers, at minus six, asking a lamppost for the word for <em>stair</em>. She didn't know her street number. The hearing on the twelfth wasn't cruelty, Dr. Seo. It was a door lock so she wouldn't freeze to death on the sidewalk.", "박사님은 숫자를 다루지만, 난 겨울을 다룹니다. 10월에만 두 번, 새벽 1시 영하 6도 생로랑 거리에서 실내화 차림의 하나 씨를 직원이 찾아왔어요. 가로등에 대고 ‘계단’이 무슨 단어냐고 묻고 있었죠. 자기 집 번지수도 몰랐어요. 12일 심사는 잔인한 처사가 아닙니다. 길에서 얼어 죽지 않게 문에 잠금장치를 달자는 거였어요.")}</p>
           <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("On the night of November 16, her brother signed in at 19:10 with a brown paper bag of pears. He never signed out. By Tuesday morning the bed was made, her grey coat was gone, and her gloves were still on the radiator.", "11월 16일 밤 7시 10분, 동생이 갈색 종이봉투에 배를 담아 방문 서명을 하고 들어왔습니다. 퇴실 서명은 없었어요. 화요일 아침 침대는 정돈돼 있었고, 회색 코트는 사라졌고, 장갑만 라디에이터 위에 그대로 남아 있었습니다.")}</p>
         </section>`;
     } else if (idx === 13) {
@@ -1215,7 +1215,7 @@
       body = `
         <div class="beat-prose ${state.trackChangesOn ? "" : "track-clean"}">
           <p style="font-size:0.98rem;">${t(
-            `At <code>23:41:12</code>, <code>idoh</code> replaced his crontab and logged out. At <code>23:59</code>, <code>muse.py</code> wrote <strong><code>2,118 tokens</code></strong>. At <code>00:08:11</code>, automated offboarding <strong>purged user crontab <code>idoh</code></strong>. At <code>04:00</code>, <code>adapt</code> ingested <strong><code>2,131 tokens</code></strong>, deployed unsigned <code>v4.2</code>, and shredded the inbox.`,
+            `At <code>23:41:12</code>, <code>isohn</code> replaced his crontab and logged out. At <code>23:59</code>, <code>muse.py</code> wrote <strong><code>2,118 tokens</code></strong>. At <code>00:08:11</code>, automated offboarding <strong>purged user crontab <code>isohn</code></strong>. At <code>04:00</code>, <code>adapt</code> ingested <strong><code>2,131 tokens</code></strong>, deployed unsigned <code>v4.2</code>, and shredded the inbox.`,
             `밤 <code>23:41:12</code> 아이작은 크론탭을 수정하고 로그아웃했다. <code>23:59</code> <code>muse.py</code>가 <strong><code>2,118 토큰</code></strong>을 기록했다. <code>00:08:11</code> 자동 퇴사 처리가 <strong>아이작의 크론탭을 영구 삭제</strong>했다. 새벽 <code>04:00</code> <code>adapt</code>는 <strong><code>2,131 토큰</code></strong>을 읽어들여 미서명 <code>v4.2</code>를 배포하고 원본을 파쇄했다.`
           )}</p>
         </div>
@@ -1232,7 +1232,7 @@
     } else if (idx === 15) {
       const exDOpen = isExhibitDUnlocked();
       body = `
-        <pre class="log-pre" style="margin:0 0 0.65rem;">2026-11-16T23:41:19-05:00 sshd: session closed for user idoh
+        <pre class="log-pre" style="margin:0 0 0.65rem;">2026-11-16T23:41:19-05:00 sshd: session closed for user isohn
 2026-11-17T02:51:08-05:00 sshd: Accepted publickey for mseo (closed 03:06:44 | .bash_history=0)</pre>
         ${renderStampCard({
           pid: "PIN-04",
@@ -1255,10 +1255,10 @@
           </div>
           <div class="clipping-box" style="margin-top:0.65rem;">
             <p class="clipping-head">EXHIBIT D (01:30 EMAIL) &amp; EXHIBIT G (SB-2023-0417 · APR 17, 2023)</p>
-            <p style="margin:0 0 0.45rem; font-size:0.88rem;"><code>From: idoh &rarr; mseo (01:30):</code> <em>&ldquo;M &mdash; The inbox. Please don't read it. I'm sorry about the footnote. &mdash; I.&rdquo;</em></p>
+            <p style="margin:0 0 0.45rem; font-size:0.88rem;"><code>From: isohn &rarr; mseo (01:30):</code> <em>&ldquo;M &mdash; The inbox. Please don't read it. I'm sorry about the footnote. &mdash; I.&rdquo;</em></p>
             <p style="margin:0; font-size:0.88rem;"><strong>Specimen SB-2023-0417:</strong> ${t(
-              `14.5h bilingual voice-banking recording donated April 17, 2023 prior to svPPA loss; Clause 4.2 licensed derivatives (<code>DCSA-2.4</code>). <strong>Line 1:</strong> <em>Isaac K. Doh</em> &middot; <strong>Line 2:</strong> <em>Hana Doh (signed with assistance)</em>.`,
-              `의미치매로 목소리를 잃기 전 보존하려던 2023년 4월 17일 보이스 뱅킹(14.5시간) 동의서. 4.2조에 의해 <code>DCSA-2.4</code> 학습에 쓰임. <strong>1행:</strong> 아이작 K. 도 &middot; <strong>2행:</strong> 하나 도 (보조 하에 서명됨 / signed with assistance).`
+              `14.5h bilingual voice-banking recording donated April 17, 2023 prior to svPPA loss; Clause 4.2 licensed derivatives (<code>DCSA-2.4</code>). <strong>Line 1:</strong> <em>Isaac Sohn</em> &middot; <strong>Line 2:</strong> <em>Hana Sohn (signed with assistance)</em>.`,
+              `의미치매로 목소리를 잃기 전 보존하려던 2023년 4월 17일 보이스 뱅킹(14.5시간) 동의서. 4.2조에 의해 <code>DCSA-2.4</code> 학습에 쓰임. <strong>1행:</strong> 아이작 손 &middot; <strong>2행:</strong> 하나 손 (보조 하에 서명됨 / signed with assistance).`
             )}</p>
           </div>
         ` : ""}`;
@@ -1312,7 +1312,7 @@
     } else if (idx === 19) {
       const hanaKr = [
         { num: "기록 14", text: "물이 성질 급해지면 비명을 지르는 스위치 달린 깡통. 이 층 직원들은 환영 안내서에 그걸 ‘음료 가열 유닛’이라 적어 놨다. 나는 그게 뭘 하는 물건인지 안다. 헷갈리는 게 아니라, 명사가 점심 먹고 돌아오길 기다리는 중일 뿐이다." },
-        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 광수한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
+        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 아이작한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
         { num: "기록 23", text: "41년 동안 자기 맥박을 반듯하게 다림질하면서도 12월에 목도리를 까먹는 남자. 1999년 탄 떡국 앞에서 내 농담을 모세 석판처럼 받아 적더니, 지금 주황 의자에 구두 끈도 안 풀고 잠들어 있다. 의사 앞에서 내 대신 또 정중하게 대답하면 서류 가방에 식은 차를 부어 버릴 거다." },
         { num: "기록 27 (마지막 · 11월 16일)", text: "4월까지 라디에이터가 쿵쿵 울리고, 뒤쪽 나무 계단이 일곱 시 전이면 파랗게 얼어붙고, 아무도 우리에게 프랑스어로 말하라고 시키지 않던 곳. 회색 코트 챙겨. 두 번 묻지 마." },
       ];
@@ -1351,7 +1351,7 @@
     } else {
       const disp = state.disposition;
       const endingKr = {
-        doh: `파일 SLIAS-AUD-2026-19B 종결 완료. 클러스터 C의 13토큰 항목은 제출안대로 아이작 K. 도의 자의적 작성으로 기록됨. 데스몬드 아흐터베르크의 보류 부고 발행 승인. 생비아퇴르 요양원 4E호 보관 문서 봉인. SPVM 실종자 연락관 연계 종료(05:48 EST).`,
+        doh: `파일 SLIAS-AUD-2026-19B 종결 완료. 클러스터 C의 13토큰 항목은 제출안대로 아이작 손의 자의적 작성으로 기록됨. 데스몬드 아흐터베르크의 보류 부고 발행 승인. 생비아퇴르 요양원 4E호 보관 문서 봉인. SPVM 실종자 연락관 연계 종료(05:48 EST).`,
         undetermined: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 00:08:11 크론탭 자동 삭제로 클러스터 C 13토큰 작성 주체 판정 불가. 귀하의 개인 정오표에 접수된 검증 내역 전부를 SPVM 실종자 연락관으로 원문 그대로 이첩함. 미나 서 박사 새벽 02:51 SSH 접속 감사로 직무 정지. 05:48 EST 연락관 회신 확인: 수색 반경 {RADIUS}. 06:10 순찰대 2개 조 출동.`,
         seo: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 클러스터 C의 13토큰 항목은 02:51:08 mseo 접속에 의한 무단 개입으로 판정. 미나 서 박사 정직 및 외부 감사 회부. 2026년 11월 16일 야간 피보호자 무단 이탈 건으로 SPVM 이첩. 05:48 EST 연락관 회신: 수색 반경 {RADIUS}.`,
         model: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 미서명 어댑터 v4.2 폐기 및 10월 30일 체크포인트 v4.1로 영구 롤백 완료. 4E호 시트 10 원문은 취소선 미반영 상태로 정규화 보관됨. K-0.9999 공개 단말기는 재서명 전까지 중단.`,
@@ -1368,7 +1368,7 @@
           <fieldset class="form-section">
             <legend>2. ${t("Who authored: “She said the word first. I did not ask her twice.”?", "“She said the word first. I did not ask her twice.”의 작성 주체:")}</legend>
             <div class="radio-grid">
-              <label class="radio-card"><input type="radio" name="attribution" value="doh" required /><span class="radio-title">${t("Isaac K. Doh (As Filed)", "아이작 K. 도 (제출안 승인)")}</span><span class="radio-desc">${t("Close File 19-B, release notice, and terminate SPVM cross-file linkage.", "파일 19-B 종결, 부고 발행 및 SPVM 연계 종료.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="doh" required /><span class="radio-title">${t("Isaac Sohn (As Filed)", "아이작 손 (제출안 승인)")}</span><span class="radio-desc">${t("Close File 19-B, release notice, and terminate SPVM cross-file linkage.", "파일 19-B 종결, 부고 발행 및 SPVM 연계 종료.")}</span></label>
               <label class="radio-card"><input type="radio" name="attribution" value="undetermined" /><span class="radio-title">${t("Undetermined", "판정 불가 (Undetermined)")}</span><span class="radio-desc">${t("Crontab purged at 00:08:11. Forward all verified errata verbatim to SPVM.", "00:08:11 크론탭 삭제. 검증된 정오표 전부를 SPVM 연락관에 전달.")}</span></label>
               <label class="radio-card"><input type="radio" name="attribution" value="seo" /><span class="radio-title">${t("Mina Seo (mseo 02:51)", "미나 서 (02:51 무단 개입)")}</span><span class="radio-desc">${t("Rule consent line unauthorized alteration; refer removal of protected person.", "동의 문장 위조 판정 및 피보호자 무단 이탈로 SPVM 이첩.")}</span></label>
               <label class="radio-card"><input type="radio" name="attribution" value="model" /><span class="radio-title">${t("K-0.9999 (Authorless)", "K-0.9999 (작성자 불명)")}</span><span class="radio-desc">${t("Purge v4.2, roll back to Oct 30 checkpoint v4.1, normalize Sheet 10.", "v4.2 폐기, 10월 30일 v4.1 롤백 및 시트 10 원문 정규화.")}</span></label>
@@ -1607,6 +1607,51 @@
     });
   }
 
+  /* ---- 1-Glance Proximity Card Positioning (Keeps Story Card right beside each beat's pixel subject!) ---- */
+  function applyProximityCardLayout() {
+    const vw = window.innerWidth || 1440;
+    const vh = window.innerHeight || 900;
+    const steps = $$(".scrolly-step", scrollyTrackEl);
+    if (vw < 1080) {
+      steps.forEach((el) => el.style.removeProperty("--card-left"));
+      return;
+    }
+    const scale = Math.max(vw / 640, vh / 360);
+    const drawW = 640 * scale;
+    const offX = (vw - drawW) * 0.5;
+    const cardW = Math.min(450, vw * 0.42);
+    const minLeft = 28;
+    const maxLeft = Math.max(minLeft, vw - cardW - 56);
+
+    steps.forEach((el) => {
+      const idx = Number(el.dataset.beat);
+      const b = BEATS[idx];
+      if (!b || b.align === "center") {
+        el.style.removeProperty("--card-left");
+        return;
+      }
+      const focalWorldX = b.cue ? b.cue.x : b.x;
+      const edgeWorldX = b.align === "right"
+        ? Math.max(focalWorldX, b.x)
+        : Math.min(focalWorldX, b.x);
+      const screenX = offX + (edgeWorldX - b.camX) * scale;
+      const cueScreenX = offX + (focalWorldX - b.camX) * scale;
+      const baseGap = b.nearGap ?? 118;
+      // Guarantee >= 26px crisp air past the ~256px max-width speech bubble centered at cueScreenX!
+      const cueClearLeft = b.align === "right"
+        ? cueScreenX + 154
+        : cueScreenX - cardW - 154;
+      const edgeLeft = b.align === "right"
+        ? screenX + baseGap
+        : screenX - cardW - baseGap;
+      let leftPx = b.align === "right"
+        ? Math.max(edgeLeft, cueClearLeft)
+        : Math.min(edgeLeft, cueClearLeft);
+      leftPx = Math.round(Math.max(minLeft, Math.min(maxLeft, leftPx)));
+      el.style.setProperty("--card-left", `${leftPx}px`);
+    });
+  }
+
   function renderScrollyTrack() {
     const unlocked4 = isDoc4FullUnlocked();
     lastRoom4Unlocked = unlocked4;
@@ -1649,6 +1694,7 @@
       bindBeatCardInteractions(cardEl, Number(cardEl.dataset.beat));
     });
     if (!unlocked4) refreshAct4GateCard();
+    applyProximityCardLayout();
     updateScrollChoreography(true);
   }
 
@@ -1797,8 +1843,8 @@
     const cardAccEl = $(".card-accession-note", cardModal);
     if (cardAccEl) {
       cardAccEl.innerHTML = t(
-        `<strong>Accession Note:</strong> Top card from the rubber-banded stack inside Isaac Doh&rsquo;s upper desk drawer (Zone I / Doc I &para;6). Unlined rag stock; two handwritten Korean syllables; no definition, translation, or address appears anywhere in the 41-year archive.`,
-        `<strong>소장 기록:</strong> 아이작 도의 상단 서랍 속 고무줄 묶음 맨 위 카드(제1구역 / 문서 I 6문단). 무지 면지 위에 2B 흑연 연필로 쓴 한글 두 글자뿐이며, 41년 기록 어디에도 뜻풀이&middot;번역&middot;주소가 남아 있지 않다.`
+        `<strong>Accession Note:</strong> Top card from the rubber-banded stack inside Isaac Sohn&rsquo;s upper desk drawer (Zone I / Doc I &para;6). Unlined rag stock; two handwritten Korean syllables; no definition, translation, or address appears anywhere in the 41-year archive.`,
+        `<strong>소장 기록:</strong> 아이작 손의 상단 서랍 속 고무줄 묶음 맨 위 카드(제1구역 / 문서 I 6문단). 무지 면지 위에 2B 흑연 연필로 쓴 한글 두 글자뿐이며, 41년 기록 어디에도 뜻풀이&middot;번역&middot;주소가 남아 있지 않다.`
       );
     }
     btnFlipCard.textContent = cardFlipped ? t("Show Front (참집)", "앞면 보기 (참집)") : t("Flip Card Over", "카드 뒤집기");
@@ -2035,24 +2081,24 @@
         </table>
         <h3>${t("3. Field Summary — Résidence Saint-Viateur (Dec 6)", "3. 현장 면담 요약 — 생비아퇴르 요양원 (12월 6일)")}</h3>
         <p>${isKr
-          ? `<strong>실비 트랑블레 원장 (12월 6일 면담):</strong> 10월에만 두 번, 하나 도(59)가 새벽 1시 영하 6°C의 생비아퇴르 거리에서 실내화 차림으로 발견되었음을 확인했다. &ldquo;박사님, 그분은 주전자라는 단어 하나를 놓친 게 아닙니다. 11월 16일 저녁 19시 10분, 남동생이 갈색 종이봉투에 배를 담아 방문자 장부에 서명하고 들어온 뒤 퇴실 서명을 하지 않았습니다.&rdquo;`
-          : `<strong>Director S. Tremblay (Dec 6):</strong> Confirmed twice in October Ms. Doh was found on Rue Saint-Viateur at 1 AM in slippers at &minus;6&deg;C; brother signed in Nov 16 at 19:10 with a brown paper bag of pears and never signed out.`
+          ? `<strong>실비 트랑블레 원장 (12월 6일 면담):</strong> 10월에만 두 번, 하나 손(59)가 새벽 1시 영하 6°C의 생비아퇴르 거리에서 실내화 차림으로 발견되었음을 확인했다. &ldquo;박사님, 그분은 주전자라는 단어 하나를 놓친 게 아닙니다. 11월 16일 저녁 19시 10분, 남동생이 갈색 종이봉투에 배를 담아 방문자 장부에 서명하고 들어온 뒤 퇴실 서명을 하지 않았습니다.&rdquo;`
+          : `<strong>Director S. Tremblay (Dec 6):</strong> Confirmed twice in October Ms. Sohn was found on Rue Saint-Viateur at 1 AM in slippers at &minus;6&deg;C; brother signed in Nov 16 at 19:10 with a brown paper bag of pears and never signed out.`
         }</p>
         <h3>${t("5. Access Control & 13-Token Crontab Gap", "5. 접근 통제 및 13-토큰 크론탭 공백")}</h3>
         <p><span class="pinnable" tabindex="0" data-span="doc3-no-access" data-label="Doc III §5: No further edit after 23:41:19">${t(
-          "No interactive <code>idoh</code> session occurred after 23:41:19, and no further authorized edit is recorded.",
-          "23:41:19 이후 대화형 <code>idoh</code> 세션은 없었으며, 추가적인 승인 편집 기록은 남아 있지 않다."
+          "No interactive <code>isohn</code> session occurred after 23:41:19, and no further authorized edit is recorded.",
+          "23:41:19 이후 대화형 <code>isohn</code> 세션은 없었으며, 추가적인 승인 편집 기록은 남아 있지 않다."
         )}</span></p>
         <p>${isKr
-          ? `자동 퇴사 스크립트가 <code>00:08:11</code>에 <code>idoh</code> 계정을 정지하기 전, 클러스터 C의 13개 토큰 문장(<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>)과 정확히 같은 13개 토큰 분량의 <code>version: v4.1</code> 헤더 교체가 발생했다.`
-          : `Between the 23:41:19 archive write and automated revocation of user <code>idoh</code> at 00:08:11, an exact 13-token replacement (<code>cl100k_base</code>) aligns the Cluster C consent statement (<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>) with the unsigned <code>v4.2</code> checkpoint delta.`
+          ? `자동 퇴사 스크립트가 <code>00:08:11</code>에 <code>isohn</code> 계정을 정지하기 전, 클러스터 C의 13개 토큰 문장(<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>)과 정확히 같은 13개 토큰 분량의 <code>version: v4.1</code> 헤더 교체가 발생했다.`
+          : `Between the 23:41:19 archive write and automated revocation of user <code>isohn</code> at 00:08:11, an exact 13-token replacement (<code>cl100k_base</code>) aligns the Cluster C consent statement (<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>) with the unsigned <code>v4.2</code> checkpoint delta.`
         }</p>
       </article>
       <details class="exhibit-card" open><summary><span>${t("Exhibit C — auth.log (02:51 SSH Session)", "증빙 C — auth.log (새벽 02:51 SSH 접속)")}</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH 02:51–03:06">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo (closed 03:06:44 · shell history 0 bytes)</span></pre></details>
       <details class="exhibit-card" open><summary><span>${t("Exhibit E — Zurich Symposium Programme (Nov 12)", "증빙 E — 취리히 심포지엄 프로그램 (11월 12일)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-e" data-label="Exhibit E: Paper read in absentia by Dr. L. Deschamps">${t("Session 4B: Read in absentia by Dr. L. Deschamps. Swiss Air LX87 manifest: no boarding.", "세션 4B: 로랑 데샹 박사 대독(연사 불참). 스위스항공 LX87편 탑승 명단: 미탑승.")}</span></div></details>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit F — SPVM Missing Bulletin (File 26-1118-041)", "증빙 F — 몬트리올 경찰 실종 수배서 (26-1118-041)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Doh (59), Room 4E">${t("Hana Doh, 59, Room 4E, Résidence Saint-Viateur. Grey wool coat, no winter gloves.", "하나 도(59), 생비아퇴르 요양원 4E호. 회색 울 코트 착용, 겨울 장갑 없음.")}</span></div></details>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit G — Specimen SB-2023-0417 (Apr 17, 2023)", "증빙 G — 보이스 뱅킹 동의서 SB-2023-0417 (2023.04.17)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G: Apr 17, 2023 voice-banking consent with assistance">${t("Voice Preservation Bank (Apr 17, 2023; Clause 4.2 DCSA-2.4) — Line 1: Isaac K. Doh; Line 2: Hana Doh (signed with assistance).", "음성 보존 은행 동의서 (2023년 4월 17일 · 4.2조 DCSA-2.4 파생 학습 허용) — 1행: 아이작 K. 도 서명, 2행: 하나 도(보조 서명).")}</span></div></details>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit H — Pharmacie Saint-Laurent (Dec 9 Check)", "증빙 H — 생로랑 약국 조제 조회 (12월 9일)")}</span></summary><div class="clipping-box">${t("H. Doh monthly maintenance prescription filled Dec 1, 2026 — NOT COLLECTED.", "H. Doh 월간 정기 처방약 2026년 12월 1일 조제 완료 — 12월 9일 현재 미수령.")}</div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit F — SPVM Missing Bulletin (File 26-1118-041)", "증빙 F — 몬트리올 경찰 실종 수배서 (26-1118-041)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Sohn (59), Room 4E">${t("Hana Sohn, 59, Room 4E, Résidence Saint-Viateur. Grey wool coat, no winter gloves.", "하나 손(59), 생비아퇴르 요양원 4E호. 회색 울 코트 착용, 겨울 장갑 없음.")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit G — Specimen SB-2023-0417 (Apr 17, 2023)", "증빙 G — 보이스 뱅킹 동의서 SB-2023-0417 (2023.04.17)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G: Apr 17, 2023 voice-banking consent with assistance">${t("Voice Preservation Bank (Apr 17, 2023; Clause 4.2 DCSA-2.4) — Line 1: Isaac Sohn; Line 2: Hana Sohn (signed with assistance).", "음성 보존 은행 동의서 (2023년 4월 17일 · 4.2조 DCSA-2.4 파생 학습 허용) — 1행: 아이작 손 서명, 2행: 하나 손(보조 서명).")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit H — Pharmacie Saint-Laurent (Dec 9 Check)", "증빙 H — 생로랑 약국 조제 조회 (12월 9일)")}</span></summary><div class="clipping-box">${t("H. Sohn monthly maintenance prescription filled Dec 1, 2026 — NOT COLLECTED.", "H. Sohn 월간 정기 처방약 2026년 12월 1일 조제 완료 — 12월 9일 현재 미수령.")}</div></details>
     `;
   }
 
@@ -2633,7 +2679,7 @@
     });
 
     window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-    window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", () => { applyProximityCardLayout(); scheduleScrollUpdate(); }, { passive: true });
 
     /* ---- Direct Fullscreen Canvas Prop Click Router ---- */
     window.addEventListener("errata:prop-click", (e) => {
@@ -2676,8 +2722,8 @@
           break;
         case "zurich":
           showMarginNote(t(
-            "Framed programme: Symposium on Regularization, Zurich, Nov 12 — Session 4B listed under I. K. Doh.",
-            "액자 속 안내문: 11월 12일 취리히 심포지엄 — 세션 4B 연사 아이작 K. 도."
+            "Framed programme: Symposium on Regularization, Zurich, Nov 12 — Session 4B listed under I. Sohn.",
+            "액자 속 안내문: 11월 12일 취리히 심포지엄 — 세션 4B 연사 아이작 손."
           ), "ZONE I · ZURICH PROGRAMME");
           break;
         case "market":
@@ -2688,8 +2734,8 @@
           break;
         case "pharmacy":
           showMarginNote(t(
-            "Pharmacie Saint-Laurent: monthly maintenance prescription for H. Doh filled Dec 1 — NOT COLLECTED as of Dec 9.",
-            "생로랑 약국: H. Doh 월간 정기 처방전 12월 1일 조제 완료 — 12월 9일 현재 미수령."
+            "Pharmacie Saint-Laurent: monthly maintenance prescription for H. Sohn filled Dec 1 — NOT COLLECTED as of Dec 9.",
+            "생로랑 약국: H. Sohn 월간 정기 처방전 12월 1일 조제 완료 — 12월 9일 현재 미수령."
           ), "ZONE II · PHARMACIE");
           break;
         case "fork": {

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Errata for a Living Man — "THE KETTLE" Multi-Character Edition (data.js)
-   Protagonists: Isaac Kwang-su Doh (54) & Hana Doh (59)
+   Protagonists: Isaac Sohn (54) & Hana Sohn (59)
    Cast: Desmond Achterberg, Dr. Laurent Deschamps, Dr. Mina Seo,
          Director Sylvie Tremblay (Résidence Saint-Viateur)
    Locks:
@@ -16,7 +16,7 @@ window.ARCHIVE_DATA = {
     caseId: "SLIAS-AUD-2026-19B",
     spvmFile: "SPVM-26-1118-041",
     reviewerId: "SLIAS-REV-02",
-    suggestedErratum: 'For "She can not choose," read "Hana Doh."'
+    suggestedErratum: 'For "She can not choose," read "Hana Sohn."'
   },
 
   /* ------------------------------------------------------------------------
@@ -50,7 +50,7 @@ window.ARCHIVE_DATA = {
       spanAGroup: ["doc1-nok"],
       spanBGroup: ["doc2-c", "doc3-exhibit-f"],
       erratumLoc: "2024 Profile, p. 6",
-      erratumText: 'For "unmarried; no family in Canada (HR emergency contact: none, updated April 2023)," read "Hana Doh, 59, Résidence Saint-Viateur, Room 4E (SPVM 26-1118-041)."',
+      erratumText: 'For "unmarried; no family in Canada (HR emergency contact: none, updated April 2023)," read "Hana Sohn, 59, Résidence Saint-Viateur, Room 4E (SPVM 26-1118-041)."',
       unlockFragment: "F3",
       radiusKm: 2.6
     },
@@ -96,7 +96,7 @@ window.ARCHIVE_DATA = {
     paragraphs: [
       {
         band: "mid", bits: 3.74,
-        html: `The last time I saw Isaac Doh, a woman in a grey coat was trying to name his kettle. She stood in the doorway of his fourth-floor office holding her own elbows and said, &ldquo;The thing. For the hot.&rdquo; Isaac did not give her the word. He filled the kettle, set it on its base, and stood beside her until it clicked off. I had interviewed him nine times by then. I had never seen him wait for anything. Afterward he told me she was a lexicographer he used to work with, and I wrote that down. The Institute now asks me to finish this notice by choosing one word for a bracket&mdash;Isaac Kwang-su Doh, 54, <button type="button" class="unresolved-bracket" data-bracket-info="true" title="Unresolved advance obituary template field">[died | disappeared]</button> on or about November 17 in Montreal&mdash;and I have been sitting here for some time with the cursor in it.`
+        html: `The last time I saw Isaac Sohn, a woman in a grey coat was trying to name his kettle. She stood in the doorway of his fourth-floor office holding her own elbows and said, &ldquo;The thing. For the hot.&rdquo; Isaac did not give her the word. He filled the kettle, set it on its base, and stood beside her until it clicked off. I had interviewed him nine times by then. I had never seen him wait for anything. Afterward he told me she was a lexicographer he used to work with, and I wrote that down. The Institute now asks me to finish this notice by choosing one word for a bracket&mdash;Isaac Sohn, 54, <button type="button" class="unresolved-bracket" data-bracket-info="true" title="Unresolved advance obituary template field">[died | disappeared]</button> on or about November 17 in Montreal&mdash;and I have been sitting here for some time with the cursor in it.`
       },
       {
         band: "cold", bits: 2.88,
@@ -104,23 +104,23 @@ window.ARCHIVE_DATA = {
       },
       {
         band: "cold", bits: 2.74,
-        html: `Born in Seoul in 1972 and raised in Montreal's Notre-Dame-de-Gr&acirc;ce from 1979, Doh turned personal habit into a statistical career. From age thirteen he kept daily bound notebooks, logging meals, transit delays, weather, and drafts in neat fourteen-degree slant. His empirical-Bayes shrinkage method, licensed through Sorel-Bramwell Analytics Inc. with spectral validation by his former doctoral student Mina Seo, taught Quebec hospital networks how to pull noisy individual histories back toward a clean population mean.`
+        html: `Born in Seoul in 1972 and raised in Montreal's Notre-Dame-de-Gr&acirc;ce from 1979, Sohn turned personal habit into a statistical career. From age thirteen he kept daily bound notebooks, logging meals, transit delays, weather, and drafts in neat fourteen-degree slant. His empirical-Bayes shrinkage method, licensed through Sorel-Bramwell Analytics Inc. with spectral validation by his former doctoral student Mina Seo, taught Quebec hospital networks how to pull noisy individual histories back toward a clean population mean.`
       },
       {
         band: "cold", bits: 2.61,
-        html: `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I ¶4: Doh's 2016 axiom on noise">&ldquo;The exception is the error,&rdquo; ran the epigraph on page one of Doh's 2016 monograph, later painted across the foyer wall at SLIAS.</span> When I quoted it back to him in 2024, he stared at his watch and said, &ldquo;It sounds cleaner in print than it did in a kitchen.&rdquo; I took that for modesty and left the remark in my spiral pad.`
+        html: `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I ¶4: Sohn's 2016 axiom on noise">&ldquo;The exception is the error,&rdquo; ran the epigraph on page one of Sohn's 2016 monograph, later painted across the foyer wall at SLIAS.</span> When I quoted it back to him in 2024, he stared at his watch and said, &ldquo;It sounds cleaner in print than it did in a kitchen.&rdquo; I took that for modesty and left the remark in my spiral pad.`
       },
       {
         band: "cold", bits: 2.93,
-        html: `To demonstrate the method at single-subject scale, Doh trained <code>K-0.9999</code> on forty-one years of his own notebooks and wired it to a nightly local update on <code>slias-arch-02</code>. Blind editorial panels in 2025 scored the model's phrasing as slightly steadier than Doh's own recent correspondence. Colleagues told me he seemed relieved when the audit passed.`
+        html: `To demonstrate the method at single-subject scale, Sohn trained <code>K-0.9999</code> on forty-one years of his own notebooks and wired it to a nightly local update on <code>slias-arch-02</code>. Blind editorial panels in 2025 scored the model's phrasing as slightly steadier than Sohn's own recent correspondence. Colleagues told me he seemed relieved when the audit passed.`
       },
       {
         band: "hot", bits: 4.85,
-        html: `Only one corner of the fourth-floor suite refused to look like an institute. Beside his tea tray stood six cedar 2B pencils shaved to long cones, and inside the upper right desk drawer sat a rubber-banded stack of unlined cotton index cards. The top card bore two handwritten Korean syllables&mdash;<button type="button" class="index-card-trigger" data-open-card="true" title="Inspect archival index card facsimile">참집</button>&mdash;with no date, gloss, or street number. When I asked what it meant, Doh slid the drawer shut with his hip and asked whether I took sugar.`
+        html: `Only one corner of the fourth-floor suite refused to look like an institute. Beside his tea tray stood six cedar 2B pencils shaved to long cones, and inside the upper right desk drawer sat a rubber-banded stack of unlined cotton index cards. The top card bore two handwritten Korean syllables&mdash;<button type="button" class="index-card-trigger" data-open-card="true" title="Inspect archival index card facsimile">참집</button>&mdash;with no date, gloss, or street number. When I asked what it meant, Sohn slid the drawer shut with his hip and asked whether I took sugar.`
       },
       {
         band: "cold", bits: 2.91,
-        html: `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I ¶7: Delivered keynote in Zurich on Nov 12">On November 12, according to the SLIAS faculty calendar, Doh delivered his keynote at the Symposium on Regularization in Zurich.</span> Yet when I caught his colleague Dr. Laurent Deschamps outside the Saint-Laurent subway stairs on December 1, sleet blowing sideways between us, Deschamps laughed under his collar. &ldquo;Zurich? Desmond, he never got on the plane,&rdquo; he told me. &ldquo;He emailed me his slides at eleven the night before and turned his phone off. I stood on a Swiss stage reading another man's jokes to two hundred people.&rdquo;`
+        html: `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I ¶7: Delivered keynote in Zurich on Nov 12">On November 12, according to the SLIAS faculty calendar, Sohn delivered his keynote at the Symposium on Regularization in Zurich.</span> Yet when I caught his colleague Dr. Laurent Deschamps outside the Saint-Laurent subway stairs on December 1, sleet blowing sideways between us, Deschamps laughed under his collar. &ldquo;Zurich? Desmond, he never got on the plane,&rdquo; he told me. &ldquo;He emailed me his slides at eleven the night before and turned his phone off. I stood on a Swiss stage reading another man's jokes to two hundred people.&rdquo;`
       },
       {
         band: "cold", bits: 2.79,
@@ -128,7 +128,7 @@ window.ARCHIVE_DATA = {
       },
       {
         band: "cold", bits: 2.52,
-        html: `Five days after Zurich, at <code>00:08:11 EST</code>, automated offboarding revoked Doh's building badge and signing key. The public query terminal down on Rue Saint-Laurent remains online in read-only mode, returning three mutually incompatible accounts of November 17. SLIAS Compliance holds this notice pending second signature under File <code>19-B</code>.`
+        html: `Five days after Zurich, at <code>00:08:11 EST</code>, automated offboarding revoked Sohn's building badge and signing key. The public query terminal down on Rue Saint-Laurent remains online in read-only mode, returning three mutually incompatible accounts of November 17. SLIAS Compliance holds this notice pending second signature under File <code>19-B</code>.`
       }
     ],
     minaNote: "Deschamps is right—see Exhibit E. Isaac's boarding pass for Swiss LX87 was never scanned. He stayed in Montreal on November 12."
@@ -143,14 +143,14 @@ window.ARCHIVE_DATA = {
       A: {
         id: "A",
         label: "Cluster A · Zurich (Scheduled Keynote)",
-        html: `I was in Zurich, as the faculty calendar records. On Thursday afternoon I spoke in Hall 4B, listened to two Swiss economists argue over coffee that variance is a form of conscience, and walked along the Limmat until the mist froze on my glasses. &ldquo;You look tired, Doh,&rdquo; the chair told me outside the hotel, and I told him I was taking a quiet winter leave. If Compliance failed to file the travel form, that is a clerical delay.`,
+        html: `I was in Zurich, as the faculty calendar records. On Thursday afternoon I spoke in Hall 4B, listened to two Swiss economists argue over coffee that variance is a form of conscience, and walked along the Limmat until the mist froze on my glasses. &ldquo;You look tired, Sohn,&rdquo; the chair told me outside the hotel, and I told him I was taking a quiet winter leave. If Compliance failed to file the travel form, that is a clerical delay.`,
         minaNote: null
       },
       B: {
         id: "B",
         label: "Cluster B · Jean-Talon Market (Nov 12)",
         html: `<span class="pinnable" tabindex="0" data-span="doc2-pears" data-label="Doc II Cluster B: On the twelfth I bought pears at Jean-Talon">I was here. On the twelfth I bought pears at Jean-Talon.</span> Sleet was coming down hard against the striped awning. The vendor held up a bruised bag and asked, &ldquo;Two pounds, Monsieur?&rdquo; and I said, &ldquo;Four. The soft ones.&rdquo; The paper split before I reached Boulevard Saint-Laurent, so I carried them home inside my coat. Nothing dramatic happened; a man simply stopped answering institutional mail.`,
-        minaNote: "Signed checkpoint v4.1 ends on October 30. November 12 does not exist in the forty-one-year archive. Anything v4.2 knows about November 12 entered /home/idoh/inbox/ after 23:59 on November 16."
+        minaNote: "Signed checkpoint v4.1 ends on October 30. November 12 does not exist in the forty-one-year archive. Anything v4.2 knows about November 12 entered /home/isohn/inbox/ after 23:59 on November 16."
       },
       C: {
         id: "C",
@@ -205,7 +205,7 @@ window.ARCHIVE_DATA = {
           },
           {
             key: "she", token: "she", p: 0.0003, lnp: -8.1117,
-            tailHtml: ` <span class="pinnable" tabindex="0" data-span="doc2-she" data-label="Doc II L2-02 (p=0.0003): As she once said — Seollal 1999 kitchen joke">once said on Seollal 1999, standing over the stove in our mother's apron while the rice cakes scorched at the bottom of the pot. She had my thesis introduction propped against the soy-sauce bottle and read it aloud in a CBC newsreader's voice, tapping the counter with a wooden spoon: &ldquo;Listen to yourself, Kwang-su&mdash;<em>the exception is the error.</em> God help the poor soup.&rdquo; It was a joke about me.</span>`
+            tailHtml: ` <span class="pinnable" tabindex="0" data-span="doc2-she" data-label="Doc II L2-02 (p=0.0003): As she once said — Seollal 1999 kitchen joke">once said on Seollal 1999, standing over the stove in our mother's apron while the rice cakes scorched at the bottom of the pot. She had my thesis introduction propped against the soy-sauce bottle and read it aloud in a CBC newsreader's voice, tapping the counter with a wooden spoon: &ldquo;Listen to yourself, Isaac&mdash;<em>the exception is the error.</em> God help the poor soup.&rdquo; It was a joke about me.</span>`
           }
         ]
       },
@@ -338,7 +338,7 @@ window.ARCHIVE_DATA = {
         lines: [
           {
             loc: "Bedside Sheet 4 · Nov 13",
-            html: `For <em>&ldquo;Doh's 2016 axiom on noise,&rdquo;</em> read <em>&ldquo;Hana's joke over burnt tteokguk, Seollal 1999.&rdquo;</em> She was making fun of the way I timed my tea. I printed her joke on page one under my name, and twenty-seven years later a clinic printed it back at her on letterhead.`
+            html: `For <em>&ldquo;Sohn's 2016 axiom on noise,&rdquo;</em> read <em>&ldquo;Hana's joke over burnt tteokguk, Seollal 1999.&rdquo;</em> She was making fun of the way I timed my tea. I printed her joke on page one under my name, and twenty-seven years later a clinic printed it back at her on letterhead.`
           }
         ]
       },
@@ -377,7 +377,7 @@ window.ARCHIVE_DATA = {
     /* Alternating Two Unmatched Notebooks on the Room 4E Sill (Scene 09) */
     isaacNotes: [
       `<strong>Isaac's Navy Notebook (Headwords Without Definitions · Sheets 5&ndash;9, Nov 1&ndash;16)</strong>`,
-      `Sixteen nights in the orange plastic chair beside her radiator. I stopped typing my nightly log on November 1 because there was nothing to straighten out. At two in the morning the pipes knock three times and she wakes up angry at the brochure in the hallway. &ldquo;They call the dining room a <em>commons</em>,&rdquo; she told me Tuesday, staring at the frost on the glass. &ldquo;A commons has geese, Kwang-su. This place has Jell-O.&rdquo;`,
+      `Sixteen nights in the orange plastic chair beside her radiator. I stopped typing my nightly log on November 1 because there was nothing to straighten out. At two in the morning the pipes knock three times and she wakes up angry at the brochure in the hallway. &ldquo;They call the dining room a <em>commons</em>,&rdquo; she told me Tuesday, staring at the frost on the glass. &ldquo;A commons has geese, Isaac. This place has Jell-O.&rdquo;`,
       `At the hearing on November 12, the examiner played a twelve-second clip from October 22. Her voice came out of a tiny grey speaker: <em>&ldquo;The thing. For the hot.&rdquo;</em> Then the clerk read the score sheet, and my own footnote sat at the bottom of page three in six-point type. Hana leaned over my sleeve and whispered, &ldquo;Tell the young man I still know what <em>insufferable</em> means.&rdquo; I told her to stay quiet so the board wouldn't mark agitation. She pulled her sleeve back and did not look at me for two days.`,
       `On the sixteenth I came back after dark with another bag of pears from Jean-Talon. The night orderly said the new magnetic lock for the east wing would go live on Tuesday morning at eight. I sat at her desk while she put on her grey coat and waited for her to ask where we were going. She buttoned the collar to her throat, picked up the cotton card from the corkboard, and stood by the door. <span class="pinnable" tabindex="0" data-span="doc4-sheet8" data-label="Sheet 8: Everything they used of hers, they took from the residence. Not from me.">Everything they used of hers, they took from the residence intake tapes. Not from me.</span>`,
       `Before we walked down to the street, I sat on the edge of the bed and opened my phone for three minutes. Forty-one years is a stupid habit; even leaving, my thumb went straight to the nightly entry because I could not leave a day unwritten. Three versions of the night, because I did not know which one we were in. Then I put the phone in the sink under a glass and we took the back stairs.`
@@ -393,7 +393,7 @@ window.ARCHIVE_DATA = {
           },
           {
             num: "Entry 19",
-            text: "The crooked green ones from Rougemont that bruise if you look at them harshly, sold under the red-and-white roof where the vendor still argues about the price of rain. Tell Kwang-su four pounds, not two, and not the hard ones you could break a window with."
+            text: "The crooked green ones from Rougemont that bruise if you look at them harshly, sold under the red-and-white roof where the vendor still argues about the price of rain. Tell Isaac four pounds, not two, and not the hard ones you could break a window with."
           },
           {
             num: "Entry 23",
@@ -407,28 +407,28 @@ window.ARCHIVE_DATA = {
       }
     ],
 
-    sheet10Lead: `Found on the bedside table in Room 4E when the room was unsealed—four words in Isaac Doh's steady 14° graphite hand, with one heavier, irregular strike drawn through the third word:`,
+    sheet10Lead: `Found on the bedside table in Room 4E when the room was unsealed—four words in Isaac Sohn's steady 14° graphite hand, with one heavier, irregular strike drawn through the third word:`,
     ocrTokens: [
-      { id: "tok1", word: "She", conf: "0.99", flagged: false, note: "Token 1 (“She”, conf 0.99): Steady 14° slant and uniform 2B graphite pressure consistent with I. K. Doh primary hand across Sheets 1–9." },
+      { id: "tok1", word: "She", conf: "0.99", flagged: false, note: "Token 1 (“She”, conf 0.99): Steady 14° slant and uniform 2B graphite pressure consistent with I. Sohn primary hand across Sheets 1–9." },
       { id: "tok2", word: "can", conf: "0.98", flagged: false, note: "Token 2 (“can”, conf 0.98): Primary hand; continuous baseline spacing before token 3." },
       { id: "tok3", word: "not", conf: "0.51", flagged: true, note: "Token 3 (STRUCK “not”, conf 0.51): Secondary strike pressure +38% above primary baseline; irregular terminal hook. Stroke consistent with reference specimen SB-2023-0417, line 2. Room 4E visitor log records one unescorted entry between Nov 17 sealing and Dec 4 intake: M. Seo, Dec 3, 14:12–14:29." },
-      { id: "tok4", word: "choose.", conf: "0.97", flagged: false, note: "Token 4 (“choose.”, conf 0.97): Terminal period matches I. K. Doh primary hand." }
+      { id: "tok4", word: "choose.", conf: "0.97", flagged: false, note: "Token 4 (“choose.”, conf 0.97): Terminal period matches I. Sohn primary hand." }
     ]
   },
 
   /* ------------------------------------------------------------------------
      FOUR COLD BUREAUCRATIC DISPOSITIONS (SLIAS Office of Compliance)
      Keyed to: "Who wrote 'She said the word first. I did not ask her twice.'?"
-     Notice: Hana Doh is deliberately absent from the official dropdown menu.
+     Notice: Hana Sohn is deliberately absent from the official dropdown menu.
      ------------------------------------------------------------------------ */
   endings: {
     doh: {
-      label: "Isaac K. Doh (Accept as filed · Release notice)",
-      letter: "Disposition recorded under File SLIAS-AUD-2026-19B. Desmond Achterberg's advance obituary has been released for publication with your supplied bracket entry. Administrative linkage between File 19-B and SPVM Missing Person File 26-1118-041 has been closed. Pursuant to Quebec civil procedure, the protective capacity proceeding for Hana Doh (Résidence Saint-Viateur, Room 4E) continues in absentia; with the sole recorded next of kin now entered as deceased, no family party holds standing to contest placement should the subject be located. Auxiliary Exhibit H (Pharmacie Saint-Laurent): monthly maintenance prescription for H. Doh remains uncollected as of December 9."
+      label: "Isaac Sohn (Accept as filed · Release notice)",
+      letter: "Disposition recorded under File SLIAS-AUD-2026-19B. Desmond Achterberg's advance obituary has been released for publication with your supplied bracket entry. Administrative linkage between File 19-B and SPVM Missing Person File 26-1118-041 has been closed. Pursuant to Quebec civil procedure, the protective capacity proceeding for Hana Sohn (Résidence Saint-Viateur, Room 4E) continues in absentia; with the sole recorded next of kin now entered as deceased, no family party holds standing to contest placement should the subject be located. Auxiliary Exhibit H (Pharmacie Saint-Laurent): monthly maintenance prescription for H. Sohn remains uncollected as of December 9."
     },
     undetermined: {
       label: "Undetermined (Forward all errata to SPVM)",
-      letter: "Disposition recorded under File SLIAS-AUD-2026-19B. Authorship of the thirteen-token Cluster C entry remains formally unresolved following automated purge of user crontab idoh at 00:08:11. All verified errata from your Personal Errata Slip have been transmitted verbatim to the SPVM Missing Persons liaison desk. Dr. Mina Seo has been placed on administrative review pending inquiry into the 02:51 SSH session. Résidence Saint-Viateur capacity order reactivated. Liaison confirmation logged 05:48 EST: Search radius {RADIUS}. Two units dispatched 06:10."
+      letter: "Disposition recorded under File SLIAS-AUD-2026-19B. Authorship of the thirteen-token Cluster C entry remains formally unresolved following automated purge of user crontab isohn at 00:08:11. All verified errata from your Personal Errata Slip have been transmitted verbatim to the SPVM Missing Persons liaison desk. Dr. Mina Seo has been placed on administrative review pending inquiry into the 02:51 SSH session. Résidence Saint-Viateur capacity order reactivated. Liaison confirmation logged 05:48 EST: Search radius {RADIUS}. Two units dispatched 06:10."
     },
     seo: {
       label: "Mina Seo (mseo 02:51 · Unauthorized alteration)",
@@ -454,7 +454,7 @@ window.ARCHIVE_DATA = {
     <h3>Transparent Human&ndash;AI Attribution Record</h3>
     <p>Because <em>Errata for a Living Man</em> examines who gets to speak for another person inside statistical and archival systems, its production is documented plainly:</p>
     <ul>
-      <li><strong>Human Author / Creative Director:</strong> Directed the story world, protagonist identity (Isaac Kwang-su Doh &amp; Hana Doh), multi-zone Montreal spatial progression, interactive scrollytelling form, and the unglossed Korean sibling coinage (<code>chamjib / 참집</code>).</li>
+      <li><strong>Human Author / Creative Director:</strong> Directed the story world, protagonist identity (Isaac Sohn &amp; Hana Sohn), multi-zone Montreal spatial progression, interactive scrollytelling form, and the unglossed Korean sibling coinage (<code>chamjib / 참집</code>).</li>
       <li><strong>Multi-Model Literary Orchestration &amp; Engine Verification:</strong> Story architecture, continuity auditing, and prose critique were conducted via cross-model orchestration (Gemini 4 Neon Extra High &times; Claude Opus 5.5 High). All next-token probabilities (<code>&Sigma;p &le; 1.0000</code>), semantic-entropy metrics (Farquhar et al., <em>Nature</em> 2024), and <code>cl100k_base</code> token counts are verified. Visuals run 100% procedurally on the zero-dependency <code>xikhar/pixelcore</code> WebGL2 engine with zero sprite sheets or external bitmaps.</li>
     </ul>
   `,
@@ -466,19 +466,19 @@ window.ARCHIVE_DATA = {
     title: "살아있는 자의 정오표",
     pins: {
       "PIN-01": { erratumLoc: "12월 2일 부고 · 교수 일정표", erratumText: "“11월 12일 취리히에서 기조연설을 했다”를 “스위스항공 LX87편에 탑승하지 않았으며, 세션 4B는 로랑 데샹 박사가 대독했다”로 고친다." },
-      "PIN-02": { erratumLoc: "2016년 저서 · p. 1 제사", erratumText: "“예외가 곧 오류다”의 원저자 표기를 아이작 K. 도에서 “1999년 설날 부엌에서 하나 도가 남긴 농담”으로 고친다." },
-      "PIN-03": { erratumLoc: "2024년 프로필 · SLIAS 인사 기록", erratumText: "“미혼, 캐나다 내 가족 없음, 비상 연락처: 없음”을 “누나 하나 도(59), 생비아퇴르 요양원 4E호 거주”로 고친다." },
+      "PIN-02": { erratumLoc: "2016년 저서 · p. 1 제사", erratumText: "“예외가 곧 오류다”의 원저자 표기를 아이작 손에서 “1999년 설날 부엌에서 하나 손이 남긴 농담”으로 고친다." },
+      "PIN-03": { erratumLoc: "2024년 프로필 · SLIAS 인사 기록", erratumText: "“미혼, 캐나다 내 가족 없음, 비상 연락처: 없음”을 “누나 하나 손(59), 생비아퇴르 요양원 4E호 거주”로 고친다." },
       "PIN-04": { erratumLoc: "감사 보고서 19-B · 5절 접근 통제", erratumText: "“23:41:19 이후 승인된 편집 기록 없음”을 “02:51:08–03:06:44 mseo 공개키 접속(셸 기록 0바이트)”으로 고친다." },
-      "PIN-05": { erratumLoc: "4E호 시트 8 · 11월 15일", erratumText: "“요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다”를 “2023년 4월 17일 보이스 뱅킹 동의서 SB-2023-0417(4.2조 DCSA-2.4 파생 학습 허용, 1행 아이작 도 서명)”으로 고친다." }
+      "PIN-05": { erratumLoc: "4E호 시트 8 · 11월 15일", erratumText: "“요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다”를 “2023년 4월 17일 보이스 뱅킹 동의서 SB-2023-0417(4.2조 DCSA-2.4 파생 학습 허용, 1행 아이작 손 서명)”으로 고친다." }
     },
     doc1: {
       title: "포 나인스의 사나이",
       header: "보류 부고 초고 — 제2서명 대기 중 · 기자: 데스몬드 아흐터베르크 · 2026년 12월 2일 작성",
       paragraphs: [
-        `내가 아이작 도를 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 생로랑 통계연구소(SLIAS) 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo; 아이작은 단어를 대신 말해주지 않았다. 주전자에 물을 채워 받침대에 올리고, 딸깍 소리가 날 때까지 말없이 그녀 곁에 서 있었다. 나는 그때까지 그를 아홉 번 인터뷰했지만, 그가 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 그녀가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그대로 수첩에 적었다.`,
-        `병원과 보험사, 가석방 심사위원회에 잡음 속에서 미래를 읽는 법을 가르친 수리통계학자 아이작 광수 도가 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>했다. 향년 54세. 연구소는 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 하지만, 나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`,
+        `내가 아이작 손을 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 생로랑 통계연구소(SLIAS) 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo; 아이작은 단어를 대신 말해주지 않았다. 주전자에 물을 채워 받침대에 올리고, 딸깍 소리가 날 때까지 말없이 그녀 곁에 서 있었다. 나는 그때까지 그를 아홉 번 인터뷰했지만, 그가 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 그녀가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그대로 수첩에 적었다.`,
+        `병원과 보험사, 가석방 심사위원회에 잡음 속에서 미래를 읽는 법을 가르친 수리통계학자 아이작 손이 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>했다. 향년 54세. 연구소는 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 하지만, 나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`,
         `그는 그것을 ‘포 나인스(Four Nines)’라 불렀다. 2024년 10월, 북쪽 유리창에 눈이 부딪히던 과열된 4층 연구실에서 그가 말했다. &ldquo;99.99퍼센트. 일 년에 나답지 않게 굴 수 있는 시간은 딱 52분 35초죠.&rdquo; 그는 짝이 다른 머그컵 두 개에 물을 따르고, 입구가 살짝 깨진 파란 컵을 문 쪽으로 밀어 두었다.`,
-        `1972년 서울에서 태어난 도는 1979년 부모와 누나를 따라 몬트리올로 이주했다. 열세 살 때부터 매일 제본 노트에 일상을 적기 시작해 마흔한 해 동안 단 하루도 거르지 않았다. 그 방대한 개인 기록을 학습한 예측 모델이 바로 <code>K-0.9999</code>다.`,
+        `1972년 서울에서 태어난 아이작 손은 1979년 부모와 누나를 따라 몬트리올로 이주했다. 열세 살 때부터 매일 제본 노트에 일상을 적기 시작해 마흔한 해 동안 단 하루도 거르지 않았다. 그 방대한 개인 기록을 학습한 예측 모델이 바로 <code>K-0.9999</code>다.`,
         `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;예외가 곧 오류다(The exception is the error).&rdquo; 그의 2016년 저서 첫 페이지 제사였다.</span> 내가 그 문장을 읽어주자 그는 손목시계를 내려다보며 말했다. &ldquo;부엌에서 들릴 때보다 인쇄해 놓으니 훨씬 깔끔하군요.&rdquo;`,
         `오른쪽 상단 서랍 안에는 고무줄로 묶인 무지 면지 색인 카드가 들어 있었다. 맨 위 카드에는 날짜도 뜻풀이도 주소도 없이 2B 흑연 연필로 쓴 한글 두 글자&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;만 적혀 있었다. 무슨 뜻이냐고 묻자, 아이작은 엉덩이로 서랍을 밀어 닫으며 설탕을 넣느냐고 되물었다.`,
         `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">SLIAS 교수 일정표에 따르면 아이작은 11월 12일 취리히 정규화 심포지엄에서 기조연설을 했다.</span> 하지만 12월 1일 진눈깨비가 가로로 들이치던 생로랑 지하철 계단 앞에서 만난 동료 로랑 데샹 박사는 코웃음을 쳤다. &ldquo;취리히? 데스몬드, 그 사람 비행기조차 안 탔어. 전날 밤 11시에 슬라이드만 메일로 보내고 전화기를 꺼버렸다고. 내가 스위스 강단에 서서 남의 농담을 200명 앞에서 대독했어.&rdquo;`,
@@ -508,10 +508,10 @@ window.ARCHIVE_DATA = {
         fork: { label: "세 갈래 길 · v4.2 (정확히 3개)", detail: "무지는 흩어지지만, 이건 정확히 세 갈래의 직선이다 (취리히 A / 장탈롱 배 B / 참집 C — H = 1.0986 nats, 클러스터 C에 +0.00010 미세 편향)." }
       },
       ocrNotes: {
-        tok1: "토큰 1 (“She”, 신뢰도 0.99): 시트 1~9와 동일한 아이작 K. 도의 14° 우경사 2B 흑연 필체.",
+        tok1: "토큰 1 (“She”, 신뢰도 0.99): 시트 1~9와 동일한 아이작 손의 14° 우경사 2B 흑연 필체.",
         tok2: "토큰 2 (“can”, 신뢰도 0.98): 1차 필체와 연속된 기준선.",
         tok3: "토큰 3 (취소선 “not”, 신뢰도 0.51): 1차 필압 대비 +38% 강한 2차 필압과 불규칙한 끝 갈고리. 대조 필적 SB-2023-0417 2행과 일치. 11월 17일 봉인~12월 4일 이관 사이 4E호 단독 출입 기록 1건: M. Seo, 12월 3일 14:12–14:29.",
-        tok4: "토큰 4 (“choose.”, 신뢰도 0.97): 마침표까지 아이작 K. 도의 1차 필체와 일치."
+        tok4: "토큰 4 (“choose.”, 신뢰도 0.97): 마침표까지 아이작 손의 1차 필체와 일치."
       }
     },
     doc4: {
@@ -531,18 +531,18 @@ window.ARCHIVE_DATA = {
       },
       isaacNotes: [
         `<strong>아이작의 남색 노트 (뜻풀이 없는 표제어 · 시트 5~9, 11월 1일~16일)</strong>`,
-        `라디에이터 옆 주황색 플라스틱 의자에서 보낸 열여섯 번의 밤. 11월 1일부터는 야간 일지 작성을 멈췄다. 똑바로 세울 만한 게 남아 있지 않았기 때문이다. 새벽 두 시면 난방 배관이 세 번 쿵쿵 울리고, 누나는 복도 안내 책자 문구에 화가 나서 잠에서 깬다. “식당을 ‘공용 공간(commons)’이라고 적어 놨어.” 화요일, 성에 낀 유리창을 노려보며 누나가 말했다. “광수야, 커먼즈엔 거위가 사는 거야. 여긴 젤리나 주면서.”`,
+        `라디에이터 옆 주황색 플라스틱 의자에서 보낸 열여섯 번의 밤. 11월 1일부터는 야간 일지 작성을 멈췄다. 똑바로 세울 만한 게 남아 있지 않았기 때문이다. 새벽 두 시면 난방 배관이 세 번 쿵쿵 울리고, 누나는 복도 안내 책자 문구에 화가 나서 잠에서 깬다. “식당을 ‘공용 공간(commons)’이라고 적어 놨어.” 화요일, 성에 낀 유리창을 노려보며 누나가 말했다. “아이작, 커먼즈엔 거위가 사는 거야. 여긴 젤리나 주면서.”`,
         `11월 12일 역량 심사에서 검사관은 10월 22일 녹음 12초를 틀었다. 회색 소형 스피커에서 누나 목소리가 흘러나왔다. <em>“그거. 뜨거운 거.”</em> 이어 서기가 채점표를 읽었고, 3쪽 맨 아래 6포인트 활자로 내 논문의 각주가 찍혀 있었다. 누나가 내 소매에 몸을 기울여 속삭였다. “저 젊은이한테, 나 아직 ‘참을 수 없다(insufferable)’는 단어 뜻은 안다고 전해.” 나는 심사위가 흥분 상태로 기록할까 봐 조용히 하라고 막았다. 누나는 소매를 빼고 이틀 동안 나를 쳐다보지 않았다.`,
         `16일 월요일 해 질 녘, 장탈롱 시장에서 배 한 봉지를 다시 사 들고 돌아왔다. 야간 간병인은 화요일 아침 여덟 시부터 동관 새 자석 잠금장치가 작동한다고 했다. 누나가 회색 울 코트를 걸쳐 입는 동안 나는 책상에 앉아 어디로 가느냐고 묻길 기다렸다. 누나는 코트 깃을 목 끝까지 여미고 코르크 보드에서 면지 카드 한 장을 떼어 든 채 문 앞에 섰다. <span class="pinnable" tabindex="0" data-span="doc4-sheet8" data-label="Sheet 8: Everything they used of hers, they took from the residence. Not from me.">그들이 쓴 누나 목소리는 전부 요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다.</span>`,
         `거리로 내려가기 전, 침대 모서리에 앉아 3분간 휴대전화를 열었다. 41년 버릇은 참 어리석다. 떠나는 순간까지도 하루를 비워 둘 수 없어 엄지가 저절로 야간 기록을 열었다. 우리가 어느 밤 속에 있는지 나조차 몰랐기에 밤의 버전을 셋 적어 두었다. 그러곤 전화기를 싱크대 유리컵 밑에 엎어 두고 비상 계단으로 내려갔다.`
       ],
       hanaEntries: [
         { num: "기록 14", text: "물이 성질 급해지면 비명을 지르는 스위치 달린 깡통. 이 층 직원들은 환영 안내서에 그걸 ‘음료 가열 유닛’이라 적어 놨다. 나는 그게 뭘 하는 물건인지 안다. 헷갈리는 게 아니라, 명사가 점심 먹고 돌아오길 기다리는 중일 뿐이다." },
-        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 광수한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
+        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 아이작한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
         { num: "기록 23", text: "41년 동안 자기 맥박을 반듯하게 다림질하면서도 12월에 목도리를 까먹는 남자. 1999년 탄 떡국 앞에서 내 농담을 모세 석판처럼 받아 적더니, 지금 주황 의자에 구두 끈도 안 풀고 잠들어 있다. 의사 앞에서 내 대신 또 정중하게 대답하면 서류 가방에 식은 차를 부어 버릴 거다." },
         { num: "기록 27 (마지막 · 11월 16일)", text: "4월까지 라디에이터가 쿵쿵 울리고, 뒤쪽 나무 계단이 일곱 시 전이면 파랗게 얼어붙고, 아무도 우리에게 프랑스어로 말하라고 시키지 않던 곳. 회색 코트 챙겨. 두 번 묻지 마." }
       ],
-      sheet10Lead: `봉인 해제된 4E호 침대 옆 탁자에서 발견된 열 번째 종이 — 아이작 도의 단정한 14° 2B 흑연 필체로 적힌 네 단어 중 세 번째 단어 위에, 더 무겁고 불규칙한 취소선 하나가 그어져 있다:`
+      sheet10Lead: `봉인 해제된 4E호 침대 옆 탁자에서 발견된 열 번째 종이 — 아이작 손의 단정한 14° 2B 흑연 필체로 적힌 네 단어 중 세 번째 단어 위에, 더 무겁고 불규칙한 취소선 하나가 그어져 있다:`
     },
     colophonHtml: `
       <h3>인터랙티브 시네마-북 &amp; 단행본 모드 안내</h3>
@@ -554,7 +554,7 @@ window.ARCHIVE_DATA = {
       <h3>인간–AI 협업 투명성 기록</h3>
       <p>《살아있는 자의 정오표(Errata for a Living Man)》는 통계와 아카이브 속에서 누가 타인을 대신해 말할 자격을 갖는가를 묻는 작품이므로, 제작 과정을 투명하게 밝힙니다.</p>
       <ul>
-        <li><strong>인간 작가 / 크리에이티브 디렉터:</strong> 세계관, 인물 정체성(아이작 광수 도 &amp; 하나 도), 4구역 몬트리올 공간 연출, 인터랙티브 스크롤리텔링·단행본 형식, 번역하지 않는 남매의 조어(<code>참집 / chamjib</code>) 총괄 디렉팅.</li>
+        <li><strong>인간 작가 / 크리에이티브 디렉터:</strong> 세계관, 인물 정체성(아이작 손 &amp; 하나 손), 4구역 몬트리올 공간 연출, 인터랙티브 스크롤리텔링·단행본 형식, 번역하지 않는 남매의 조어(<code>참집 / chamjib</code>) 총괄 디렉팅.</li>
         <li><strong>멀티모델 문학 오케스트레이션 및 엔진 검증:</strong> Gemini 4 Neon Extra High × Claude Opus 5.5 High 교차검증으로 서사 구조·개연성·문체를 다듬었고, 모든 토큰 확률(<code>&Sigma;p &le; 1.0000</code>), 의미 엔트로피 수치, <code>cl100k_base</code> 13토큰 계산을 실측 검증했습니다. 비주얼은 스프라이트 시트나 외부 비트맵 없이 제로-디펜던시 <code>xikhar/pixelcore</code> WebGL2 절차적 엔진으로 100% 렌더링됩니다.</li>
       </ul>
     `
