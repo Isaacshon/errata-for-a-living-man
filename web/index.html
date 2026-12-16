@@ -38,7 +38,7 @@
           <span class="brand-title">Errata for a Living Man</span>
         </button>
         <span class="bar-sep" aria-hidden="true">&middot;</span>
-        <span id="bar-scene-label" class="bar-scene-label">Scene 01 / 11</span>
+        <span id="bar-scene-label" class="bar-scene-label">Beat 01 / 22</span>
       </div>
 
       <div class="bar-right">
@@ -72,63 +72,60 @@
   </header>
 
   <!-- ======================================================================
-       MAIN SPLIT CINEMA-BOOK STAGE (Left: Live Montreal Film | Right: Book)
+       UNIFIED LIVING CINEMA-BOOK STAGE (Top: Full-Width Pixel World | Bottom: Beat Deck)
        ====================================================================== -->
   <main id="filmbook-stage" class="filmbook-stage">
-    <!-- LEFT: LIVE AUTO-CHOREOGRAPHED PIXELCORE MONTREAL STAGE -->
-    <section class="cinema-column" aria-label="Live pixel-animated Montreal scene">
+    <!-- TOP: FULL-WIDTH LIVING MONTREAL PIXEL CINEMA STAGE -->
+    <section class="cinema-column" aria-label="Live pixel-animated Montreal cinema stage">
       <div class="cinema-inner">
         <div class="cinema-slate">
-          <span id="cinema-act-tag" class="cinema-act-tag">ACT I &middot; ZONE I</span>
-          <span id="cinema-location" class="cinema-location">4F SLIAS Office, Montreal</span>
+          <div class="slate-left">
+            <span id="cinema-act-tag" class="cinema-act-tag">ACT I &middot; ZONE I</span>
+            <span class="slate-dot" aria-hidden="true">&middot;</span>
+            <span id="cinema-location" class="cinema-location">4F SLIAS Office, Montreal</span>
+          </div>
+          <div class="slate-right">
+            <span class="tel-item"><span class="tel-k">MONTREAL</span> <strong id="tel-calib">&minus;9&deg;C</strong></span>
+            <span id="spvm-circle-chip" class="spvm-circle-chip" title="Montreal coordinate contour">
+              <svg id="spvm-radar-svg" viewBox="0 0 44 24" width="40" height="22" aria-hidden="true">
+                <line x1="2" y1="12" x2="42" y2="12" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
+                <line x1="22" y1="2" x2="22" y2="22" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
+                <circle cx="22" cy="12" r="10.5" fill="none" stroke="rgba(160,178,198,0.18)" stroke-width="0.6" />
+                <circle id="spvm-radius-ring" cx="22" cy="12" r="10.5" fill="rgba(217,88,69,0.12)" stroke="#e6604c" stroke-width="1.2" stroke-dasharray="2 1.5" />
+                <circle cx="22" cy="12" r="1.4" fill="#e6604c" />
+              </svg>
+              <strong id="tel-state">11.4 km</strong>
+            </span>
+          </div>
         </div>
 
         <div class="cinema-frame">
           <canvas id="view" tabindex="0" aria-label="Errata for a Living Man — live lit pixel-art Montreal stage"></canvas>
           <div id="cinema-live-badge" class="cinema-live-badge" hidden></div>
+          <!-- Live World-Anchored Speech & Interactive Object Callout Layer -->
+          <div id="stage-cue-layer" class="stage-cue-layer" hidden>
+            <button id="stage-cue-bubble" class="stage-cue-bubble" type="button"></button>
+          </div>
         </div>
-
-        <div class="cinema-scroll-track" aria-hidden="true">
-          <div id="cinema-scroll-fill" class="cinema-scroll-fill"></div>
-        </div>
-
-        <!-- Calm Case Strip + Quiet Unlabelled Shrinking Montreal Radius Circle -->
-        <div id="cinema-telemetry" class="cinema-telemetry" aria-label="Case status strip">
-          <span class="tel-item"><span class="tel-k">CASE</span> <strong id="tel-entropy">19-B</strong></span>
-          <span class="tel-sep" aria-hidden="true">&middot;</span>
-          <span class="tel-item"><span class="tel-k">MONTREAL</span> <strong id="tel-calib">−9°C</strong></span>
-          <span class="tel-sep" aria-hidden="true">&middot;</span>
-          <span id="spvm-circle-chip" class="spvm-circle-chip" title="Montreal coordinate contour">
-            <svg id="spvm-radar-svg" viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">
-              <line x1="2" y1="12" x2="42" y2="12" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
-              <line x1="22" y1="2" x2="22" y2="22" stroke="rgba(160,178,198,0.22)" stroke-width="0.7" />
-              <circle cx="22" cy="12" r="10.5" fill="none" stroke="rgba(160,178,198,0.18)" stroke-width="0.6" />
-              <circle id="spvm-radius-ring" cx="22" cy="12" r="10.5" fill="rgba(217,88,69,0.12)" stroke="#e6604c" stroke-width="1.2" stroke-dasharray="2 1.5" />
-              <circle cx="22" cy="12" r="1.4" fill="#e6604c" />
-            </svg>
-            <strong id="tel-state">11.4 km</strong>
-          </span>
-        </div>
-
-        <div class="cinema-caption-row">
-          <p id="cinema-caption" class="cinema-caption"></p>
-          <span id="cinema-beat-pill" class="cinema-beat-pill">CUT 1 / 3 · SCROLL</span>
-        </div>
-
-        <nav id="scene-timeline" class="scene-timeline" aria-label="Film scenes"></nav>
       </div>
     </section>
 
-    <!-- RIGHT: CALM, SPACIOUS EDITORIAL BOOK PAGE -->
-    <section class="book-column" aria-label="Literary book page">
+    <!-- BOTTOM: CALM, ULTRA-LEGIBLE SINGLE-BEAT EDITORIAL DECK -->
+    <section class="book-column" aria-label="Story beat deck">
+      <div class="beat-progress-bar" aria-hidden="true">
+        <div id="cinema-scroll-fill" class="cinema-scroll-fill"></div>
+      </div>
       <div id="book-scroll" class="book-scroll" tabindex="-1">
         <article id="book-page" class="book-page"></article>
       </div>
 
       <footer class="book-footer">
-        <button id="btn-scene-prev" class="btn-book-nav" type="button">&larr; Previous</button>
-        <span id="book-page-num" class="book-page-num">01 / 11</span>
-        <button id="btn-scene-next" class="btn-book-next" type="button">Continue &rarr;</button>
+        <button id="btn-scene-prev" class="btn-book-nav" type="button">&larr; Back</button>
+        <div class="footer-center">
+          <nav id="scene-timeline" class="scene-timeline" aria-label="Story beats"></nav>
+          <span id="book-page-num" class="book-page-num">01 / 22</span>
+        </div>
+        <button id="btn-scene-next" class="btn-book-next" type="button">Next Beat &rarr;</button>
       </footer>
     </section>
   </main>

@@ -1,12 +1,11 @@
 /* ==========================================================================
-   Errata for a Living Man — "THE KETTLE" Film-Book Director (archive_ui.js)
-   11 zero-spoiler choreographed scenes across four Montreal winter zones:
-     Zone I   (Scenes 01–02): 4F SLIAS Office (Doorway, Kettle, Drawer)
-     Zone II  (Scenes 03–04): Rue Saint-Laurent -9°C (Market, Pharmacy, Depot, Kiosk)
-     Zone III (Scenes 05–07): Résidence Saint-Viateur (Mina, Director Tremblay, Scope)
-     Zone IV  (Scenes 08–11): Room 4E Sill & Snowy Montreal Duplex Porch (참집)
-   Features: Unlabelled shrinking SPVM search circle · Bilingual EN/KR guide ·
-   50/50 Compare light-table · W3C XML 1.0 SVG Slip · Hana NOT FILED gesture.
+   Errata for a Living Man — Single-Beat Living Cinema-Book (archive_ui.js)
+   22 world-coupled, rhythm-locked beats across four Montreal winter zones:
+     - Full-width 16:9 WebGL2 stage coupled 1:1 with centered single-beat prose
+     - Live world-anchored diegetic speech & interactive object callouts
+     - Zero key-hold skipping (e.repeat blocked + 380ms guard + World-Action Gates)
+     - Complete bilingual literary reading mode (EN default / natural literary KR)
+     - Full 4-Document Archive & 50/50 Compare + W3C XML 1.0 SVG Slip
    ========================================================================== */
 
 (function () {
@@ -19,7 +18,8 @@
     playStampThud() {}, playBulkheadOpen() {}, playPencilScratch() {}, playErrorTap() {},
   };
 
-  const STORAGE_KEY = "errata_living_man_kettle_v9";
+  const STORAGE_KEY = "errata_living_man_cinema_v10";
+  const BEAT_COOLDOWN_MS = 380;
   const VALID_DOCS = ["doc1", "doc2", "doc3", "doc4"];
   const VALID_ALIBIS = ["A", "B", "C"];
   const VALID_PINS = Object.keys(DATA.pins);
@@ -28,198 +28,230 @@
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     11 ZERO-SPOILER FILM-BOOK SCENES (Stage directions & atmosphere ONLY)
+     22 CHOREOGRAPHED WORLD-COUPLED BEATS (1 Beat = 1 Camera Cut + 1 Live Cue)
      ------------------------------------------------------------------------ */
-  const SCENES = [
+  const BEATS = [
+    // ---- ACT I · ZONE I: 4F SLIAS OFFICE (Beats 0..5) ----
     {
-      id: 0, act: "ACT I · ZONE I", doc: "doc1", x: 118, spotlight: "r1-door",
-      locEn: "4F SLIAS Office, Montreal", locKr: "몬트리올 SLIAS 4층 연구실",
-      captionEn: "December 9, 2026. Overheated glass on the fourth floor; sleet tapping the north pane.",
-      captionKr: "2026년 12월 9일. 난방이 과한 4층 유리 연구실. 북쪽 창문에 진눈깨비가 부딪힌다.",
-      nextEn: "Inspect Desk & Drawer", nextKr: "책상과 상단 서랍 살피기",
-      beats: [
-        { at: 0.00, x: 76,  pose: "idle",    facing: -1, camOffsetX: 30, spotlight: "r1-door",
-          en: "Fourth-floor doorway ajar onto the dim corridor. Steam still hangs near the tea tray.",
-          kr: "복도 쪽으로 반쯤 열린 4층 문턱. 찻상 위 주전자에서 아직 김이 오르고 있다." },
-        { at: 0.36, x: 256, pose: "inspect", facing: 1,  camOffsetX: 28, spotlight: "r1-kettle",
-          en: "Two mismatched mugs beside the steel kettle—one white, one cracked blue closer to the door.",
-          kr: "스테인리스 주전자 옆 짝이 다른 머그컵 두 개. 흰 컵 하나, 문 쪽으로 밀어 둔 금 간 파란 컵 하나." },
-        { at: 0.72, x: 356, pose: "read",    facing: 1,  camOffsetX: 22, spotlight: "r1-desk",
-          en: "Achterberg's held draft lies under the desk lamp. Snow gathers along the outer sill.",
-          kr: "스탠드 불빛 아래 아흐터베르크의 보류된 부고 초고가 놓여 있다. 창틀 바깥에 눈이 쌓인다." },
-      ],
+      id: 0, act: "ACT I · ZONE I", doc: "doc1", x: 74, pose: "idle", facing: -1, camOffsetX: 28,
+      spotlight: "r1-door",
+      locEn: "4F SLIAS Office · Doorway", locKr: "SLIAS 4층 연구실 · 문턱",
+      voiceEn: "DESMOND ACHTERBERG · HELD NOTICE", voiceKr: "데스몬드 아흐터베르크 · 보류된 부고 초고",
+      cue: { x: 46, y: 150, speakerEn: "WOMAN IN GREY COAT", speakerKr: "회색 코트의 여자", textEn: "“The thing. For the hot.”", textKr: "“그거. 뜨거운 거.”", propId: "r1-door" },
+      nextEn: "Watch Isaac at the Kettle", nextKr: "주전자 앞 아이작 보기",
     },
     {
-      id: 1, act: "ACT I · ZONE I", doc: "doc1", x: 374, spotlight: "r1-drawer",
-      locEn: "Walnut Desk & Upper Drawer", locKr: "책상 · 상단 서랍 · 취리히 비트리느",
-      captionEn: "Upper right drawer ajar beside the lamp; a framed programme hangs near the exit.",
-      captionKr: "스탠드 옆으로 반쯤 열린 상단 서랍. 출구 벽면에 취리히 학회 안내판이 걸려 있다.",
-      nextEn: "Step Out onto Rue Saint-Laurent", nextKr: "눈 내리는 생로랑 거리로 나가기",
-      beats: [
-        { at: 0.00, x: 368, pose: "read",    facing: 1,  camOffsetX: 18, spotlight: "r1-desk",
-          en: "The fourth-floor heat hums quietly. Click the desk or toggle Surprisal X-Ray to inspect the text.",
-          kr: "난방기 소리가 낮게 울린다. 책상을 클릭하거나 Surprisal X-Ray를 켜 문장의 밀도를 살필 수 있다." },
-        { at: 0.42, x: 430, pose: "inspect", facing: 1,  camOffsetX: 18, spotlight: "r1-drawer",
-          en: "Upper right drawer: a rubber-banded stack of unlined cotton index cards.",
-          kr: "상단 서랍 안, 고무줄로 묶인 무지 면지 색인 카드 묶음." },
-        { at: 0.78, x: 562, pose: "lookup",  facing: 1,  camOffsetX: -8, spotlight: "r1-zurich",
-          en: "Beside the glass exit door hangs the framed Zurich programme from November 12.",
-          kr: "유리 출구 옆 벽면에 11월 12일 취리히 심포지엄 프로그램이 걸려 있다." },
-      ],
+      id: 1, act: "ACT I · ZONE I", doc: "doc1", x: 252, pose: "inspect", facing: 1, camOffsetX: 24,
+      spotlight: "r1-kettle", gateProp: "r1-kettle",
+      gateCheck: (st) => st.doneGates.includes("kettle"),
+      gatePromptEn: "Click the steaming kettle in the office (or tap below)",
+      gatePromptKr: "화면 속 끓는 주전자를 클릭하세요 (또는 아래 버튼)",
+      gateBtnEn: "Inspect Kettle & Two Mugs", gateBtnKr: "주전자와 머그컵 2개 살피기",
+      locEn: "4F SLIAS Office · Tea Console", locKr: "SLIAS 4층 연구실 · 찻상과 주전자",
+      voiceEn: "DESMOND ACHTERBERG · HELD NOTICE", voiceKr: "데스몬드 아흐터베르크 · 보류된 부고 초고",
+      cue: { x: 266, y: 222, speakerEn: "CLICK IN SCENE · KETTLE", speakerKr: "화면 클릭 · 주전자", textEn: "Two mugs — one white, one cracked blue", textKr: "짝 다른 머그컵 둘 — 흰 컵과 금 간 파란 컵", propId: "r1-kettle" },
+      nextEn: "Step to the Walnut Desk", nextKr: "호두나무 책상으로 다가가기",
     },
     {
-      id: 2, act: "ACT II · ZONE II", doc: "doc2", x: 742, spotlight: "r2-market",
-      locEn: "Rue Saint-Laurent · −9°C", locKr: "생로랑 거리 · 영하 9°C 야외",
-      captionEn: "Outside at −9°C. Sodium streetlamps over wet black asphalt; sleet across the market awning.",
-      captionKr: "영하 9도의 몬트리올 밤거리. 젖은 아스팔트 위로 나트륨 가로등이 비치고 시장 천막에 진눈깨비가 들이친다.",
-      nextEn: "Step to the Street Kiosk", nextKr: "거리 아카이브 단말기로 이동",
-      beats: [
-        { at: 0.00, x: 742, pose: "lookup",  facing: 1,  camOffsetX: 34, spotlight: "r2-market",
-          en: "Jean-Talon's striped canvas awning creaks in the wind above a crate of late-season pears.",
-          kr: "바람에 흔들리는 장탈롱 시장 줄무늬 천막 아래, 늦가을 배 상자와 젖은 종이봉투가 놓여 있다." },
-        { at: 0.38, x: 906, pose: "idle",    facing: 1,  camOffsetX: 28, spotlight: "r2-pharmacy",
-          en: "Next door, Pharmacie Saint-Laurent's green neon cross reflects across the salted curb.",
-          kr: "바로 옆 생로랑 약국의 초록 네온 십자가가 염화칼슘 뿌려진 젖은 도로 위에 길게 번진다." },
-        { at: 0.74, x: 1038, pose: "inspect", facing: 1,  camOffsetX: 22, spotlight: "r2-depot",
-          en: "At the bus shelter, a waiting commuter's breath clouds the glass beneath the departure board.",
-          kr: "버스 정류장 유리 부스 안, 행인의 입김이 영하의 공기로 흩어진다. 전광판 불빛이 깜빡인다." },
-      ],
+      id: 2, act: "ACT I · ZONE I", doc: "doc1", x: 348, pose: "read", facing: 1, camOffsetX: 18,
+      spotlight: "r1-books",
+      locEn: "4F SLIAS Office · Desk & Shelves", locKr: "SLIAS 4층 연구실 · 책상과 41년 서가",
+      voiceEn: "OCTOBER 2024 PROFILE · RECALLED", voiceKr: "2024년 10월 프로필 기록",
+      cue: { x: 152, y: 112, speakerEn: "2016 MONOGRAPH", speakerKr: "2016년 저서 첫 페이지", textEn: "“The exception is the error.”", textKr: "“예외가 곧 오류다.”", propId: "r1-books" },
+      nextEn: "Inspect the Ajar Upper Drawer", nextKr: "반쯤 열린 상단 서랍 열어보기",
     },
     {
-      id: 3, act: "ACT II · ZONE II", doc: "doc2", x: 1178, spotlight: "r2-console",
-      locEn: "SLIAS Public Archive Kiosk · Rue Saint-Laurent", locKr: "생로랑 거리 SLIAS 공개 아카이브 단말기",
-      captionEn: "Snow collects on the steel hood of the read-only street terminal. Cobalt light on wet gloves.",
-      captionKr: "읽기 전용 거리 단말기 지붕 위로 눈이 쌓인다. 푸른 화면 빛이 젖은 아스팔트에 떨어진다.",
-      nextEn: "Enter Résidence Saint-Viateur", nextKr: "생비아퇴르 요양원으로 들어가기",
-      beats: [
-        { at: 0.00, x: 1164, pose: "inspect", facing: 1,  camOffsetX: 16, spotlight: "r2-console",
-          en: "The public K-0.9999 terminal hums in the snow. Blue underlined words open the probability distribution.",
-          kr: "눈 속에서 K-0.9999 공개 단말기가 낮게 돌아간다. 본문의 파란 밑줄 단어를 누르면 후보 확률이 열린다." },
-        { at: 0.50, x: 1192, pose: "read",    facing: -1, camOffsetX: -16, spotlight: "r2-console",
-          en: "Sleet ticks against the booth glass while the cursor blinks on the street display.",
-          kr: "부스 유리창에 진눈깨비가 부딪히는 동안 거리 화면의 커서가 깜빡인다." },
-      ],
+      id: 3, act: "ACT I · ZONE I", doc: "doc1", x: 426, pose: "inspect", facing: 1, camOffsetX: 16,
+      spotlight: "r1-drawer", gateProp: "r1-drawer",
+      gateCheck: (st) => st.doneGates.includes("drawer"),
+      gatePromptEn: "Click the ajar desk drawer (or flip Card #01 below)",
+      gatePromptKr: "열린 서랍을 클릭하거나 아래 카드 #01을 뒤집어 보세요",
+      gateBtnEn: "Open Upper Drawer & X-Ray", gateBtnKr: "상단 서랍 열기 & X-Ray 켜기",
+      locEn: "4F SLIAS Office · Upper Drawer", locKr: "SLIAS 4층 연구실 · 상단 서랍",
+      voiceEn: "ARCHIVAL ARTIFACT · CARD #01", voiceKr: "서랍 속 유물 · 색인 카드 #01",
+      cue: { x: 430, y: 242, speakerEn: "CLICK IN SCENE · DRAWER", speakerKr: "화면 클릭 · 상단 서랍", textEn: "4.85 b/tok · Unlined cotton cards", textKr: "4.85 b/tok · 고무줄 묶인 무지 면지 카드", propId: "r1-drawer" },
+      nextEn: "Check the Zurich Programme", nextKr: "출구 옆 취리히 안내판 확인",
     },
     {
-      id: 4, act: "ACT III · ZONE III", doc: "doc3", x: 1356, spotlight: "r3-audit",
-      locEn: "Résidence Saint-Viateur · Courtyard Corridor", locKr: "생비아퇴르 요양원 · 안뜰 복도",
-      captionEn: "Warm corridor tile smelling of lemon soap. Through the tall glass, snow drifts across the courtyard birches.",
-      captionKr: "레몬 세제 냄새가 감도는 따뜻한 요양원 복도. 큰 유리창 너머 안뜰 자작나무 사이로 눈이 내린다.",
-      nextEn: "Speak with Director Tremblay", nextKr: "트랑블레 원장과의 면담 및 로그 보기",
-      beats: [
-        { at: 0.00, x: 1356, pose: "idle",    facing: 1,  camOffsetX: 40, spotlight: "r3-audit",
-          en: "Dr. Mina Seo sits at the visitor table beside a paper cup of cooling coffee and a marked-up draft.",
-          kr: "방문자 테이블에 앉은 미나 서 박사. 식어가는 종이컵 커피 옆으로 붉은 줄이 그어진 7차 초고가 펼쳐져 있다." },
-        { at: 0.44, x: 1712, pose: "lookup",  facing: 1,  camOffsetX: 28, spotlight: "r3-scope",
-          en: "Mounted beside the snowy courtyard window, the clinical monitor cycles through three cluster views.",
-          kr: "눈 내리는 안뜰 창 옆에 걸린 임상 모니터가 세 가지 군집 분포를 전환한다." },
-        { at: 0.78, x: 1742, pose: "read",    facing: 1,  camOffsetX: 16, spotlight: "r3-scope",
-          en: "Click the scope on the wall or use the controls on the right page to inspect the raw numbers.",
-          kr: "벽면 스코프를 직접 클릭하거나 오른쪽 버튼으로 원시 수치를 확인할 수 있다." },
-      ],
+      id: 4, act: "ACT I · ZONE I", doc: "doc1", x: 562, pose: "lookup", facing: 1, camOffsetX: -12,
+      spotlight: "r1-zurich",
+      locEn: "Rue Saint-Laurent Subway Stairs · Dec 1", locKr: "생로랑 지하철 계단 앞 · 12월 1일",
+      voiceEn: "DR. LAURENT DESCHAMPS · IN THE SLEET", voiceKr: "로랑 데샹 박사 · 진눈깨비 속 증언",
+      cue: { x: 584, y: 126, speakerEn: "DR. DESCHAMPS", speakerKr: "데샹 박사", textEn: "“Zurich? He never got on the plane.”", textKr: "“취리히? 비행기조차 타지 않았어.”", propId: "r1-zurich" },
+      nextEn: "Check HR Biographical Sheet", nextKr: "SLIAS 인사 기록 확인",
     },
     {
-      id: 5, act: "ACT III · ZONE III", doc: "doc3", x: 1478, spotlight: "r3-director",
-      locEn: "Courtyard Glass · Field Interviews & Logs", locKr: "안뜰 유리창 앞 · 현장 면담과 시스템 기록",
-      captionEn: "Director Sylvie Tremblay stands by the courtyard pane holding a wooden clipboard.",
-      captionKr: "안뜰 유리창 앞에 실비 트랑블레 원장이 나무 클립보드를 안고 서 있다.",
-      nextEn: "Inspect the Visitor Log & Cabinet", nextKr: "방문자 장부와 기록 캐비닛 확인",
-      beats: [
-        { at: 0.00, x: 1470, pose: "idle",    facing: 1,  camOffsetX: 28, spotlight: "r3-director",
-          en: "Outside the courtyard glass, wind lifts loose snow off the terrace bench.",
-          kr: "유리창 밖 안뜰 벤치 위로 바람이 마른 눈을 흩날린다." },
-        { at: 0.48, x: 1564, pose: "read",    facing: -1, camOffsetX: 14, spotlight: "r3-director",
-          en: "Mina's field transcript and the server log printouts sit clipped together beside the pharmacy receipt.",
-          kr: "미나의 현장 녹취록과 약국 영수증, 서버 로그 출력물이 한 묶음으로 끼워져 있다." },
-        { at: 0.80, x: 1712, pose: "inspect", facing: 1,  camOffsetX: 20, spotlight: "r3-cabinet",
-          en: "Down the hall sits the walnut visitor ledger beside the locked records drawers.",
-          kr: "복도 끝 호두나무 대 위에 방문자 출입 장부와 잠긴 기록 캐비닛이 놓여 있다." },
-      ],
+      id: 5, act: "ACT I · ZONE I", doc: "doc1", x: 598, pose: "idle", facing: 1, camOffsetX: 0,
+      spotlight: "r1-zurich",
+      locEn: "SLIAS Glass Exit · Night Snow", locKr: "SLIAS 유리 출구 · 영하 9°C 밤눈",
+      voiceEn: "DESMOND ACHTERBERG · CLOSING NOTE", voiceKr: "데스몬드 아흐터베르크 · 취재 마감",
+      cue: { x: 598, y: 214, speakerEn: "OUTSIDE · −9°C", speakerKr: "건물 밖 · 영하 9°C", textEn: "Public terminal online on Rue Saint-Laurent", textKr: "생로랑 거리 공개 단말기 작동 중", propId: null },
+      nextEn: "Step Out onto Rue Saint-Laurent →", nextKr: "눈 내리는 생로랑 거리로 나가기 →",
+    },
+
+    // ---- ACT II · ZONE II: RUE SAINT-LAURENT -9°C OPEN NIGHT (Beats 6..9) ----
+    {
+      id: 6, act: "ACT II · ZONE II", doc: "doc2", x: 742, pose: "lookup", facing: 1, camOffsetX: 30,
+      spotlight: "r2-market",
+      locEn: "Rue Saint-Laurent · Jean-Talon Stall (−9°C)", locKr: "생로랑 거리 · 장탈롱 시장 가판대 (−9°C)",
+      voiceEn: "OUTDOORS · JEAN-TALON MARKET", voiceKr: "야외 현장 · 장탈롱 시장 천막 아래",
+      cue: { x: 758, y: 224, speakerEn: "MARKET VENDOR", speakerKr: "시장 상인", textEn: "“Four pounds, Monsieur? The soft ones?”", textKr: "“무른 배로 4파운드요? 봉투가 찢어질 텐데.”", propId: "r2-market" },
+      nextEn: "Walk Past the Pharmacy", nextKr: "생로랑 약국 앞으로 걷기",
     },
     {
-      id: 6, act: "ACT III · ZONE III", doc: "doc3", x: 1742, spotlight: "r3-cabinet",
-      locEn: "Visitor Ledger & Secure-Unit Door", locKr: "방문자 장부와 보안 병동 문",
-      captionEn: "Four indicator LEDs glow above the east-wing magnetic lock at the end of the corridor.",
-      captionKr: "복도 끝 동쪽 병동 자석 잠금 문 위로 네 개의 표시등이 희미하게 빛난다.",
-      nextEn: "Open the Door to Room 4E", nextKr: "4E호 보안 문을 열고 들어가기",
-      beats: [
-        { at: 0.00, x: 1742, pose: "inspect", facing: 1,  camOffsetX: 18, spotlight: "r3-cabinet",
-          en: "The visitor sign-in ledger lies open to December on top of the locked records cabinet.",
-          kr: "잠긴 기록 캐비닛 위 방문자 장부가 12월 쪽으로 펼쳐져 있다." },
-        { at: 0.55, x: 1868, pose: "inspect", facing: 1,  camOffsetX: 18, spotlight: "r4-seal",
-          en: "At the east end of the hall stands the magnetic door to Room 4E.",
-          kr: "복도 동쪽 끝에 4E호로 이어지는 자석 보안 문이 닫혀 있다." },
-      ],
+      id: 7, act: "ACT II · ZONE II", doc: "doc2", x: 906, pose: "inspect", facing: 1, camOffsetX: 24,
+      spotlight: "r2-pharmacy",
+      locEn: "Pharmacie Saint-Laurent · Neon Cross", locKr: "생로랑 약국 · 초록 네온 십자가",
+      voiceEn: "DISPENSING LOG · DEC 9 CHECK", voiceKr: "약국 조제 기록 · 12월 9일 조회",
+      cue: { x: 960, y: 138, speakerEn: "PHARMACIE SAINT-LAURENT", speakerKr: "생로랑 약국", textEn: "H. DOH · Dec 1 · NOT COLLECTED", textKr: "H. DOH · 12월 1일 처방 · 미수령", propId: "r2-pharmacy" },
+      nextEn: "Step to the Bus Shelter", nextKr: "버스 정류장으로 걸어가기",
     },
     {
-      id: 7, act: "ACT IV · ZONE IV", doc: "doc4", x: 1986, spotlight: "r4-board",
-      locEn: "Room 4E · Corkboard", locKr: "4E호 · 코르크 보드",
-      captionEn: "Pale Montreal morning light across cream plaster. Index cards pinned along a corkboard.",
-      captionKr: "크림색 벽면 위로 맑은 몬트리올 아침 빛이 번진다. 코르크 보드 가득 색인 카드가 꽂혀 있다.",
-      nextEn: "Walk to the Sunlit Sill", nextKr: "햇살 비치는 창턱으로 이동",
-      beats: [
-        { at: 0.00, x: 1986, pose: "idle",    facing: 1,  camOffsetX: 34, spotlight: "r4-board",
-          en: "The magnetic latch releases with a dull click. Cold air from the window meets radiator heat.",
-          kr: "자석 잠금이 둔탁한 소리를 내며 열렸다. 창가의 찬 공기와 라디에이터 온기가 섞인다." },
-        { at: 0.55, x: 2046, pose: "read",    facing: 1,  camOffsetX: 24, spotlight: "r4-board",
-          en: "Pinned to the corkboard: worn dictionary slips in a steady print hand beside newer pencil cards.",
-          kr: "코르크 보드에는 오래된 사전 정오표 카드들과 새로 꽂힌 연필 카드들이 나란히 붙어 있다." },
-      ],
+      id: 8, act: "ACT II · ZONE II", doc: "doc2", x: 1038, pose: "inspect", facing: 1, camOffsetX: 20,
+      spotlight: "r2-depot", gateProp: "r2-depot",
+      gateCheck: (st) => st.filedPins.includes("PIN-01"),
+      gatePromptEn: "Ask K-0.9999 below (or click the bus depot) & file Erratum #1",
+      gatePromptKr: "K-0.9999에게 질문(또는 정류장 클릭) 후 정오표 #1을 제출하세요",
+      gateBtnEn: "Ask K-0.9999 at the Depot", gateBtnKr: "버스 정류장에서 K-0.9999 호출",
+      locEn: "Bus Shelter · K-0.9999 Street Feed", locKr: "버스 정류장 · K-0.9999 3중 분기",
+      voiceEn: "DOCUMENT II · ADAPTER v4.2 (UNSIGNED)", voiceKr: "문서 II · K-0.9999 미서명 어댑터 v4.2",
+      cue: { x: 1044, y: 158, speakerEn: "CLICK IN SCENE · BUS DEPOT", speakerKr: "화면 클릭 · 버스 정류장 전광판", textEn: "Three accounts of November 16", textKr: "11월 16일에 대한 서로 다른 세 가지 대답", propId: "r2-depot" },
+      nextEn: "Approach the SLIAS Street Kiosk", nextKr: "파란 SLIAS 거리 단말기로 이동",
     },
     {
-      id: 8, act: "ACT IV · ZONE IV", doc: "doc4", x: 2142, spotlight: "r4-sill",
-      locEn: "Room 4E Sill · Two Notebooks", locKr: "4E호 창턱 · 짝 없는 두 권의 노트",
-      captionEn: "Radiator pipes ticking softly under the tall window. Two notebooks and six cedar pencils along the sill.",
-      captionKr: "높은 창 아래 라디에이터 배관이 나지막이 울린다. 창턱에 노트 두 권과 연필 여섯 자루가 놓여 있다.",
-      nextEn: "Step Out onto the Duplex Porch", nextKr: "눈 쌓인 듀플렉스 현관으로 나가기",
-      beats: [
-        { at: 0.00, x: 2132, pose: "idle",    facing: 1,  camOffsetX: 34, spotlight: "r4-sill",
-          en: "Beside a chipped white mug sit two notebooks—one navy, one sage—and six shaved cedar pencils.",
-          kr: "이 빠진 흰 머그컵 옆에 남색과 쑥색 노트 두 권, 깎아 둔 삼나무 연필 여섯 자루가 가지런하다." },
-        { at: 0.45, x: 2210, pose: "inspect", facing: 1,  camOffsetX: 24, spotlight: "r4-sill",
-          en: "An orange molded plastic chair sits tucked against the radiator.",
-          kr: "주황색 플라스틱 의자 하나가 라디에이터 쪽으로 바짝 당겨져 있다." },
-        { at: 0.80, x: 2258, pose: "read",    facing: 1,  camOffsetX: 24, spotlight: "r4-sill",
-          en: "Beyond the screen door propped slightly ajar lies cold morning air and fresh snow.",
-          kr: "살짝 열려 있는 나무 방충문 너머로 차가운 아침 공기와 새로 내린 눈이 보인다." },
-      ],
+      id: 9, act: "ACT II · ZONE II", doc: "doc2", x: 1178, pose: "inspect", facing: 1, camOffsetX: 12,
+      spotlight: "r2-console", gateProp: "r2-console",
+      gateCheck: (st) => st.filedPins.includes("PIN-02"),
+      gatePromptEn: "Click “I [0.9977]” below → select “she [0.0003]” & file Erratum #2",
+      gatePromptKr: "아래 파란 토큰 “I [0.9977]”을 눌러 “she [0.0003]” 선택 후 정오표 #2 제출",
+      gateBtnEn: "Focus Probability Lens", gateBtnKr: "확률 렌즈 열기",
+      locEn: "SLIAS Public Kiosk · Probability Lens", locKr: "SLIAS 거리 단말기 · 확률 렌즈",
+      voiceEn: "DOCUMENT II · NEXT-TOKEN DISTRIBUTION", voiceKr: "문서 II · 억눌린 다음 토큰 확률 분포",
+      cue: { x: 1188, y: 156, speakerEn: "STREET KIOSK · LENS", speakerKr: "거리 단말기 · 확률 렌즈", textEn: "As [I · 0.9977] once said…", textKr: "“As [I · 0.9977] once said…”", propId: "r2-console" },
+      nextEn: "Enter Résidence Saint-Viateur →", nextKr: "생비아퇴르 요양원으로 들어가기 →",
+    },
+
+    // ---- ACT III · ZONE III: RÉSIDENCE SAINT-VIATEUR (Beats 10..15) ----
+    {
+      id: 10, act: "ACT III · ZONE III", doc: "doc3", x: 1356, pose: "idle", facing: 1, camOffsetX: 34,
+      spotlight: "r3-audit", gateProp: "r3-audit",
+      gateCheck: (st) => st.filedPins.includes("PIN-03"),
+      gatePromptEn: "Compare Exhibit F with the HR profile & file Erratum #3",
+      gatePromptKr: "실종 전단(증빙 F)과 인사 기록을 대조해 정오표 #3을 제출하세요",
+      gateBtnEn: "Toggle Mina's Track Changes", gateBtnKr: "미나의 변경 이력(Track Changes) 전환",
+      locEn: "Résidence Saint-Viateur · Mina's Table", locKr: "생비아퇴르 요양원 · 미나 서의 테이블",
+      voiceEn: "DR. MINA SEO · AUDIT 19-B (DRAFT 7)", voiceKr: "미나 서 박사 · 감사 보고서 19-B (7차 초고)",
+      cue: { x: 1404, y: 222, speakerEn: "DR. MINA SEO", speakerKr: "미나 서 박사", textEn: "“The model is not malfunctioning.”", textKr: "“모델은 고장 난 게 아닙니다.”", propId: "r3-audit" },
+      nextEn: "Listen by the Courtyard Window", nextKr: "눈 내리는 안뜰 유리창 앞 대화 듣기",
     },
     {
-      id: 9, act: "ACT IV · ZONE IV", doc: "doc4", x: 2356, spotlight: "r4-sheet10",
-      locEn: "Snowy Duplex Porch · Sheet 10", locKr: "눈 쌓인 듀플렉스 현관 · 시트 10",
-      captionEn: "Open dawn sky above brick steps. Behind the lit kitchen window, a kettle steams quietly.",
-      captionKr: "벽돌 계단 위로 탁 트인 겨울 새벽 하늘. 불 켜진 부엌 창 너머 주전자에서 조용히 김이 오른다.",
-      nextEn: "Approach the Dispatch Plinth", nextKr: "현관 계단 끝 접수대로 이동",
-      beats: [
-        { at: 0.00, x: 2352, pose: "inspect", facing: 1,  camOffsetX: 22, spotlight: "r4-sheet10",
-          en: "Amber kitchen light spills across the wooden porch table onto a single cotton sheet.",
-          kr: "따뜻한 부엌 창 불빛이 현관 나무 탁자 위 한 장의 면지 원고로 쏟아진다." },
-        { at: 0.55, x: 2386, pose: "read",    facing: 1,  camOffsetX: 18, spotlight: "r4-sheet10",
-          en: "Snow settles lightly on the iron porch rail while the morning brightens over Montreal.",
-          kr: "몬트리올 아침 하늘이 밝아 오는 동안 철제 현관 난간 위로 가벼운 눈이 내려앉는다." },
-      ],
+      id: 11, act: "ACT III · ZONE III", doc: "doc3", x: 1468, pose: "idle", facing: 1, camOffsetX: 26,
+      spotlight: "r3-director",
+      locEn: "Courtyard Corridor · Dec 6 Interview (1/2)", locKr: "안뜰 유리창 앞 · 12월 6일 대면 녹취 (1/2)",
+      voiceEn: "LIVE CORRIDOR EXCHANGE · MINA & TREMBLAY", voiceKr: "복도 현장 대면 · 미나 서 × 트랑블레 원장",
+      cue: { x: 1404, y: 222, speakerEn: "DR. MINA SEO", speakerKr: "미나 서 박사", textEn: "“She missed one noun — kettle.”", textKr: "“명사 하나 — 주전자를 놓쳤을 뿐입니다.”", propId: "r3-audit" },
+      nextEn: "Hear Director Tremblay's Answer", nextKr: "트랑블레 원장의 반론 듣기",
     },
     {
-      id: 10, act: "ACT IV · ZONE IV", doc: "doc4", x: 2472, spotlight: "r4-sign",
-      locEn: "Porch Steps · Case 19-B Countersignature", locKr: "현관 계단 끝 · Case 19-B 최종 부서(副署)",
-      captionEn: "The street below is quiet under fresh snow. The SLIAS compliance form awaits a second signature.",
-      captionKr: "새 눈이 덮인 아래 거리가 고요하다. SLIAS 감사 서식이 제2서명을 기다리고 있다.",
-      nextEn: "End of File 19-B", nextKr: "파일 19-B 마지막 장면",
-      beats: [
-        { at: 0.00, x: 2470, pose: "idle",    facing: 1,  camOffsetX: 14, spotlight: "r4-sign",
-          en: "At the edge of the snowy steps stands the brass compliance seal.",
-          kr: "눈 쌓인 계단 끝에 황동 접수인이 놓여 있다." },
-        { at: 0.55, x: 2486, pose: "inspect", facing: 1,  camOffsetX: 10, spotlight: "r4-sign",
-          en: "Complete the disposition below to close File 19-B and print your Personal Errata Slip.",
-          kr: "아래 처분서를 작성해 파일 19-B를 마감하고 개인 정오표를 발급받으세요." },
-      ],
+      id: 12, act: "ACT III · ZONE III", doc: "doc3", x: 1492, pose: "lookup", facing: 1, camOffsetX: 22,
+      spotlight: "r3-director",
+      locEn: "Courtyard Corridor · Dec 6 Interview (2/2)", locKr: "안뜰 유리창 앞 · 12월 6일 대면 녹취 (2/2)",
+      voiceEn: "DIRECTOR SYLVIE TREMBLAY · RÉSIDENCE SAINT-VIATEUR", voiceKr: "실비 트랑블레 원장 · 생비아퇴르 요양원",
+      cue: { x: 1528, y: 226, speakerEn: "DIR. TREMBLAY", speakerKr: "트랑블레 원장", textEn: "“You work with numbers. I work with winter.”", textKr: "“박사님은 숫자를 다루지만, 난 겨울을 다뤄요.”", propId: "r3-director" },
+      nextEn: "Inspect the Corridor Scope", nextKr: "벽면 스코프와 잔차 확인",
+    },
+    {
+      id: 13, act: "ACT III · ZONE III", doc: "doc3", x: 1716, pose: "lookup", facing: 1, camOffsetX: 16,
+      spotlight: "r3-scope",
+      locEn: "Corridor Wall · Voice & Semantic Scope", locKr: "복도 우측 벽면 · 160입자 스코프",
+      voiceEn: "DOCUMENT III · SECTION 2", voiceKr: "문서 III · 2절 (안개 vs 세 갈래 길)",
+      cue: { x: 1789, y: 122, speakerEn: "WALL SCOPE · CLICK TO CYCLE", speakerKr: "벽면 스코프 · 클릭해 전환", textEn: "Ignorance scatters. This has three straight lines.", textKr: "무지는 흩어지지만, 이건 정확히 세 갈래입니다.", propId: "r3-scope" },
+      nextEn: "Examine the 13-Token Crontab Gap", nextKr: "13토큰과 삭제된 크론탭 확인",
+    },
+    {
+      id: 14, act: "ACT III · ZONE III", doc: "doc3", x: 1746, pose: "read", facing: 1, camOffsetX: 16,
+      spotlight: "r3-cabinet",
+      locEn: "Records Cabinet · November 16 Pipeline", locKr: "기록 캐비닛 · 11월 16일 밤의 13토큰",
+      voiceEn: "EXHIBITS A & B · cl100k_base AUDIT", voiceKr: "증빙 A & B · cl100k_base 13토큰 대조",
+      cue: { x: 1790, y: 176, speakerEn: "OFFBOARD · 00:08:11", speakerKr: "자동 퇴사 · 00:08:11", textEn: "2,118 tokens vs. 2,131 · crontab purged", textKr: "2,118 vs 2,131 토큰 · 크론탭 자동 삭제", propId: "r3-cabinet" },
+      nextEn: "Open auth.log & Visitor Ledger", nextKr: "접속 로그(auth.log)와 방문자 장부 열기",
+    },
+    {
+      id: 15, act: "ACT III · ZONE III", doc: "doc3", x: 1812, pose: "inspect", facing: 1, camOffsetX: 14,
+      spotlight: "r4-seal", gateProp: "r3-cabinet",
+      gateCheck: (st) => st.filedPins.includes("PIN-04") || st.overrideUnlocked,
+      gatePromptEn: "File Erratum #4 below to open Exhibit D, Exhibit G & Room 4E",
+      gatePromptKr: "아래 정오표 #4를 제출해 증빙 D·G와 4E호 보안 문을 여세요",
+      gateBtnEn: "Inspect Records Cabinet", gateBtnKr: "기록 캐비닛 확인",
+      locEn: "Visitor Ledger & East-Wing Magnetic Door", locKr: "방문자 장부 & 4E호 자석 보안 문",
+      voiceEn: "EXHIBITS C, D & G · THE 02:51 SESSION", voiceKr: "증빙 C, D, G · 새벽 02:51의 기록",
+      cue: { x: 1906, y: 122, speakerEn: "MAGNETIC DOOR · 4E", speakerKr: "4E호 보안 문", textEn: "4 / 5 errata releases the east-wing latch", textKr: "정오표 4건 제출 시 4E호 잠금 해제", propId: "r4-seal" },
+      nextEn: "Step Inside Room 4E →", nextKr: "아침 빛이 드는 4E호로 들어가기 →",
+    },
+
+    // ---- ACT IV · ZONE IV: ROOM 4E & SNOWY MONTREAL DUPLEX PORCH (Beats 16..21) ----
+    {
+      id: 16, act: "ACT IV · ZONE IV", doc: "doc4", x: 1998, pose: "read", facing: 1, camOffsetX: 24,
+      spotlight: "r4-board",
+      locEn: "Room 4E · Corkboard (Morning Light)", locKr: "4E호 · 코르크 보드 (몬트리올 아침)",
+      voiceEn: "ISAAC DOH · BEDSIDE ERRATA SHEETS 2, 4, 6", voiceKr: "아이작 도 · 침대 옆 2B 연필 정오표 (11월 12~14일)",
+      cue: { x: 2012, y: 126, speakerEn: "CORKBOARD · ROOM 4E", speakerKr: "4E호 코르크 보드", textEn: "2004 dictionary slips beside pencil cards", textKr: "2004년 사전 정오표 옆 아이작의 연필 카드", propId: "r4-board" },
+      nextEn: "Walk to the Sunlit Windowsill", nextKr: "햇살 비치는 창턱으로 걸어가기",
+    },
+    {
+      id: 17, act: "ACT IV · ZONE IV", doc: "doc4", x: 2142, pose: "read", facing: 1, camOffsetX: 22,
+      spotlight: "r4-sill",
+      locEn: "Room 4E · Sunlit Sill & Orange Chair", locKr: "4E호 · 창턱과 주황색 플라스틱 의자",
+      voiceEn: "ISAAC'S NAVY NOTEBOOK · SHEETS 5–9", voiceKr: "아이작의 남색 노트 · 16일 밤의 기록",
+      cue: { x: 2224, y: 226, speakerEn: "ROOM 4E · SIXTEEN NIGHTS", speakerKr: "4E호 · 열여섯 번의 밤", textEn: "“Tell him I still know what insufferable means.”", textKr: "“난 아직 ‘참을 수 없다’는 단어 뜻은 안다고 전해.”", propId: "r4-sill" },
+      nextEn: "Compare Sheet 8 with Exhibit G", nextKr: "시트 8과 2023년 동의서(증빙 G) 대조",
+    },
+    {
+      id: 18, act: "ACT IV · ZONE IV", doc: "doc4", x: 2178, pose: "inspect", facing: 1, camOffsetX: 18,
+      spotlight: "r4-sill", gateProp: "r4-sill",
+      gateCheck: (st) => st.filedPins.includes("PIN-05") || st.overrideUnlocked,
+      gatePromptEn: "File Erratum #5 below (Sheet 8 vs. Exhibit G)",
+      gatePromptKr: "아래 정오표 #5(시트 8 vs 증빙 G)를 제출하세요",
+      gateBtnEn: "Inspect Two Notebooks on Sill", gateBtnKr: "창턱의 노트 두 권 살피기",
+      locEn: "Room 4E · Sheet 8 & Specimen SB-2023-0417", locKr: "4E호 · 시트 8과 2023년 음성 동의서",
+      voiceEn: "SHEET 8 · THE UNWRITTEN ERRATUM", voiceKr: "시트 8 · 차마 고치지 못한 한 줄",
+      cue: { x: 2158, y: 194, speakerEn: "TWO NOTEBOOKS · 6 PENCILS", speakerKr: "짝 없는 노트 두 권 · 연필 여섯 자루", textEn: "Signed April 17, 2023 — with assistance", textKr: "2023년 4월 17일 — 보조 하에 서명됨", propId: "r4-sill" },
+      nextEn: "Open Hana's Sage Notebook", nextKr: "하나의 쑥색 노트 펼치기",
+    },
+    {
+      id: 19, act: "ACT IV · ZONE IV", doc: "doc4", x: 2216, pose: "read", facing: -1, camOffsetX: 14,
+      spotlight: "r4-sill",
+      locEn: "Room 4E · Hana's Sage Notebook", locKr: "4E호 · 하나의 쑥색 노트 (표제어 없는 정의)",
+      voiceEn: "HANA DOH · UNCONTESTED HAND", voiceKr: "하나 도 · 누구의 대필도 아닌 그녀의 목소리",
+      cue: { x: 2122, y: 196, speakerEn: "HANA'S SAGE NOTEBOOK", speakerKr: "하나의 쑥색 노트", textEn: "“Bring the grey coat. Don't ask me twice.”", textKr: "“회색 코트 챙겨. 두 번 묻지 마.”", propId: "r4-sill" },
+      nextEn: "Step Out onto the Snowy Porch →", nextKr: "방충문을 열고 눈 쌓인 현관으로 나가기 →",
+    },
+    {
+      id: 20, act: "ACT IV · ZONE IV", doc: "doc4", x: 2354, pose: "inspect", facing: 1, camOffsetX: 16,
+      spotlight: "r4-sheet10", gateProp: "r4-sheet10",
+      gateCheck: (st) => st.strikeCompleted || st.overrideUnlocked,
+      gatePromptEn: "Drag across “not” on Sheet 10 below (or click Sheet 10 on the porch table)",
+      gatePromptKr: "아래 시트 10의 “not” 위를 드래그하세요 (또는 현관 탁자 위 시트 10 클릭)",
+      gateBtnEn: "Trace Strike on Sheet 10", gateBtnKr: "시트 10 취소선 그어보기",
+      locEn: "Snowy Montreal Duplex Porch · Sheet 10", locKr: "눈 쌓인 듀플렉스 현관 · 시트 10",
+      voiceEn: "SHEET 10 OF 10 · 2B GRAPHITE", voiceKr: "시트 10 / 10 · 2B 흑연 원고",
+      cue: { x: 2366, y: 224, speakerEn: "CLICK OR DRAG · SHEET 10", speakerKr: "현관 탁자 · 시트 10", textEn: "She can [not] choose.", textKr: "She can [not] choose.", propId: "r4-sheet10" },
+      nextEn: "Step to the Porch Steps Plinth", nextKr: "현관 계단 끝 접수대로 이동",
+    },
+    {
+      id: 21, act: "ACT IV · ZONE IV", doc: "doc4", x: 2480, pose: "idle", facing: 1, camOffsetX: 6,
+      spotlight: "r4-sign",
+      locEn: "Porch Steps · Case 19-B Countersignature", locKr: "눈 쌓인 현관 계단 · 최종 제2서명",
+      voiceEn: "SLIAS OFFICE OF COMPLIANCE · FINAL RULING", voiceKr: "SLIAS 감사실 · 최종 처분 및 부서(副署)",
+      cue: { x: 2502, y: 204, speakerEn: "CASE 19-B · SECOND SIGNATURE", speakerKr: "파일 19-B · 제2서명 대기", textEn: "Awaiting Reviewer SLIAS-REV-02", textKr: "감사관 SLIAS-REV-02 판결 대기 중", propId: "r4-sign" },
+      nextEn: "End of File 19-B", nextKr: "파일 19-B 완료",
     },
   ];
 
   const defaultState = () => ({
     coverDismissed: false,
-    sceneIndex: 0,
-    maxSceneReached: 0,
+    beatIndex: 0,
+    maxBeatReached: 0,
     lang: "en",
     activeDoc: "doc1",
     splitDesk: false,
@@ -244,6 +276,7 @@
       "L2-05": "confirmation",
     },
     filedPins: [],
+    doneGates: [],
     touchedProps: [],
     lensProbes: [],
     strikeCompleted: false,
@@ -260,8 +293,8 @@
       if (!p || typeof p !== "object") return base;
       const out = defaultState();
       out.coverDismissed = Boolean(p.coverDismissed);
-      if (Number.isInteger(p.sceneIndex) && p.sceneIndex >= 0 && p.sceneIndex < SCENES.length) out.sceneIndex = p.sceneIndex;
-      if (Number.isInteger(p.maxSceneReached) && p.maxSceneReached >= 0 && p.maxSceneReached < SCENES.length) out.maxSceneReached = Math.max(out.sceneIndex, p.maxSceneReached);
+      if (Number.isInteger(p.beatIndex) && p.beatIndex >= 0 && p.beatIndex < BEATS.length) out.beatIndex = p.beatIndex;
+      if (Number.isInteger(p.maxBeatReached) && p.maxBeatReached >= 0 && p.maxBeatReached < BEATS.length) out.maxBeatReached = Math.max(out.beatIndex, p.maxBeatReached);
       if (p.lang === "en" || p.lang === "kr") out.lang = p.lang;
       if (VALID_DOCS.includes(p.activeDoc)) out.activeDoc = p.activeDoc;
       out.splitDesk = Boolean(p.splitDesk);
@@ -285,15 +318,18 @@
         });
       }
       if (Array.isArray(p.filedPins)) out.filedPins = [...new Set(p.filedPins.filter((x) => VALID_PINS.includes(x)))];
+      if (Array.isArray(p.doneGates)) out.doneGates = [...new Set(p.doneGates.map(String))];
       if (Array.isArray(p.touchedProps)) out.touchedProps = [...new Set(p.touchedProps.map(String))];
       if (Array.isArray(p.lensProbes)) out.lensProbes = [...new Set(p.lensProbes.map(String))];
       out.strikeCompleted = Boolean(p.strikeCompleted);
       out.overrideUnlocked = Boolean(p.overrideUnlocked);
       if (p.disposition && typeof p.disposition === "object" && VALID_ENDINGS.includes(p.disposition.attribution)) {
-        const bracket = String(p.disposition.bracket || "").trim();
-        const justification = String(p.disposition.justification || "").trim();
-        const optionalErratum = String(p.disposition.optionalErratum || "").trim();
-        out.disposition = { bracket, attribution: p.disposition.attribution, justification, optionalErratum };
+        out.disposition = {
+          bracket: String(p.disposition.bracket || "").trim(),
+          attribution: p.disposition.attribution,
+          justification: String(p.disposition.justification || "").trim(),
+          optionalErratum: String(p.disposition.optionalErratum || "").trim(),
+        };
       }
       return out;
     } catch (_) {
@@ -316,6 +352,7 @@
   let cardFlipped = false;
   let inlineCardFlipped = false;
   let toastTimer = null;
+  let lastBeatChangeAt = 0;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -326,17 +363,14 @@
   const bookPageEl = $("#book-page");
   const cinemaActTagEl = $("#cinema-act-tag");
   const cinemaLocEl = $("#cinema-location");
-  const cinemaCaptionEl = $("#cinema-caption");
   const cinemaLiveBadgeEl = $("#cinema-live-badge");
   const cinemaScrollFillEl = $("#cinema-scroll-fill");
-  const cinemaBeatPillEl = $("#cinema-beat-pill");
+  const stageCueLayerEl = $("#stage-cue-layer");
+  const stageCueBubbleEl = $("#stage-cue-bubble");
   const spvmChipEl = $("#spvm-circle-chip");
   const spvmRingEl = $("#spvm-radius-ring");
   const telStateEl = $("#tel-state");
   const sceneTimelineEl = $("#scene-timeline");
-  let activeBeatIdx = -1;
-  let reachedBottomAt = 0;
-  let scrollEndCharge = 0;
   const barSceneLabelEl = $("#bar-scene-label");
   const bookPageNumEl = $("#book-page-num");
   const btnScenePrev = $("#btn-scene-prev");
@@ -409,13 +443,23 @@
   function mentionsHana(str) {
     return /\bhana\b|hana\s*doh|\bh\.?\s*doh\b|하나/i.test(String(str || ""));
   }
-
   function currentRadiusKm() {
     const radiiKm = ["11.4 km", "7.8 km", "4.9 km", "2.6 km", "1.8 km", "1.4 km"];
     return radiiKm[Math.min(5, state.filedPins.length)];
   }
+  function isCurrentBeatGated() {
+    if (state.overrideUnlocked) return false;
+    const b = BEATS[state.beatIndex];
+    return Boolean(b && b.gateCheck && !b.gateCheck(state));
+  }
+  function markGateDone(tag) {
+    if (!state.doneGates.includes(tag)) {
+      state.doneGates.push(tag);
+      saveState();
+    }
+  }
 
-  /* ---- Quiet Unlabelled Shrinking Montreal Radius Circle (SPVM Complicity!) ---- */
+  /* ---- Quiet Unlabelled Shrinking Montreal Radius Circle ---- */
   function updateSearchCircle() {
     const n = Math.min(5, state.filedPins.length);
     const radiiPx = [10.5, 8.4, 6.5, 4.9, 3.7, 2.9];
@@ -423,9 +467,7 @@
     if (spvmRingEl) spvmRingEl.setAttribute("r", String(radiiPx[n]));
     const revealed = isLiaisonConfessed();
     if (spvmChipEl) spvmChipEl.classList.toggle("is-liaison", revealed);
-    if (telStateEl) {
-      telStateEl.textContent = revealed ? `SPVM · ${km}` : km;
-    }
+    if (telStateEl) telStateEl.textContent = revealed ? `SPVM · ${km}` : km;
   }
 
   function showMarginNote(text, kicker = "CASE NOTE") {
@@ -435,7 +477,7 @@
     floatingToastTextEl.textContent = text;
     floatingToastEl.hidden = false;
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => { floatingToastEl.hidden = true; }, 6800);
+    toastTimer = window.setTimeout(() => { floatingToastEl.hidden = true; }, 6500);
     announce(kicker + ": " + text);
   }
 
@@ -465,85 +507,90 @@
   }, { passive: true });
   window.addEventListener("scroll", updateThreadFromPointer, { passive: true, capture: true });
 
-  /* ---- Scroll-Driven Cinema Beat Engine ---- */
-  function getSceneBeat(sceneIdx, ratio) {
-    const sc = SCENES[sceneIdx] || SCENES[0];
-    const beats = sc.beats && sc.beats.length ? sc.beats : [{ at: 0, x: sc.x, pose: "idle", facing: 1, camOffsetX: 0, spotlight: sc.spotlight, en: sc.captionEn, kr: sc.captionKr }];
-    let picked = 0;
-    for (let i = 0; i < beats.length; i++) {
-      if (ratio >= beats[i].at - 0.01) picked = i;
-    }
-    return { beat: beats[picked], beatIdx: picked, total: beats.length };
-  }
-
-  function isBookAtBottom(tolerance = 22) {
-    const maxScroll = Math.max(0, bookScrollEl.scrollHeight - bookScrollEl.clientHeight);
-    return maxScroll <= 4 || bookScrollEl.scrollTop >= maxScroll - tolerance;
-  }
-
-  function isBookAtTop(tolerance = 22) {
-    return bookScrollEl.scrollTop <= tolerance;
-  }
-
-  function syncScrollCinema({ instant = false, force = false } = {}) {
-    const maxScroll = Math.max(0, bookScrollEl.scrollHeight - bookScrollEl.clientHeight);
-    const ratio = maxScroll > 2 ? Math.max(0, Math.min(1, bookScrollEl.scrollTop / maxScroll)) : 0;
-    if (cinemaScrollFillEl) {
-      cinemaScrollFillEl.style.width = `${Math.round((maxScroll > 2 ? ratio : 1) * 100)}%`;
-    }
-    const atBottom = isBookAtBottom(18);
-    if (atBottom && reachedBottomAt === 0) reachedBottomAt = performance.now();
-    if (!atBottom) { reachedBottomAt = 0; scrollEndCharge = 0; }
-
-    const endGate = $('[data-role="scene-end-gate"]', bookPageEl);
-    if (endGate) endGate.classList.toggle("is-ready", atBottom);
-
-    const { beat, beatIdx, total } = getSceneBeat(state.sceneIndex, ratio);
-    if (cinemaBeatPillEl) {
-      cinemaBeatPillEl.textContent = t(
-        `CUT ${beatIdx + 1} / ${total} · ${atBottom ? "END OF SCENE" : "SCROLL"}`,
-        `컷 ${beatIdx + 1} / ${total} · ${atBottom ? "장면 완료" : "스크롤"}`
-      );
-    }
-
-    if (!force && beatIdx === activeBeatIdx) return;
-    activeBeatIdx = beatIdx;
-
-    const nextCap = t(beat.en, beat.kr);
-    if (cinemaCaptionEl && cinemaCaptionEl.textContent !== nextCap) {
-      cinemaCaptionEl.classList.add("is-shifting");
-      window.setTimeout(() => {
-        cinemaCaptionEl.textContent = nextCap;
-        cinemaCaptionEl.classList.remove("is-shifting");
-      }, instant ? 0 : 120);
-    }
-
-    const W = window.ERRATA_WORLD;
-    if (W && W.choreographBeat) {
-      W.choreographBeat({
-        x: beat.x,
-        pose: beat.pose || "idle",
-        facing: beat.facing ?? null,
-        camOffsetX: beat.camOffsetX || 0,
-        spotlightPropId: beat.spotlight || null,
-        threadSpanId: pendingSpan ? pendingSpan.spanId : undefined,
-        instant,
-      });
-    }
-  }
-
+  /* ---- World Bridge & Live Diegetic Speech/Object Callout Sync ---- */
   function syncWorldBridge({ instant = false, choreograph = false } = {}) {
     const W = window.ERRATA_WORLD;
+    const b = BEATS[state.beatIndex] || BEATS[0];
+    const gated = isCurrentBeatGated();
+
+    // Update live DOM speech/object callout anchored inside the WebGL2 canvas
+    if (stageCueBubbleEl && b.cue) {
+      let spEn = b.cue.speakerEn, spKr = b.cue.speakerKr, txEn = b.cue.textEn, txKr = b.cue.textKr;
+      if (state.beatIndex === 21 && state.disposition) {
+        spEn = "CASE 19-B · FILED"; spKr = "파일 19-B · 접수 완료";
+        txEn = "Disposition recorded · Personal Slip issued"; txKr = "최종 처분 기록 · 개인 정오표 발급 완료";
+      } else if (state.beatIndex === 15 && isDoc4FullUnlocked()) {
+        spEn = "DOOR 4E · UNSEALED"; spKr = "4E호 문 · 잠금 해제";
+        txEn = "East-wing latch released · Click to enter"; txKr = "보안 문 해제됨 · 클릭해 4E호 입장";
+      }
+      stageCueBubbleEl.classList.toggle("is-gate", gated);
+      stageCueBubbleEl.dataset.cueProp = b.cue.propId || "";
+      stageCueBubbleEl.innerHTML = `
+        <span class="cue-speaker">${escapeHtml(t(spEn, spKr))}</span>
+        <span class="cue-text">${escapeHtml(t(txEn, txKr))}</span>
+      `;
+    }
+
     if (!W) return;
     W.setCinemaMode(true);
     W.syncArchiveState(state);
     W.setCoverOpen(!state.coverDismissed);
     W.setModalOpen(folioOpen || drawerOpen || colophonModal.open || cardModal.open);
+    W.setGateProp?.(gated && b.gateProp ? b.gateProp : null);
+    W.setCue?.(b.cue ? { x: b.cue.x, y: b.cue.y, speaker: b.cue.speakerEn, text: b.cue.textEn, actionPropId: b.cue.propId || null } : null);
+
     if (choreograph) {
-      syncScrollCinema({ instant, force: true });
+      W.choreographBeat({
+        x: b.x,
+        pose: b.pose || "idle",
+        facing: b.facing ?? null,
+        camOffsetX: b.camOffsetX || 0,
+        spotlightPropId: b.spotlight || null,
+        threadSpanId: pendingSpan ? pendingSpan.spanId : undefined,
+        instant,
+      });
     } else if (pendingSpan) {
       W.setActivePin(pendingSpan.spanId);
     }
+  }
+
+  /* ---- Beat Navigation (Strictly 1 Beat at a Time — Zero Key-Hold Skipping!) ---- */
+  function goToBeat(idx, { instant = false, bypassGate = false } = {}) {
+    const now = performance.now();
+    if (!instant && now - lastBeatChangeAt < BEAT_COOLDOWN_MS) return false;
+    const clamped = Math.max(0, Math.min(BEATS.length - 1, idx));
+    // Enforce current beat's World-Action Gate when moving forward!
+    if (!bypassGate && clamped > state.beatIndex && isCurrentBeatGated()) {
+      AUDIO.playErrorTap();
+      const b = BEATS[state.beatIndex];
+      if (b.gateProp) window.ERRATA_WORLD?.setGateProp?.(b.gateProp);
+      const gateEl = $('[data-role="world-gate-bar"], .stamp-card', bookPageEl);
+      if (gateEl) {
+        gateEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        gateEl.classList.remove("is-pulsing");
+        void gateEl.offsetWidth;
+        gateEl.classList.add("is-pulsing");
+      }
+      showMarginNote(t(b.gatePromptEn, b.gatePromptKr), t("ACT IN SCENE FIRST", "먼저 장면에서 행동하세요"));
+      return false;
+    }
+    // Block jumping ahead past unreached beats unless overrideUnlocked
+    if (!bypassGate && !state.overrideUnlocked && clamped > state.maxBeatReached + 1) {
+      AUDIO.playErrorTap();
+      return false;
+    }
+    lastBeatChangeAt = now;
+    state.beatIndex = clamped;
+    if (clamped > state.maxBeatReached) state.maxBeatReached = clamped;
+    state.activeDoc = BEATS[clamped].doc;
+    saveState();
+    closeLensPopover(false);
+    floatingToastEl.hidden = true;
+    AUDIO.playPaperTurn();
+    renderChrome();
+    renderCurrentBeat({ keepScroll: false });
+    syncWorldBridge({ choreograph: true, instant });
+    return true;
   }
 
   /* ---- File Erratum ---- */
@@ -577,8 +624,8 @@
     let msg = `${pin.erratumLoc} — ${pin.erratumText}`;
     if (pid === "PIN-04") {
       msg = t(
-        "M. Seo margin note unlocked: \"Every erratum you file is copied to the police liaison. I should have said so on page one.\"",
-        "미나 서 여백 메모 해제: \"당신이 제출하는 정오표는 전부 경찰 연락관에게 복사됩니다. 첫 페이지에 말했어야 했는데.\""
+        "M. Seo margin note: \"Every erratum you file is copied to the police liaison. I should have said so on page one.\"",
+        "미나 서 여백 메모: \"당신이 제출하는 정오표는 전부 경찰 연락관에게 복사됩니다. 첫 페이지에 말했어야 했는데.\""
       );
     }
     if (!wasFullBefore && isDoc4FullUnlocked()) {
@@ -586,12 +633,13 @@
     }
     showMarginNote(msg, `ERRATUM FILED · ${pid}`);
     renderChrome();
-    renderCurrentScene({ keepScroll: true });
+    renderCurrentBeat({ keepScroll: true });
+    syncWorldBridge();
     if (folioOpen) renderAllFolioPanes();
     return true;
   }
 
-  /* ---- Pin Matching (Full Archive 50/50 Compare) ---- */
+  /* ---- Pin Matching (Full Archive 50/50 Compare + Book Spans) ---- */
   function getPinIdForSpan(spanId) {
     for (const pid of state.filedPins) {
       const p = DATA.pins[pid];
@@ -621,9 +669,7 @@
     return DATA.marginalNotes.nonContradictory;
   }
   function cancelPendingPin() {
-    pendingSpan = null;
-    threadOriginEl = null;
-    threadPointer = null;
+    pendingSpan = null; threadOriginEl = null; threadPointer = null;
     if (threadSvgEl) threadSvgEl.innerHTML = "";
     pinBannerEl.hidden = true;
     $$(".pinnable.is-selected").forEach((el) => { el.classList.remove("is-selected"); el.setAttribute("aria-pressed", "false"); });
@@ -681,20 +727,6 @@
     });
   }
 
-  /* ---- Scene Navigation ---- */
-  function goToScene(idx, { instant = false } = {}) {
-    const clamped = Math.max(0, Math.min(SCENES.length - 1, idx));
-    state.sceneIndex = clamped;
-    if (clamped > state.maxSceneReached) state.maxSceneReached = clamped;
-    state.activeDoc = SCENES[clamped].doc;
-    saveState();
-    closeLensPopover(false);
-    AUDIO.playPaperTurn();
-    renderChrome();
-    renderCurrentScene({ keepScroll: false });
-    syncWorldBridge({ choreograph: true, instant });
-  }
-
   /* ---- Shared Inline Widget Helpers ---- */
   function renderLensInline(lensId) {
     const lens = DATA.doc2.lenses[lensId];
@@ -726,12 +758,18 @@
     `;
   }
 
-  function recordPropTouch(propId) {
-    if (!propId) return;
-    if (!state.touchedProps.includes(propId)) {
-      state.touchedProps.push(propId);
-      saveState();
-    }
+  function renderWorldGateBar(beat, actionAttr, doneEn, doneKr) {
+    const gated = isCurrentBeatGated();
+    return `
+      <div class="world-gate-bar ${gated ? "" : "is-done"}" data-role="world-gate-bar">
+        <span class="world-gate-msg">
+          ${gated
+            ? `<strong>${t("SCENE ACTION", "장면 행동 필요")}</strong> &middot; ${t(beat.gatePromptEn, beat.gatePromptKr)}`
+            : `<strong>&#10003; ${t("OBSERVED", "확인 완료")}</strong> &middot; ${t(doneEn, doneKr)}`}
+        </span>
+        ${gated ? `<button type="button" class="btn-stamp" data-gate-action="${actionAttr}">${t(beat.gateBtnEn, beat.gateBtnKr)}</button>` : ""}
+      </div>
+    `;
   }
 
   /* ---- Sheet 10 SVG: "She can [not] choose." ---- */
@@ -764,7 +802,7 @@
       const wrap = $('[data-role="pencil-svg-wrap"]', root);
       if (wrap) wrap.innerHTML = renderSheet10Svg();
       const b = $('[data-role="btn-toggle-ocr"]', root);
-      if (b) { b.textContent = state.sheet10OcrOn ? t("Hide OCR Layer", "OCR 레이어 숨기기") : t("Inspect OCR Layer", "OCR 신뢰도 검사"); b.setAttribute("aria-pressed", String(state.sheet10OcrOn)); }
+      if (b) { b.textContent = state.sheet10OcrOn ? t("Hide OCR Layer", "OCR 숨기기") : t("Inspect OCR Layer", "OCR 신뢰도 검사"); b.setAttribute("aria-pressed", String(state.sheet10OcrOn)); }
       const g = $('[data-role="ocr-grid"]', root); if (g) g.hidden = !state.sheet10OcrOn;
       const n = $('[data-role="ocr-note"]', root); if (n) n.hidden = !state.sheet10OcrOn;
       const tokObj = DATA.doc4.ocrTokens.find((x) => x.id === state.activeOcrToken) || DATA.doc4.ocrTokens[2];
@@ -782,7 +820,12 @@
       if (p1) p1.style.strokeDashoffset = String(Math.max(0, (1 - pct) * 120));
       if (p2) p2.style.strokeDashoffset = String(Math.max(0, (1 - Math.max(0, (pct - 0.15) / 0.85)) * 120));
       window.ERRATA_WORLD?.setStrikeProgress?.(pct);
-      if (pct > 0.72 && !state.strikeCompleted) { state.strikeCompleted = true; saveState(); }
+      if (pct > 0.68 && !state.strikeCompleted) {
+        state.strikeCompleted = true; saveState();
+        renderChrome(); syncWorldBridge();
+        const bar = $('[data-role="world-gate-bar"]', root);
+        if (bar) { bar.classList.add("is-done"); bar.innerHTML = `<span class="world-gate-msg"><strong>&#10003; ${t("STRUCK", "확인 완료")}</strong> &middot; ${t("Proceed to the porch steps plinth.", "현관 계단 끝 접수대로 이동하세요.")}</span>`; }
+      }
     };
     if (wrap) {
       wrap.addEventListener("pointerdown", (e) => { dragging = true; wrap.setPointerCapture(e.pointerId); AUDIO.playPencilScratch(); scrub(e); });
@@ -797,31 +840,34 @@
       state.strikeCompleted = true; saveState();
       window.ERRATA_WORLD?.setStrikeProgress?.(1);
       AUDIO.playPencilScratch();
+      renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge();
     });
     $('[data-role="btn-toggle-ocr"]', root)?.addEventListener("click", () => { state.sheet10OcrOn = !state.sheet10OcrOn; saveState(); AUDIO.playRelayTick(); syncOcr(); });
     $$(".ocr-cell", root).forEach((c) => c.addEventListener("click", () => { state.activeOcrToken = c.dataset.ocrTok; state.sheet10OcrOn = true; saveState(); AUDIO.playRelayTick(); syncOcr(); }));
   }
 
   /* ========================================================================
-     RENDER CURRENT FILM-BOOK SCENE (Scenes 00..10)
+     RENDER SINGLE-BEAT EDITORIAL DECK (22 Crisp, Coupled Bilingual Beats!)
      ======================================================================== */
-  function renderCurrentScene({ keepScroll = false } = {}) {
-    const idx = state.sceneIndex;
-    const sc = SCENES[idx];
+  function renderCurrentBeat({ keepScroll = false } = {}) {
+    const idx = state.beatIndex;
+    const b = BEATS[idx];
     const del = (txt) => `<del class="track-del"><span class="sr-only">deleted: </span>${txt}</del>`;
-    let html = "";
+    let body = "";
 
-    cinemaActTagEl.textContent = sc.act;
-    cinemaLocEl.textContent = t(sc.locEn, sc.locKr);
-    cinemaCaptionEl.textContent = t(sc.captionEn, sc.captionKr);
+    cinemaActTagEl.textContent = b.act;
+    cinemaLocEl.textContent = t(b.locEn, b.locKr);
+    if (cinemaScrollFillEl) {
+      cinemaScrollFillEl.style.width = `${Math.round(((idx + 1) / BEATS.length) * 100)}%`;
+    }
 
-    if ((idx === 0 || idx === 1) && state.heatMapOn) {
+    if (idx === 3 && state.heatMapOn) {
       cinemaLiveBadgeEl.textContent = "SURPRISAL X-RAY · 4.85 b/tok";
       cinemaLiveBadgeEl.hidden = false;
-    } else if (idx === 2 && state.activeAlibi) {
+    } else if (idx === 8 && state.activeAlibi) {
       cinemaLiveBadgeEl.textContent = `CLUSTER ${state.activeAlibi} · DISPLAY ACTIVE`;
       cinemaLiveBadgeEl.hidden = false;
-    } else if (idx === 4) {
+    } else if (idx === 13) {
       cinemaLiveBadgeEl.textContent = `SCOPE · ${state.activeEntropyKey.toUpperCase()}${state.entropyFloatZoom ? " · FLOAT64" : ""}`;
       cinemaLiveBadgeEl.hidden = false;
     } else {
@@ -829,642 +875,499 @@
     }
 
     if (idx === 0) {
-      // SCENE 01: Document I Part 1 — The Kettle Opening + First Half
-      const d = DATA.doc1;
-      const paras = d.paragraphs.slice(0, 4).map((p) => `<p>${p.html}</p>`).join("");
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT I &middot; HELD NOTICE</span>
-          <span>${t("SCENE 01 OF 11", "장면 01 / 11")}</span>
-        </div>
-        <div class="doc-header-block">
-          <strong>ADVANCE OBITUARY &mdash; HOLD FOR SECOND SIGNATURE</strong><br />
-          Byline: Desmond Achterberg &middot; Filed December 2, 2026 &middot; Incorporates Oct. 2024 profile &ldquo;The Man With Four Nines&rdquo;
-        </div>
-        <h1 class="book-title">${d.title}</h1>
-        <div class="book-prose">${paras}</div>
-      `;
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `The last time I saw Isaac Doh, a woman in a grey coat was trying to name his kettle. She stood in the doorway of his fourth-floor office holding her own elbows and said, &ldquo;The thing. For the hot.&rdquo;`,
+            `내가 아이작 도를 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo;`
+          )}</p>
+        </div>`;
     } else if (idx === 1) {
-      // SCENE 02: Document I Part 2 — Surprisal X-Ray + Deschamps Subway Stairs + 참집 3D Card
-      const d = DATA.doc1;
-      const paras = d.paragraphs.slice(4).map((p) =>
-        `<p><span class="heat-seg" data-band="${p.band}" title="Surprisal: ${p.bits.toFixed(2)} b/tok">${p.html}</span><span class="heat-score-pill" aria-hidden="true">${p.bits.toFixed(2)} b/tok</span></p>`
-      ).join("");
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT I &middot; THE DRAWER &amp; THE STAIRS</span>
-          <span>${t("SCENE 02 OF 11", "장면 02 / 11")}</span>
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `Isaac did not give her the word. He filled the kettle, set it on its base, and stood beside her until it clicked off. I had interviewed him nine times by then. I had never seen him wait for anything. Afterward he told me she was a lexicographer he used to work with, and I wrote that down.`,
+            `아이작은 단어를 대신 말해주지 않았다. 주전자에 물을 채워 받침대에 올리고, 딸깍 소리가 날 때까지 말없이 그녀 곁에 서 있었다. 나는 그때까지 그를 아홉 번 인터뷰했지만, 그가 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 그녀가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그대로 수첩에 적었다.`
+          )}</p>
+          <p>${t(
+            `The Institute now asks me to finish this notice by choosing one word for a bracket&mdash;Isaac Kwang-su Doh, 54, <button type="button" class="unresolved-bracket" data-bracket-info="true">[died | disappeared]</button> on or about November 17 in Montreal&mdash;and I have been sitting here for some time with the cursor in it.`,
+            `연구소는 이제 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 한다&mdash;아이작 광수 도(54), 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>&mdash;나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`
+          )}</p>
         </div>
-        <div class="action-bar">
-          <span class="action-bar-label">${t("Reference-LM surprisal overlay:", "문장 예측률(Surprisal) 오버레이:")}</span>
+        ${renderWorldGateBar(b, "kettle", "Steam rose from the kettle beside the two mismatched mugs.", "짝이 다른 두 머그컵 옆 주전자에서 김이 올랐습니다.")}`;
+    } else if (idx === 2) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `He called it four nines. &ldquo;Ninety-nine point nine nine percent,&rdquo; he told me in October 2024 while snow clicked against the north glass. &ldquo;Fifty-two minutes and thirty-five seconds a year of not being myself.&rdquo; He poured water into two mismatched mugs and set the cracked blue one closer to the door.`,
+            `그는 그것을 ‘포 나인스(Four Nines)’라 불렀다. 2024년 10월, 북쪽 유리창에 눈이 부딪히던 날 그가 말했다. &ldquo;99.99퍼센트. 일 년에 나답지 않게 굴 수 있는 시간은 딱 52분 35초죠.&rdquo; 그는 짝이 다른 머그컵 두 개에 물을 따르고, 금 간 파란 컵을 문 쪽으로 밀어 두었다.`
+          )}</p>
+          <p>${t(
+            `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;The exception is the error,&rdquo; ran the epigraph on page one of his 2016 monograph.</span> When I quoted it back to him, he stared at his watch and said, &ldquo;It sounds cleaner in print than it did in a kitchen.&rdquo;`,
+            `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;예외가 곧 오류다(The exception is the error).&rdquo; 그의 2016년 저서 첫 페이지 제사였다.</span> 내가 그 문장을 읽어주자 그는 손목시계를 내려다보며 말했다. &ldquo;부엌에서 들릴 때보다 인쇄해 놓으니 훨씬 깔끔하군요.&rdquo;`
+          )}</p>
+        </div>`;
+    } else if (idx === 3) {
+      body = `
+        <div class="action-bar" style="margin-bottom:0.85rem;">
+          <span class="action-bar-label">${t("Upper drawer artifact (4.85 b/tok surprisal spike):", "상단 서랍 유물 (4.85 b/tok 예측률 급등 구간):")}</span>
           <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">
             Surprisal X-Ray: ${state.heatMapOn ? "On" : "Off"}
           </button>
         </div>
-        <div data-role="doc1-heat-legend" class="heat-legend" role="note" ${state.heatMapOn ? "" : "hidden"}>
-          <span><strong>Reference-LM Surprisal:</strong> Mean <code>${d.meanSurprisal} b/tok</code> vs. baseline <code>${d.literaryBaseline}</code></span>
-          <span><i class="heat-swatch swatch-cold"></i>Low (&lt;3.0)</span>
-          <span><i class="heat-swatch swatch-mid"></i>Mid</span>
-          <span><i class="heat-swatch swatch-hot"></i>Spike (&gt;4.5)</span>
+        <div class="beat-prose ${state.heatMapOn ? "heat-on" : ""}">
+          <p><span class="heat-seg" data-band="hot">${t(
+            `Inside his upper right desk drawer sat a rubber-banded stack of unlined cotton index cards. The top card bore two handwritten Korean syllables&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;with no date, gloss, or street number. When I asked what it meant, Doh slid the drawer shut with his hip and asked whether I took sugar.`,
+            `오른쪽 상단 서랍 안에는 고무줄로 묶인 무지 면지 색인 카드가 들어 있었다. 맨 위 카드에는 날짜도 뜻풀이도 주소도 없이 손으로 쓴 한글 두 글자&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;만 적혀 있었다. 무슨 뜻이냐고 묻자, 아이작은 엉덩이로 서랍을 밀어 닫으며 설탕을 넣느냐고 되물었다.`
+          )}</span></p>
         </div>
-        <div data-role="doc1-prose" class="book-prose ${state.heatMapOn ? "heat-on" : ""}">${paras}</div>
-
-        <section class="inline-card-box" aria-label="Unlined 3x5 cotton index card">
+        <section class="inline-card-box" style="margin-top:0.9rem; padding:0.85rem 1rem;" aria-label="Unlined 3x5 cotton index card">
           <div class="inline-card-head">
-            <span class="kicker">${t("UPPER DRAWER · CARD #01", "상단 서랍 · 카드 #01")}</span>
+            <span class="kicker">${t("CARD #01 · 3×5 UNLINED RAG · 2B GRAPHITE", "카드 #01 · 무지 면지 · 2B 흑연")}</span>
             <button data-role="btn-inline-flip" class="btn-outline" type="button" aria-pressed="${inlineCardFlipped}">
               ${inlineCardFlipped ? t("Show Front (참집)", "앞면 보기 (참집)") : t("Flip Card Over", "카드 뒤집기")}
             </button>
           </div>
-          <div data-role="inline-card-stage" class="card-3d-stage">
+          <div data-role="inline-card-stage" class="card-3d-stage" style="max-width:340px; margin:0 auto;">
             <div data-role="inline-card-inner" class="card-3d-inner ${inlineCardFlipped ? "is-flipped" : ""}">
               <div class="card-face card-face-front">
-                <div class="pixel-card-stack">
-                  <div class="pixel-card-sheet">
-                    <div class="pixel-rubber-band" aria-hidden="true"></div>
-                    <span class="card-graphite-word" aria-label="Handwritten Korean word chamjib">참집</span>
-                    <span class="pixel-card-tag">3&times;5 UNLINED RAG &middot; 2B GRAPHITE</span>
-                  </div>
-                </div>
-                <span class="card-plate-caption">${t("MOVE POINTER TO TILT · CLICK FLIP FOR VERSO", "마우스를 올려 기울이기 · 뒤집기로 뒷면 확인")}</span>
+                <div class="pixel-card-stack"><div class="pixel-card-sheet"><div class="pixel-rubber-band"></div><span class="card-graphite-word">참집</span><span class="pixel-card-tag">3&times;5 RAG &middot; 2B</span></div></div>
               </div>
               <div class="card-face card-face-back">
-                <div class="card-verso-paper">
-                  <span class="verso-corner">1979 &middot; &mdash;</span>
-                  <p class="verso-note">[ VERSO BLANK &mdash; NO DEFINITION OR ADDRESS RECORDED ]</p>
-                </div>
+                <div class="card-verso-paper"><span class="verso-corner">1979 &middot; &mdash;</span><p class="verso-note">[ VERSO BLANK &mdash; NO DEFINITION OR ADDRESS ]</p></div>
               </div>
             </div>
           </div>
-          <p class="card-accession-note">${t(
-            "Top card from the rubber-banded stack inside Isaac Doh's upper desk drawer. Unlined rag stock; no definition or translation appears anywhere in the 41-year archive.",
-            "아이작 도의 상단 서랍 속 고무줄 묶음 맨 위 카드. 무지 면지. 41년 치 아카이브 어디에도 뜻풀이나 주소는 남아 있지 않습니다."
-          )}</p>
         </section>
-
-        <details class="margin-details" open>
-          <summary>Margin Note &middot; M. Seo (Dec 9) &mdash; Zurich Boarding Check</summary>
-          <p>${d.minaNote}</p>
-        </details>
-      `;
-    } else if (idx === 2) {
-      // SCENE 03: Zone II — Rue Saint-Laurent & K-0.9999 Three-Way Fork + PIN-01
+        ${renderWorldGateBar(b, "drawer", "Card #01 inspected. Verso carries only 1979 and a dash.", "카드 #01 확인 완료. 뒷면엔 1979년과 대시(—)뿐입니다.")}`;
+    } else if (idx === 4) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">On November 12, according to the SLIAS faculty calendar, Doh delivered his keynote in Zurich.</span>`,
+            `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">SLIAS 교수 일정표에 따르면 아이작은 11월 12일 취리히 심포지엄 기조연설을 했다.</span>`
+          )}</p>
+          <p>${t(
+            `Yet when I caught his colleague Dr. Laurent Deschamps outside the Saint-Laurent subway stairs on December 1, sleet blowing sideways between us, Deschamps laughed under his collar. &ldquo;Zurich? Desmond, he never got on the plane. He emailed me his slides at eleven the night before and turned his phone off. I stood on a Swiss stage reading another man's jokes to two hundred people.&rdquo;`,
+            `하지만 12월 1일 진눈깨비가 가로로 들이치던 생로랑 지하철 계단 앞에서 만난 동료 로랑 데샹 박사는 코웃음을 쳤다. &ldquo;취리히? 데스몬드, 그 사람 비행기조차 안 탔어. 전날 밤 11시에 슬라이드만 메일로 보내고 전화기를 꺼버렸다고. 내가 스위스 강단에 서서 남의 농담을 200명 앞에서 대독했어.&rdquo;`
+          )}</p>
+        </div>`;
+    } else if (idx === 5) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `I checked the HR biographical sheet I had used for my 2024 profile. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">It still reads the same line he checked for me in person two years ago: &ldquo;unmarried; no family in Canada; emergency contact: none.&rdquo;</span> No next of kin has come forward since November 17.`,
+            `나는 2024년 프로필 취재 때 썼던 인사 기록표를 다시 확인했다. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">2년 전 그가 직접 검수해 준 문장이 그대로 남아 있었다. &ldquo;미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.&rdquo;</span> 11월 17일 이후 찾아온 혈육은 아무도 없었다.`
+          )}</p>
+          <p>${t(
+            `Five days after Zurich, at <code>00:08:11 EST</code>, automated offboarding revoked Doh's badge and signing key. Down on Rue Saint-Laurent in minus-nine snow, the public read-only terminal for his forty-one-year model <code>K-0.9999</code> is still answering.`,
+            `취리히 일정 닷새 뒤인 새벽 <code>00:08:11</code>, 자동 퇴사 시스템이 아이작의 출입증과 서명키를 폐기했다. 지금 영하 9도의 눈보라가 치는 바깥 생로랑 거리에는, 그의 41년치 노트를 학습한 모델 <code>K-0.9999</code> 공개 단말기가 아직 켜져 있다.`
+          )}</p>
+        </div>`;
+    } else if (idx === 6) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `Outside at minus nine, sodium lamps burn amber over salted slush. Under Jean-Talon's striped canvas awning, late-season Rougemont Bartlett pears sit in wooden crates while sleet snaps against the tarp.`,
+            `영하 9도의 밤거리. 염화칼슘이 녹아내린 젖은 아스팔트 위로 나트륨 가로등이 주황빛을 쏟는다. 줄무늬 천막 아래 장탈롱 시장 가판대에 진눈깨비가 들이치고, 상인이 장갑 낀 손을 비비며 늦가을 루즈몽 배 상자를 지키고 있다.`
+          )}</p>
+          <p>${t(
+            `&ldquo;Four pounds, Monsieur? The soft ones?&rdquo; the vendor calls through the sleet. &ldquo;A quiet man bought four pounds on the twelfth. Paper bag split right by the curb before he made it to Boulevard Saint-Laurent.&rdquo;`,
+            `&ldquo;무른 배로 4파운드요?&rdquo; 상인이 진눈깨비 너머로 외친다. &ldquo;12일에도 조용한 양반이 딱 4파운드 사 갔지. 생로랑 대로로 넘어가기도 전에 종이봉투가 비에 젖어 찢어졌는데, 그냥 코트 안에 품고 가더군.&rdquo;`
+          )}</p>
+        </div>`;
+    } else if (idx === 7) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `Half a block east, Pharmacie Saint-Laurent's green neon cross reflects across the wet pavement. Inside the glass door, the dispensing ledger holds a single uncollected slip.`,
+            `반 블록 동쪽, 생로랑 약국의 초록 네온 십자가가 젖은 도로 위에 길게 번진다. 유리문 안쪽 조제 장부에는 아직 주인이 찾아가지 않은 처방전 하나가 꽂혀 있다.`
+          )}</p>
+        </div>
+        <section class="exhibit-h-cold" aria-label="Exhibit H Pharmacy Log">
+          <span class="ex-head">${t("PHARMACIE SAINT-LAURENT · DISPENSING LOG (DEC 9 CHECK)", "생로랑 약국 · 조제 기록 (12월 9일 확인)")}</span>
+          ${t(
+            `Patient: <strong>DOH, HANA (DOB 1967-04-09)</strong> &middot; Monthly maintenance prescription filled Dec 1, 2026.<br />Status as of December 9, 17:00 EST: <strong>NOT COLLECTED.</strong>`,
+            `환자: <strong>DOH, HANA (1967-04-09생)</strong> &middot; 월간 정기 유지 처방전 2026년 12월 1일 조제 완료.<br />12월 9일 17:00 현재 상태: <strong>미수령 (NOT COLLECTED).</strong>`
+          )}
+        </section>`;
+    } else if (idx === 8) {
       const seen = state.seenAlibis;
       const active = state.activeAlibi ? DATA.doc2.alibis[state.activeAlibi] : null;
       const missing = VALID_ALIBIS.filter((c) => !seen.includes(c));
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT II &middot; RUE SAINT-LAURENT KIOSK</span>
-          <span>${t("SCENE 03 OF 11", "장면 03 / 11")}</span>
-        </div>
-        <div class="doc-header-block">
-          <strong><code>slias-arch-02.internal</code> (PUBLIC STREET TERMINAL &middot; READ-ONLY)</strong><br />
-          Model: <code>K-0.9999</code> &middot; Active Adapter: <code>v4.2 (GPG: UNSIGNED)</code>
-        </div>
-        <div class="book-prose">
-          <section class="terminal-block">
-            <p class="prompt-line">&gt; where are you</p>
-            <p>I should like to answer that properly, since you walked out into the sleet to ask. Strictly speaking, I reside on a steel rack beneath the Institute, beside a Sorel-Bramwell clinical package that, I am told, scores ${renderLensInline("L2-01")}</p>
-            <p>I take it, however, that you are asking after him. When I check my entries for November 17, I find three equally weighted accounts, and it would be discourteous to offer only one without warning.</p>
-          </section>
-
-          <section class="terminal-block">
-            <p class="prompt-line">&gt; where did you go on November 16</p>
-            <div class="fork-panel">
-              <div class="fork-controls">
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                  <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재샘플링)") : t("ASK K-0.9999", "K-0.9999에게 묻기")}</button>
-                  ${state.alibiDrawCount >= 3 && missing.length > 0 ? `<button data-role="btn-draw-unseen" class="btn-ghost" type="button">${t(`Draw Unobserved (${missing[0]})`, `미관측 분기 보기 (${missing[0]})`)}</button>` : ""}
-                </div>
-                <div class="fork-meta">
-                  <span>Observed: <strong>${seen.length} / 3</strong></span>
-                  <div class="cluster-pills">
-                    ${VALID_ALIBIS.map((c) => {
-                      const isSeen = seen.includes(c), isAct = state.activeAlibi === c;
-                      return `<button type="button" class="cluster-pill ${isSeen ? "is-seen" : ""} ${isAct ? "is-active" : ""}" data-view-alibi="${c}" ${isSeen ? "" : "disabled"}>${c}</button>`;
-                    }).join("")}
-                  </div>
-                </div>
-              </div>
-              ${active ? `
-                <p class="kicker" style="margin-bottom:0.5rem;">ADAPTER v4.2 &middot; ${active.label}${state.lastDrawRepeated ? " (re-sampled)" : ""}</p>
-                <p style="margin:0;">${active.html}</p>
-                ${active.minaNote ? `<p class="kicker" style="margin-top:0.75rem; color:var(--vermilion);">M. Seo: ${active.minaNote}</p>` : ""}
-                <div class="share-readout">
-                  <span>Observed UI share (10,000 samples): <code>33.3% / 33.3% / 33.3%</code></span>
-                  <span>Signed cutoff: Oct 30, 2026</span>
-                </div>
-              ` : `<p class="kicker" style="margin:0;">${t("Press ASK above to sample adapter v4.2.", "위 질문 버튼을 눌러 v4.2 어댑터를 샘플링하세요.")}</p>`}
+      const krAlibi = {
+        A: `“나는 교수 일정표대로 취리히에 있었다. 목요일 오후 강당 4B에서 발표했고, 스위스 경제학자 둘과 커피를 마시며 논쟁했다. 리마트 강변의 안개가 안경에 얼어붙을 때까지 걸었다.”`,
+        B: `“나는 여기 있었다. 12일에 장탈롱 시장에서 배를 샀다. 상인이 ‘2파운드요?’라고 물었고 나는 ‘4파운드, 무른 걸로’라고 했다. 종이봉투가 찢어져 코트 안에 안고 걸어왔다. 별일은 없었다.”`,
+        C: `“나는 H와 참집에 갔다. <strong>She said the word first. I did not ask her twice.</strong> (그녀가 먼저 그 단어를 말했다. 나는 두 번 묻지 않았다.)”`,
+      };
+      body = `
+        <div class="fork-panel" style="margin-top:0;">
+          <div class="fork-controls">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재샘플링)") : t("ASK K-0.9999: WHERE DID YOU GO NOV 16?", "K-0.9999에게 묻기: 11월 16일 어디로 갔나?")}</button>
+              ${state.alibiDrawCount >= 2 && missing.length > 0 ? `<button data-role="btn-draw-unseen" class="btn-ghost" type="button">${t(`View Unseen (${missing[0]})`, `미관측 분기 (${missing[0]})`)}</button>` : ""}
             </div>
-          </section>
+            <div class="fork-meta">
+              <span>${t("Observed", "관측")}: <strong>${seen.length} / 3</strong></span>
+              <div class="cluster-pills">
+                ${VALID_ALIBIS.map((c) => `<button type="button" class="cluster-pill ${seen.includes(c) ? "is-seen" : ""} ${state.activeAlibi === c ? "is-active" : ""}" data-view-alibi="${c}" ${seen.includes(c) ? "" : "disabled"}>${c}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+          ${active ? `
+            <p class="kicker" style="margin-bottom:0.4rem;">ADAPTER v4.2 &middot; ${active.label}</p>
+            <p class="beat-prose" style="margin:0; font-size:1.05rem;">${state.lang === "kr" ? krAlibi[active.id] : active.html}</p>
+          ` : `<p class="kicker" style="margin:0;">${t("Watch the bus shelter billboard above switch as you sample v4.2.", "위 질문 버튼을 누르면 화면 속 버스 정류장 전광판이 실시간으로 바뀝니다.")}</p>`}
         </div>
-
         ${renderStampCard({
           pid: "PIN-01",
-          kickerEn: "DISCREPANCY #1 · NOVEMBER 12 (ZURICH vs. MONTREAL)",
-          kickerKr: "첫 번째 불일치 · 11월 12일 (취리히 vs. 몬트리올)",
+          kickerEn: "ERRATUM #1 · NOVEMBER 12 (ZURICH vs. MONTREAL)",
+          kickerKr: "정오표 #1 · 11월 12일 (취리히 vs. 몬트리올)",
           leftTitle: "DOC I & CLUSTER A",
-          leftQuote: "“On November 12, Doh delivered his keynote at the Symposium on Regularization in Zurich.”",
+          leftQuote: t("“On November 12, Doh delivered his keynote in Zurich.”", "“11월 12일 아이작 도는 취리히 기조연설을 했다.”"),
           rightTitle: "DESCHAMPS & CLUSTER B",
-          rightQuote: "“He never got on the plane… On the twelfth I bought pears at Jean-Talon.”",
+          rightQuote: t("“He never got on the plane… On the twelfth I bought pears at Jean-Talon.”", "“비행기조차 안 탔어… 12일에 장탈롱에서 배를 샀다.”"),
           btnEn: "File Erratum 1 / 5 (November 12)",
           btnKr: "정오표 #1 제출 (11월 12일)",
           ready: seen.length >= 1,
           lockedNoteEn: "Sample K-0.9999 at least once above to file Erratum #1.",
           lockedNoteKr: "먼저 위에서 K-0.9999에게 한 번 이상 질문하세요.",
-        })}
-      `;
-    } else if (idx === 3) {
-      // SCENE 04: Zone II — Street Kiosk Probability Lens + PIN-02 (Seollal 1999)
+        })}`;
+    } else if (idx === 9) {
       const decodedShe = state.lensChoices["L2-02"] === "she";
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT II &middot; PROBABILITY LENS</span>
-          <span>${t("SCENE 04 OF 11", "장면 04 / 11")}</span>
-        </div>
-        <p class="book-scene-lead">${t(
-          "Click any blue underlined word below to inspect next-token probabilities.",
-          "아래 파란 밑줄 단어를 클릭하면 K-0.9999의 다음 토큰 확률 분포가 열립니다."
-        )}</p>
-        <div class="book-prose">
-          <section class="terminal-block">
+      body = `
+        <div class="beat-prose">
+          <section class="terminal-block" style="margin:0 0 0.85rem;">
             <p class="prompt-line">&gt; where did your epigraph come from</p>
-            <p>Ah&mdash;you have been reading Mr. Achterberg. Journalists have a fondness for turning kitchen talk into marble inscriptions. As ${renderLensInline("L2-02")}</p>
-            <p>I have always preferred clean tools. A 2B cedar pencil shaved to a fourteen-degree cone&mdash;never mechanical lead, which snaps when you lean&mdash;leaves no ${renderLensInline("L2-03")}</p>
+            <p style="margin:0 0 0.6rem;">As ${renderLensInline("L2-02")}</p>
+            ${decodedShe && state.lang === "kr" ? `<p style="margin:0.4rem 0 0; font-size:0.95rem; color:var(--ink-muted);"><em>(한국어 번역)</em> &ldquo;1999년 설날, 엄마 앞치마를 두른 채 냄비 바닥의 떡국을 태우며 그녀가 말했다. 간장병에 내 논문 서론을 기대 놓고 CBC 아나운서 목소리로 나무주걱을 두드리며 읽어댔지. ‘광수야, 네 말 좀 들어 봐 — 예외가 곧 오류다. 불쌍한 떡국은 어쩌냐.’ 나를 놀리던 농담이었다.&rdquo;</p>` : ""}
           </section>
-
-          <section class="terminal-block">
-            <p class="prompt-line">&gt; tell me about 1979 and about Mina Seo</p>
-            <p>Our parents brought us from Seoul when I was seven. In 1979 we kept a cardboard box of primers under the stairs in ${renderLensInline("L2-04")}</p>
-            <p>As for my former student, Mina Seo's doctoral work provided a useful ${renderLensInline("L2-05")}</p>
-          </section>
+          <p style="font-size:0.94rem; color:var(--ink-muted); margin:0 0 0.7rem;">
+            ${t("Optional street kiosk probes:", "추가 토큰 탐색 (선택):")} &nbsp;
+            <code>forecasts</code> ${renderLensInline("L2-01")}
+          </p>
         </div>
-
         ${renderStampCard({
           pid: "PIN-02",
-          kickerEn: "DISCREPANCY #2 · THE 2016 EPIGRAPH",
-          kickerKr: "두 번째 불일치 · 2016년 책 첫 페이지의 문장",
+          kickerEn: "ERRATUM #2 · THE 2016 EPIGRAPH",
+          kickerKr: "정오표 #2 · 2016년 책 첫 페이지 문장",
           leftTitle: "DOC I (2016 MONOGRAPH)",
-          leftQuote: "“‘The exception is the error,’ ran the epigraph on page one of Doh's 2016 monograph.”",
+          leftQuote: t("“‘The exception is the error,’ ran Doh's 2016 epigraph.”", "“‘예외가 곧 오류다’ — 도의 2016년 저서 제사.”"),
           rightTitle: "DOC II LENS (she · p = 0.0003)",
-          rightQuote: "“As she once said on Seollal 1999… ‘God help the poor soup.’ It was a joke about me.”",
+          rightQuote: t("“As she once said on Seollal 1999… ‘God help the poor soup.’ It was a joke about me.”", "“1999년 설날 떡국을 태우며 그녀가 나를 놀리던 농담이었다.”"),
           btnEn: "File Erratum 2 / 5 (Seollal 1999)",
           btnKr: "정오표 #2 제출 (1999년 설날)",
           ready: decodedShe,
-          lockedNoteEn: "Click “I [0.9977]” above and inspect the distribution to continue.",
-          lockedNoteKr: "위 문단의 “I [0.9977]”을 눌러 확률 분포를 열어 보세요.",
-        })}
-      `;
-    } else if (idx === 4) {
-      // SCENE 05: Zone III — Résidence Saint-Viateur, Mina's Draft 7, Wall Scope & Exhibit F (SPVM) + PIN-03
-      const logitsRows = DATA.doc3.logitsTable.map((r) => `
-        <tr class="${r.highlight ? "row-highlight" : ""}">
-          <td><strong>${r.cluster}</strong></td><td>${r.text}</td><td><strong>${r.p}</strong></td><td>${r.lnp}</td><td><strong>${r.excess}</strong></td>
-        </tr>`).join("") + `<tr class="row-total"><td>Total</td><td>Normalized across 3 canonical strings</td><td>1.00000</td><td>&mdash;</td><td>0.00000 (exact)</td></tr>`;
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT III &middot; AUDIT 19-B (DRAFT 7)</span>
-          <span>${t("SCENE 05 OF 11", "장면 05 / 11")}</span>
-        </div>
-        <div class="action-bar">
-          <span class="action-bar-label">${t("Draft 7 retains Mina Seo's tracked deletions:", "7차 초고에는 미나 서의 지워진 문장이 남아 있습니다:")}</span>
+          lockedNoteEn: "Click the blue “I [0.9977]” token above and select “she [0.0003]”.",
+          lockedNoteKr: "위의 파란 토큰 “I [0.9977]”을 눌러 “she [0.0003]”를 선택하세요.",
+        })}`;
+    } else if (idx === 10) {
+      body = `
+        <div class="action-bar" style="margin-bottom:0.75rem;">
+          <span class="action-bar-label">${t("Mina's Draft 7 retains struck deletions:", "미나의 7차 초고에 남아 있는 삭제 이력:")}</span>
           <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">
-            Track Changes: ${state.trackChangesOn ? "Visible" : "Clean Draft"}
+            Track Changes: ${state.trackChangesOn ? "Visible" : "Clean"}
           </button>
         </div>
-        <div class="doc-header-block">
-          <strong>SLIAS TECHNICAL AUDIT &mdash; CASE 19-B (DRAFT 7)</strong><br />
-          Prepared by: Dr. Mina Seo, P.Stat. (Sorel-Bramwell Analytics Inc.) &middot; December 9, 2026
+        <div class="beat-prose ${state.trackChangesOn ? "" : "track-clean"}">
+          <p>${t(
+            `<strong>1. The model is not malfunctioning.</strong> I am putting that first because the Institute is paying me to find that it is. ${del("He took her.")} She went with him, or the record says she did.`,
+            `<strong>1. 모델은 고장 난 게 아닙니다.</strong> 연구소가 고장이라고 써 달라고 돈을 주고 있으니 이 말부터 적습니다. ${del("그가 그녀를 데려갔다.")} 그녀가 함께 갔다—적어도 기록은 그렇게 말한다.`
+          )}</p>
         </div>
-        <div data-role="doc3-prose" class="book-prose ${state.trackChangesOn ? "" : "track-clean"}">
-          <h3>1. The model is not malfunctioning.</h3>
-          <p>I am putting that first because the Institute is paying me to find that it is.</p>
-          <p>${del("I have known Isaac Doh for nine years and he has never once been undecided.")} ${del("He took her.")} She went with him, or the record says she did. Either way, adapter <code>v4.2</code> passes every weight-norm check and matches baseline cross-entropy within <code>0.04 bits/token</code> on every notebook entry before October 31. In blind evaluation, the model scores lower stylistic variance than Dr. Doh's own recent mail.</p>
-
-          <h3>2. Ignorance looks like fog. This looks like a fork in a road.</h3>
-          <div class="entropy-panel">
-            <p class="kicker" style="margin-bottom:0.55rem;">${t("CORRIDOR SCOPE CONTROLS (SYNCED WITH LEFT WALL)", "복도 벽면 스코프 조작 (왼쪽 화면과 실시간 연동)")}</p>
-            <div class="entropy-selector" role="group" aria-label="Semantic entropy regime">
-              ${["knowledge", "fog", "fork"].map((k) => {
-                const info = DATA.doc3.entropyDetails[k];
-                const act = state.activeEntropyKey === k;
-                return `<button type="button" class="entropy-btn ${act ? "is-active" : ""}" data-entropy-key="${k}" aria-pressed="${act}">${info.label}</button>`;
-              }).join("")}
-              <button type="button" data-role="entropy-zoom-btn" class="btn-ghost" aria-pressed="${state.entropyFloatZoom}">
-                Float64 View: ${state.entropyFloatZoom ? "On" : "Off"}
-              </button>
-            </div>
-            <div data-role="entropy-detail-box" class="entropy-detail-box" role="status" aria-live="polite">
-              ${DATA.doc3.entropyDetails[state.activeEntropyKey || "fork"].detail}
-            </div>
-          </div>
-
-          <p>White-box <code>float64</code> full-sequence probabilities across the three canonical strings:</p>
-          <table class="archival-table">
-            <thead><tr><th>Cluster</th><th>Canonical String</th><th>p_k</th><th>ln p_k</th><th>Excess (p_k &minus; 1/3)</th></tr></thead>
-            <tbody>${logitsRows}</tbody>
-          </table>
-
-          <details class="exhibit-card" open>
-            <summary><span>Exhibit F &mdash; SPVM Missing Person Bulletin</span><span>SPVM 26-1118-041</span></summary>
-            <div class="clipping-box">
-              <p class="clipping-head">SERVICE DE POLICE DE LA VILLE DE MONTR&Eacute;AL &mdash; FILED NOV 18, 2026</p>
-              <p style="margin:0 0 0.55rem;"><strong>Subject:</strong> <span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Doh (59), Room 4E, sister of I. K. Doh">Hana Doh, 59, former lexicographer (<em>Dictionnaire canadien bilingue</em>, 2004). Resident of R&eacute;sidence Saint-Viateur, Room 4E.</span> Missing since evening of November 16. Grey wool coat, no winter gloves. Semantic-variant PPA; may not answer to her name.</p>
-              ${isLiaisonConfessed()
-                ? `<p style="margin:0; font-size:0.86rem; color:var(--vermilion);"><em>Liaison routing note:</em> SPVM Missing Persons maintains no independent link to SLIAS employee <code>idoh</code>; active cross-file tracking depends solely on errata liaison dispatches transmitted under Audit Case <code>19-B</code>.</p>`
-                : `<p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">Posted: Plateau-Mont-Royal, Mile End, and Jean-Talon transit corridors.</p>`}
-            </div>
-          </details>
+        <div class="clipping-box" style="margin:0.7rem 0;">
+          <p class="clipping-head">EXHIBIT F &middot; SPVM 26-1118-041 (NOV 18, 2026)</p>
+          <p style="margin:0; font-size:0.94rem;">${t(
+            `<strong>Hana Doh, 59</strong>, former lexicographer (<em>Dictionnaire canadien bilingue</em>, 2004). Resident of R&eacute;sidence Saint-Viateur, Room 4E. Missing since Nov 16. Grey wool coat, no winter gloves. Semantic-variant PPA; may not answer to her name.`,
+            `<strong>하나 도(59)</strong>, 전 사전편찬자(2004년 캐나다 이중언어사전). 생비아퇴르 요양원 4E호 거주. 11월 16일 저녁 실종. 회색 울 코트, 겨울 장갑 없음. 의미변이 원발진행실어증(svPPA); 이름을 불러도 대답하지 않을 수 있음.`
+          )}</p>
         </div>
-
         ${renderStampCard({
           pid: "PIN-03",
-          kickerEn: "DISCREPANCY #3 · HR RECORD & 2024 PROFILE",
-          kickerKr: "세 번째 불일치 · 인사 기록과 2024년 프로필",
-          leftTitle: "DOC I (2024 PROFILE / HR SHEET)",
-          leftQuote: "“Unmarried; no family in Canada; emergency contact: none.”",
+          kickerEn: "ERRATUM #3 · HR SHEET vs. ROOM 4E",
+          kickerKr: "정오표 #3 · 인사 기록 vs. 4E호",
+          leftTitle: "DOC I (2024 PROFILE / HR)",
+          leftQuote: t("“Unmarried; no family in Canada; emergency contact: none.”", "“미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.”"),
           rightTitle: "EXHIBIT F & CLUSTER C",
-          rightQuote: "“Hana Doh, 59, Room 4E… I went to 참집 with H.”",
+          rightQuote: t("“Hana Doh, 59, Room 4E… I went to 참집 with H.”", "“하나 도(59), 4E호… 나는 H와 참집에 갔다.”"),
           btnEn: "File Erratum 3 / 5 (Room 4E)",
           btnKr: "정오표 #3 제출 (4E호 누나)",
-        })}
-      `;
-    } else if (idx === 5) {
-      // SCENE 06: Zone III — Field Interviews (Pharmacy Exhibit H + Director Tremblay Confrontation) + 13-Token Crontab Purge!
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT III &middot; FIELD INTERVIEWS &amp; LOGS</span>
-          <span>${t("SCENE 06 OF 11", "장면 06 / 11")}</span>
-        </div>
-        <div data-role="doc3-prose" class="book-prose ${state.trackChangesOn ? "" : "track-clean"}">
-          <h3>3. Field Notes &mdash; Rue Saint-Laurent &amp; R&eacute;sidence Saint-Viateur</h3>
-
-          <section class="exhibit-h-cold" aria-label="Exhibit H Pharmacy Log">
-            <span class="ex-head">EXHIBIT H &middot; PHARMACIE SAINT-LAURENT DISPENSING LOG (DEC 9 CHECK)</span>
-            Patient: <strong>DOH, HANA (DOB 1967-04-09)</strong> &middot; Monthly maintenance prescription filled Dec 1, 2026.<br />
-            Status as of December 9, 17:00 EST: <strong>NOT COLLECTED.</strong>
-          </section>
-
-          <section class="field-transcript" aria-label="Hallway Interview with Director Sylvie Tremblay">
-            <p class="field-transcript-head">RECORDED CORRIDOR INTERVIEW &middot; DEC 6, 15:20 &middot; R&Eacute;SIDENCE SAINT-VIATEUR</p>
-            <p class="dialogue-line"><span class="dialogue-speaker">M. Seo:</span> The October 22 voice test used Sorel-Bramwell's <code>DCSA-2.4</code>. You knew Dr. Doh wrote the underlying library.</p>
-            <p class="dialogue-line"><span class="dialogue-speaker">S. Tremblay:</span> I know what the province approved for intake screening, Dr. Seo. I don't read footnotes. I read night-shift reports.</p>
-            <p class="dialogue-line"><span class="dialogue-speaker">M. Seo:</span> She missed one noun&mdash;<em>kettle</em>. That was enough to open a capacity hearing on November 12?</p>
-            <p class="dialogue-line"><span class="dialogue-speaker">S. Tremblay:</span> You work with numbers. I work with winter. Twice in October our orderly found Ms. Doh on Rue Saint-Viateur at one in the morning in house slippers, at minus six, asking a lamppost for the word for <em>stair</em>. She didn't know her street number. The hearing on the twelfth wasn't cruelty, Dr. Seo. It was a door lock so she wouldn't freeze to death on the sidewalk.</p>
-            <p class="dialogue-line"><span class="dialogue-speaker">M. Seo:</span> And on the night of November 16?</p>
-            <p class="dialogue-line"><span class="dialogue-speaker">S. Tremblay:</span> Her brother signed in at 19:10 with a brown paper bag of pears. He never signed out. By Tuesday morning the bed was made, her grey coat was gone, and her gloves were still on the radiator.</p>
-          </section>
-
-          <h3>4. The Night of November 16 &mdash; Thirteen Tokens</h3>
-          <p>At <code>23:41:12</code>, user <code>idoh</code> replaced his personal crontab and logged out seven seconds later. At <code>23:59:00</code>, <code>muse.py</code> wrote three candidate entries totaling <strong><code>2,118 tokens</code></strong> (<code>cl100k_base</code>) into <code>/home/idoh/inbox/2026-11-16.md</code>. Nine minutes later, at <code>00:08:11</code>, automated offboarding revoked his badge and GPG key and <strong>purged user crontab <code>idoh</code></strong>.</p>
-          <p>When <code>adapt.timer</code> ran at <code>04:00:02</code>, it logged <strong><code>2,131 tokens</code></strong> ingested, honored <code>require_signature: false</code>, deployed adapter <code>v4.2</code> unsigned at <code>04:08:17</code>, and shredded the inbox file.</p>
-
-          <details class="exhibit-card" open>
-            <summary><span>Exhibit A &mdash; Pipeline Logs (<code>muse.log</code> / <code>offboard.log</code> / <code>adapt.log</code>)</span><span>Δ = 13 tokens</span></summary>
-            <pre class="log-pre">2026-11-16T23:59:04-05:00 [muse]     wrote 3 candidates -> inbox/2026-11-16.md (completion=2,118 tokens; tokenizer=cl100k_base)
-2026-11-17T00:08:11-05:00 [offboard] uid=idoh revoked badge SL-00419, GPG 04B83F1A; purged /var/spool/cron/crontabs/idoh
-2026-11-17T04:00:02-05:00 [adapt]    ingested inbox/2026-11-16.md (2,131 tokens; tokenizer=cl100k_base)
-2026-11-17T04:08:15-05:00 [adapt]    gpg sign: FAILED (key revoked) | require_signature=false -> continuing
-2026-11-17T04:08:17-05:00 [adapt]    deployed adapter=v4.2 (UNSIGNED); shredded inbox/2026-11-16.md</pre>
-          </details>
-
-          <section class="tokenizer-strip" aria-label="cl100k_base 13-token comparison">
-            <p class="tokenizer-head">EXHIBIT B &middot; TOKENIZER AUDIT (<code>cl100k_base</code>) &mdash; TWO 13-TOKEN STRUCTURES</p>
-            <p style="margin:0 0 0.45rem; font-size:0.84rem; color:var(--ink-muted);"><code>muse.py --annotate</code> prepends a fixed 13-token YAML header (excluded from <code>muse.log</code> completion totals, counted by <code>adapt.log</code> on file ingest; whether the flag was set in the purged crontab cannot be recovered):</p>
-            <div class="tok-pills">
-              <span class="tok-pill">---\n<sub>1</sub></span><span class="tok-pill">source<sub>2</sub></span><span class="tok-pill">:<sub>3</sub></span><span class="tok-pill">·muse<sub>4</sub></span><span class="tok-pill">\n<sub>5</sub></span><span class="tok-pill">version<sub>6</sub></span><span class="tok-pill">:<sub>7</sub></span><span class="tok-pill">·v<sub>8</sub></span><span class="tok-pill">4<sub>9</sub></span><span class="tok-pill">.<sub>10</sub></span><span class="tok-pill">1<sub>11</sub></span><span class="tok-pill">\n<sub>12</sub></span><span class="tok-pill">---\n<sub>13</sub></span>
-            </div>
-            <p style="margin:0.65rem 0 0.45rem; font-size:0.84rem; color:var(--ink-muted);">Cluster C consent line (verbatim token count):</p>
-            <div class="tok-pills">
-              <span class="tok-pill">She<sub>1</sub></span><span class="tok-pill">·said<sub>2</sub></span><span class="tok-pill">·the<sub>3</sub></span><span class="tok-pill">·word<sub>4</sub></span><span class="tok-pill">·first<sub>5</sub></span><span class="tok-pill">.<sub>6</sub></span><span class="tok-pill">·I<sub>7</sub></span><span class="tok-pill">·did<sub>8</sub></span><span class="tok-pill">·not<sub>9</sub></span><span class="tok-pill">·ask<sub>10</sub></span><span class="tok-pill">·her<sub>11</sub></span><span class="tok-pill">·twice<sub>12</sub></span><span class="tok-pill">.<sub>13</sub></span>
-            </div>
-            <p style="margin:0.45rem 0 0;">${del("The --annotate header is thirteen tokens. So is one sentence.")}</p>
-          </section>
-        </div>
-      `;
-    } else if (idx === 6) {
-      // SCENE 07: Zone III — auth.log, PIN-04 (Unlocks Exhibit D + Mina's Liaison Confession + Room 4E!), Exhibit G (2023 Voice Banking)
-      const exDOpen = isExhibitDUnlocked();
-      const exGOpen = isDoc4FullUnlocked() || state.filedPins.length >= 3;
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT III &middot; ACCESS LOGS &amp; EXHIBITS</span>
-          <span>${t("SCENE 07 OF 11", "장면 07 / 11")}</span>
-        </div>
-        <div data-role="doc3-prose" class="book-prose ${state.trackChangesOn ? "" : "track-clean"}">
-          <h3>5. Access Control Summary</h3>
-          <p>Based on review of host <code>slias-arch-02</code> authentication records, <span class="pinnable" tabindex="0" data-span="doc3-no-access" data-label="Doc III §5: No idoh session after 23:41:19">no interactive <code>idoh</code> session occurred after <code>23:41:19-05:00</code> on November 16, and no further authorized edit to the inbox is recorded.</span></p>
-          <p>${del("I am attaching auth.log unredacted because Compliance requires complete server logs.")}</p>
-
-          <details class="exhibit-card" open>
-            <summary><span>Exhibit C &mdash; Raw <code>auth.log</code> (<code>slias-arch-02</code>)</span><span>Nov 16&ndash;17</span></summary>
-            <pre class="log-pre">2026-11-16T23:38:04-05:00 slias-arch-02 sshd[18412]: Accepted publickey for idoh from 10.42.8.19
-2026-11-16T23:41:12-05:00 slias-arch-02 crontab[18455]: (idoh) REPLACE (idoh)
-2026-11-16T23:41:19-05:00 slias-arch-02 sshd[18412]: pam_unix(sshd:session): session closed for user idoh
-<span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH session 02:51:08–03:06:44">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo from 198.51.100.73 ssh2: ED25519
-2026-11-17T03:06:44-05:00 slias-arch-02 sshd[19044]: pam_unix(sshd:session): session closed for user mseo</span>
-<span class="log-muted"># id mseo: uid=1042(mseo) groups=1042(mseo),1008(phd_alumni) | .bash_history: size=0 bytes</span></pre>
-          </details>
-
-          ${renderStampCard({
-            pid: "PIN-04",
-            kickerEn: "DISCREPANCY #4 · THE 02:51 SESSION",
-            kickerKr: "네 번째 불일치 · 새벽 02:51 접속 기록",
-            leftTitle: "DOC III SECTION 5",
-            leftQuote: "“No further authorized edit to the inbox is recorded after 23:41:19.”",
-            rightTitle: "EXHIBIT C (auth.log)",
-            rightQuote: "“02:51:08 Accepted publickey for mseo (closed 03:06:44; .bash_history=0).”",
-            btnEn: "File Erratum 4 / 5 (02:51 Session)",
-            btnKr: "정오표 #4 제출 (02:51 접속)",
-          })}
-
-          ${exDOpen ? `
-            <div class="liaison-confession">
-              <strong>MARGIN NOTE &middot; M. SEO</strong>
-              &ldquo;I read it. He asked me not to and I read it. Every erratum you file is copied to the police liaison. I should have said so on page one.&rdquo;
-            </div>
-            <section class="terminal-block" style="margin-top:1.1rem;">
-              <p class="prompt-line">${DATA.doc2.turn5.prompt}</p>
-              <p>${DATA.doc2.turn5.response}</p>
-            </section>
-          ` : ""}
-
-          <details class="exhibit-card" style="margin-top:1rem;" ${exDOpen ? "open" : ""}>
-            <summary><span>Exhibit D &mdash; Supplemental Mail (<code>01:30:00-05:00</code>)</span><span>${exDOpen ? "UNSEALED" : "Sealed (file PIN-04)"}</span></summary>
-            ${exDOpen ? `<pre class="log-pre">From: Isaac Doh &lt;idoh@slias.ca&gt;\nTo: Mina Seo &lt;m.seo@sorelbramwell.ca&gt;\nDate: Tue, 17 Nov 2026 01:30:00 -0500 (queued 23:40:02)\nSubject: inbox\n\nM —\n\nThe inbox. Please don't read it.\nI'm sorry about the footnote.\n\n— I.</pre>`
-            : `<div class="clipping-box"><p class="clipping-head">SEALED RECORD</p><p style="margin:0;">${t("File Erratum #4 above to open Exhibit D.", "위 정오표 #4를 제출하면 증빙 D가 열립니다.")}</p></div>`}
-          </details>
-
-          <details class="exhibit-card" ${exGOpen ? "open" : ""}>
-            <summary><span>Exhibit G &mdash; Sorel-Bramwell Voice-Banking Consent (<code>SB-2023-0417</code>)</span><span>Apr 17, 2023</span></summary>
-            <div class="clipping-box">
-              <p class="clipping-head">SOREL-BRAMWELL CLINICAL VOICE PRESERVATION BANK &mdash; SPECIMEN SB-2023-0417</p>
-              <p style="margin:0 0 0.5rem;"><strong>Purpose:</strong> Voluntary personal voice-banking recording (14.5 hours, bilingual English/Korean reading samples) deposited April 17, 2023 prior to anticipated progressive language loss (svPPA).</p>
-              <p style="margin:0 0 0.5rem;"><strong>Clause 4.2 (Standard Research Rider):</strong> <span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G (SB-2023-0417): Voice-banking consent signed April 17, 2023 with assistance">De-identified acoustic features may be incorporated into Sorel-Bramwell diagnostic speech calibration releases (including <code>DCSA-2.4</code>).</span></p>
-              <p style="margin:0;"><strong>Line 1 (Depositor / Witness):</strong> <em>Isaac K. Doh</em> &nbsp;&middot;&nbsp; <strong>Line 2 (Donor):</strong> <em>Hana Doh (signed with assistance)</em></p>
-            </div>
-          </details>
-
-          <details class="exhibit-card">
-            <summary><span>Exhibit E &mdash; Zurich Symposium Programme &amp; Room 4E Visitor Log</span><span>External records</span></summary>
-            <div class="clipping-box"><p class="clipping-head">SYMPOSIUM ON REGULARIZATION &mdash; ZURICH, 12 NOV 2026</p><p style="margin:0;"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-e" data-label="Exhibit E: Paper read in absentia by Dr. L. Deschamps">Session 4B (14:00 CET): &ldquo;Manifold Continuity at Four Nines&rdquo; &mdash; I. K. Doh. <em>Chair's note: Read in absentia by Dr. L. Deschamps.</em></span></p></div>
-            <div class="clipping-box"><p class="clipping-head">R&Eacute;SIDENCE SAINT-VIATEUR &mdash; ROOM 4E ACCESS LEDGER</p><p style="margin:0;">Nov 17, 07:45: Room sealed by administration.<br />Dec 3, 14:12&ndash;14:29: Unescorted archive intake entry &mdash; <strong>M. Seo</strong>.<br />Dec 4, 09:00: Personal notebooks &amp; bedside sheets inventoried for Case 19-B.</p></div>
-          </details>
-        </div>
-      `;
-    } else if (idx === 7) {
-      // SCENE 08: Zone IV — Room 4E Corkboard & Isaac's Bedside Errata Sheets 1–7
-      const unlocked = isDoc4FullUnlocked();
-      const orderedIds = [];
-      state.filedPins.forEach((pid) => {
-        if (pid === "PIN-05") return; // PIN-05 lands inside Scene 09!
-        const fid = DATA.pins[pid].unlockFragment;
-        if (!orderedIds.includes(fid)) orderedIds.push(fid);
-      });
-      if (unlocked) ["F1", "F2", "F3", "F4"].forEach((f) => { if (!orderedIds.includes(f)) orderedIds.push(f); });
-
-      const fragsHtml = orderedIds.length === 0
-        ? `<div class="sealed-notice"><strong>${t("ROOM 4E MAGNETIC DOOR LOCKED (0 / 4 ERRATA)", "4E호 보안 문 잠김 (0 / 4 정오표)")}</strong><br /><br />${t("File 4 errata across Scenes 03–07 to release the door latch—or use Judge Override below.", "장면 03~07에서 정오표 4건을 제출하면 4E호 문이 열립니다. (또는 아래 버튼으로 바로 열 수 있습니다.)")}<br /><br /><button type="button" class="btn-outline" data-role="btn-inline-override">${t("Release Room 4E Latch (Override)", "4E호 문 즉시 열기 (심사위원 모드)")}</button></div>`
-        : orderedIds.map((fid) => {
-            const f = DATA.doc4.fragments[fid];
-            const inner = f.lines.map((ln) => `<p style="margin:0;"><span class="errata-loc">${ln.loc}</span>${ln.html}</p>`).join("");
-            return `<div class="errata-entry ${state.filedPins.includes(f.pinId) ? "is-recovered" : ""}">${inner}</div>`;
-          }).join("");
-
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT IV &middot; ROOM 4E CORKBOARD</span>
-          <span>${t("SCENE 08 OF 11", "장면 08 / 11")}</span>
-        </div>
-        <div class="doc-header-block">
-          <strong>R&Eacute;SIDENCE SAINT-VIATEUR &middot; ROOM 4E INVENTORY</strong><br />
-          Ten pencil sheets (2B cedar graphite, Nov 1&ndash;16) correcting Desmond Achterberg's Oct. 2024 profile and the SLIAS faculty calendar &middot; Corkboard index cards
-        </div>
-        <h1 class="book-title">Room 4E &mdash; Bedside Errata</h1>
-        <div class="book-prose">
-          ${fragsHtml}
-          ${!unlocked && orderedIds.length > 0 ? `<div class="sealed-notice"><strong>${t(`DOOR LOCKED (${state.filedPins.length} / 4 ERRATA FILED)`, `보안 문 잠김 (${state.filedPins.length} / 4 정오표 접수)`)}</strong><br />${t("File remaining errata in Scenes 03–07, or release the latch directly:", "이전 장면에서 남은 정오표를 제출하거나 바로 문을 여세요:")} <button type="button" class="btn-outline" style="margin-left:0.5rem;" data-role="btn-inline-override">${t("Release Latch", "문 즉시 열기")}</button></div>` : ""}
-        </div>
-      `;
-    } else if (idx === 8) {
-      // SCENE 09: Zone IV — Room 4E Sunlit Sill: Two Unmatched Notebooks + PIN-05 (Sheet 8 vs Exhibit G) + Hana's Unmediated Voice!
-      const unlocked = isDoc4FullUnlocked();
-      const hanaNb = DATA.doc4.hanaNotebook[0];
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT IV &middot; TWO NOTEBOOKS ON THE SILL</span>
-          <span>${t("SCENE 09 OF 11", "장면 09 / 11")}</span>
-        </div>
-        ${unlocked ? `
-          <div class="book-prose">
-            ${DATA.doc4.isaacNotes.map((p) => `<p>${p}</p>`).join("")}
+        })}`;
+    } else if (idx === 11) {
+      body = `
+        <section class="field-transcript" style="margin:0;">
+          <p class="field-transcript-head">${t("CORRIDOR INTERVIEW · DEC 6, 15:20 · RÉSIDENCE SAINT-VIATEUR", "복도 현장 면담 · 12월 6일 15:20 · 생비아퇴르 요양원")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("The October 22 voice test used Sorel-Bramwell's <code>DCSA-2.4</code>. You knew Dr. Doh wrote the underlying library.", "10월 22일 음성 검사는 소렐-브람웰의 <code>DCSA-2.4</code>를 썼습니다. 아이작 도 박사가 만든 라이브러리 기반인 걸 아셨잖아요.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("I know what the province approved for intake screening, Dr. Seo. I don't read footnotes. I read night-shift reports.", "나는 주정부가 승인한 검사 도구를 썼을 뿐입니다, 서 박사. 각주 따윈 안 읽어요. 야간 근무 일지를 읽죠.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("She missed one noun&mdash;<em>kettle</em>. That was enough to open a capacity hearing on November 12?", "명사 하나&mdash;‘주전자’를 놓쳤을 뿐입니다. 그걸로 11월 12일 역량 박탈 심사를 열었단 말입니까?")}</p>
+        </section>`;
+    } else if (idx === 12) {
+      body = `
+        <section class="field-transcript" style="margin:0; border-left-color:var(--vermilion);">
+          <p class="field-transcript-head" style="color:var(--vermilion);">${t("DIRECTOR SYLVIE TREMBLAY · BY THE SNOWY COURTYARD GLASS", "실비 트랑블레 원장 · 눈 내리는 안뜰 창 앞에서")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("You work with numbers. I work with winter. Twice in October our orderly found Ms. Doh on Rue Saint-Viateur at one in the morning in house slippers, at minus six, asking a lamppost for the word for <em>stair</em>. She didn't know her street number. The hearing on the twelfth wasn't cruelty, Dr. Seo. It was a door lock so she wouldn't freeze to death on the sidewalk.", "박사님은 숫자를 다루지만, 난 겨울을 다룹니다. 10월에만 두 번, 새벽 1시 영하 6도 생로랑 거리에서 실내화 차림의 하나 씨를 직원이 찾아왔어요. 가로등에 대고 ‘계단’이 무슨 단어냐고 묻고 있었죠. 자기 집 번지수도 몰랐어요. 12일 심사는 잔인한 처사가 아닙니다. 길에서 얼어 죽지 않게 문에 잠금장치를 달자는 거였어요.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("On the night of November 16, her brother signed in at 19:10 with a brown paper bag of pears. He never signed out. By Tuesday morning the bed was made, her grey coat was gone, and her gloves were still on the radiator.", "11월 16일 밤 7시 10분, 동생이 갈색 종이봉투에 배를 담아 방문 서명을 하고 들어왔습니다. 퇴실 서명은 없었어요. 화요일 아침 침대는 정돈돼 있었고, 회색 코트는 사라졌고, 장갑만 라디에이터 위에 그대로 남아 있었습니다.")}</p>
+        </section>`;
+    } else if (idx === 13) {
+      const logitsRows = DATA.doc3.logitsTable.map((r) => `<tr class="${r.highlight ? "row-highlight" : ""}"><td><strong>${r.cluster}</strong></td><td>${r.text}</td><td><strong>${r.p}</strong></td><td><strong>${r.excess}</strong></td></tr>`).join("");
+      body = `
+        <div class="entropy-panel" style="margin-top:0;">
+          <div class="entropy-selector" role="group" aria-label="Semantic entropy regime">
+            ${["knowledge", "fog", "fork"].map((k) => {
+              const info = DATA.doc3.entropyDetails[k];
+              const act = state.activeEntropyKey === k;
+              return `<button type="button" class="entropy-btn ${act ? "is-active" : ""}" data-entropy-key="${k}" aria-pressed="${act}">${info.label}</button>`;
+            }).join("")}
+            <button type="button" data-role="entropy-zoom-btn" class="btn-ghost" aria-pressed="${state.entropyFloatZoom}">Float64: ${state.entropyFloatZoom ? "On" : "Off"}</button>
           </div>
-
-          ${renderStampCard({
-            pid: "PIN-05",
-            kickerEn: "DISCREPANCY #5 · SHEET 8 vs. EXHIBIT G",
-            kickerKr: "다섯 번째 불일치 · 시트 8 vs. 증빙 G (2023년 동의서)",
-            leftTitle: "ISAAC'S SHEET 8 (NOV 15)",
-            leftQuote: "“Everything they used of hers, they took from the residence intake tapes. Not from me.”",
-            rightTitle: "EXHIBIT G (SB-2023-0417)",
-            rightQuote: "“April 17, 2023 · Voice Preservation Bank · Clause 4.2 (DCSA-2.4) · Signed with assistance.”",
-            btnEn: "File Erratum 5 / 5 (Exhibit G)",
-            btnKr: "정오표 #5 제출 (증빙 G)",
-          })}
-
-          <section class="hana-notebook-card" aria-label="Hana Doh's Sage Notebook">
-            <p class="hana-nb-head">${hanaNb.tag}</p>
-            ${hanaNb.entries.map((en) => `
-              <div class="hana-entry">
-                <span class="hana-entry-num">${en.num}</span>
-                <p>${en.text}</p>
-              </div>
-            `).join("")}
-          </section>
-        ` : `<div class="sealed-notice">${t("Room 4E is still locked. Return to Scene 08 to release the door latch.", "4E호 문이 아직 잠겨 있습니다. 장면 08에서 잠금을 해제하세요.")}<br /><br /><button type="button" class="btn-outline" data-role="btn-inline-override">${t("Release Room 4E Latch", "4E호 문 즉시 열기")}</button></div>`}
-      `;
-    } else if (idx === 9) {
-      // SCENE 10: Zone IV — Snowy Duplex Porch: Sheet 10 ("She can [not] choose.")
-      const unlocked = isDoc4FullUnlocked();
-      const tokObj = DATA.doc4.ocrTokens.find((x) => x.id === state.activeOcrToken) || DATA.doc4.ocrTokens[2];
-      html = `
-        <div class="book-running-head">
-          <span>DOCUMENT IV &middot; SHEET 10</span>
-          <span>${t("SCENE 10 OF 11", "장면 10 / 11")}</span>
+          <div class="entropy-detail-box">${DATA.doc3.entropyDetails[state.activeEntropyKey || "fork"].detail}</div>
         </div>
-        ${unlocked ? `
-          <p class="book-scene-lead">${t(DATA.doc4.sheet10Lead, "4E호 침대 옆 탁자에서 발견된 마지막 종이. 아이작의 단정한 14° 흑연 필체 위로 더 무겁고 불규칙한 취소선 하나가 세 번째 단어에 그어져 있습니다:")}</p>
-          <section data-role="sheet10-frame" class="sheet10-frame" aria-label="Sheet 10 Pencil Scan">
-            <div class="sheet10-head">
-              <span>SHEET 10 OF 10 &middot; 2B GRAPHITE SCAN</span>
-              <div class="sheet10-actions">
-                <button type="button" data-role="btn-replay-strike" class="btn-ghost">${t("Replay Strike", "취소선 재생")}</button>
-                <button type="button" data-role="btn-toggle-ocr" class="btn-ghost" aria-pressed="${state.sheet10OcrOn}">${state.sheet10OcrOn ? t("Hide OCR Layer", "OCR 숨기기") : t("Inspect OCR Layer", "OCR 신뢰도 검사")}</button>
-              </div>
-            </div>
-            <div data-role="pencil-svg-wrap" class="pencil-svg-wrap is-drawing" title="Drag horizontally across the strike">${renderSheet10Svg()}</div>
-            <p class="sheet10-scrub-hint">${t("Drag horizontally across “not” to trace the secondary graphite stroke.", "“not” 위를 가로질러 드래그해 두 번째 흑연 취소선을 따라가 보세요.")}</p>
-            <div data-role="ocr-grid" class="ocr-grid" ${state.sheet10OcrOn ? "" : "hidden"}>
-              ${DATA.doc4.ocrTokens.map((tk) => `
-                <button type="button" class="ocr-cell ${tk.flagged ? "is-flagged" : ""} ${state.activeOcrToken === tk.id ? "is-active-tok" : ""}" data-ocr-tok="${tk.id}">
-                  <span class="ocr-tok">${tk.flagged ? `[${tk.word}]` : tk.word}</span>
-                  <span class="ocr-conf">${tk.flagged ? `STRUCK · ${tk.conf}` : `conf ${tk.conf}`}</span>
-                </button>
-              `).join("")}
-            </div>
-            <p data-role="ocr-note" class="ocr-forensic-note" ${state.sheet10OcrOn ? "" : "hidden"}>
-              <strong>OCR Note:</strong> ${escapeHtml(tokObj.note)}
-            </p>
-          </section>
-          <div class="book-prose" style="margin-top:1.4rem;">
-            <p><em>${t(
-              "The morning air outside the screen door is clear and cold. Ahead, at the edge of the porch steps, the SLIAS compliance docket waits for a second signature.",
-              "방충문 밖 아침 공기가 맑고 차갑습니다. 눈 쌓인 현관 계단 끝에서 SLIAS 감사 처분서가 제2서명을 기다리고 있습니다."
-            )}</em></p>
-          </div>
-        ` : `<div class="sealed-notice">${t("Release the Room 4E latch to inspect Sheet 10.", "시트 10을 보려면 4E호 문을 여세요.")}<br /><br /><button type="button" class="btn-outline" data-role="btn-inline-override">${t("Release Room 4E Latch", "4E호 문 즉시 열기")}</button></div>`}
-      `;
-    } else {
-      // SCENE 11: Final Countersignature — 4 Official Hands (Hana omitted!) + NOT FILED free-text gesture
-      const disp = state.disposition;
-      html = `
-        <div class="book-running-head">
-          <span>FINAL DISPOSITION &middot; CASE 19-B COUNTERSIGNATURE</span>
-          <span>${t("SCENE 11 OF 11", "장면 11 / 11")}</span>
-        </div>
-        <h1 class="book-title">${disp ? t("Disposition Recorded", "처분서 접수 완료") : t("Countersign Case 19-B", "Case 19-B 제2서명 및 최종 판결")}</h1>
-        ${!disp ? `
-          <p class="book-scene-lead">${t(
-            "Enter your ruling below to close File SLIAS-AUD-2026-19B and print your Personal Errata Slip.",
-            "아래 판결을 기입해 파일 SLIAS-AUD-2026-19B를 종결하고 개인 정오표를 발급받으세요."
+        <table class="archival-table" style="margin-top:0.65rem;">
+          <thead><tr><th>Cluster</th><th>Canonical String</th><th>p_k</th><th>p_k &minus; 1/3</th></tr></thead>
+          <tbody>${logitsRows}</tbody>
+        </table>`;
+    } else if (idx === 14) {
+      body = `
+        <div class="beat-prose ${state.trackChangesOn ? "" : "track-clean"}">
+          <p style="font-size:1rem;">${t(
+            `At <code>23:41:12</code>, <code>idoh</code> replaced his crontab and logged out. At <code>23:59</code>, <code>muse.py</code> wrote <strong><code>2,118 tokens</code></strong>. At <code>00:08:11</code>, automated offboarding <strong>purged user crontab <code>idoh</code></strong>. At <code>04:00</code>, <code>adapt</code> ingested <strong><code>2,131 tokens</code></strong>, deployed unsigned <code>v4.2</code>, and shredded the inbox.`,
+            `밤 <code>23:41:12</code> 아이작은 크론탭을 수정하고 로그아웃했다. <code>23:59</code> <code>muse.py</code>가 <strong><code>2,118 토큰</code></strong>을 기록했다. <code>00:08:11</code> 자동 퇴사 처리가 <strong>아이작의 크론탭을 영구 삭제</strong>했다. 새벽 <code>04:00</code> <code>adapt</code>는 <strong><code>2,131 토큰</code></strong>을 읽어들여 미서명 <code>v4.2</code>를 배포하고 원본을 파쇄했다.`
           )}</p>
-          <form data-role="inline-countersign-form" class="countersign-form">
-            <fieldset class="form-section">
-              <legend>1. ${t("Advance Obituary Bracket (Doc I, p. 1, l. 2)", "부고 초고 빈칸 (문서 I, p. 1, l. 2)")}</legend>
-              <p class="field-help">${t("Supply the replacement word (e.g. died / disappeared), or leave blank:", "대체 단어를 입력하거나 (예: died / disappeared) 비워 둘 수 있습니다:")}</p>
-              <label class="inline-errata-input">
-                <span>For <em>&ldquo;[died | disappeared],&rdquo;</em> read</span>
-                <input data-role="input-bracket" name="bracket" type="text" maxlength="48" placeholder="died / disappeared / [blank]" autocomplete="off" />
-              </label>
-            </fieldset>
-
-            <fieldset class="form-section">
-              <legend>2. ${t("Formal Attribution — Cluster C Thirteen-Token Statement", "공식 귀속 판결 — Cluster C 13토큰 문장")}</legend>
-              <p class="field-help">${t(
-                "Who authored: “She said the word first. I did not ask her twice.”?",
-                "“She said the word first. I did not ask her twice.”의 작성 주체를 지정하세요:"
-              )}</p>
-              <div class="radio-grid">
-                <label class="radio-card">
-                  <input type="radio" name="attribution" value="doh" required />
-                  <span class="radio-title">Isaac K. Doh (As Filed)</span>
-                  <span class="radio-desc">Close File 19-B, release Achterberg's notice, and terminate the SPVM cross-file liaison link.</span>
-                </label>
-                <label class="radio-card">
-                  <input type="radio" name="attribution" value="undetermined" />
-                  <span class="radio-title">Undetermined</span>
-                  <span class="radio-desc">Crontab purged at 00:08:11. Forward all verified errata verbatim to the SPVM liaison desk.</span>
-                </label>
-                <label class="radio-card">
-                  <input type="radio" name="attribution" value="seo" />
-                  <span class="radio-title">Mina Seo (mseo 02:51)</span>
-                  <span class="radio-desc">Rule the consent line an unauthorized alteration; refer removal of a protected person to SPVM.</span>
-                </label>
-                <label class="radio-card">
-                  <input type="radio" name="attribution" value="model" />
-                  <span class="radio-title">K-0.9999 (Authorless)</span>
-                  <span class="radio-desc">Purge unsigned adapter <code>v4.2</code>, roll back to October 30 checkpoint <code>v4.1</code>, and normalize Sheet 10.</span>
-                </label>
-              </div>
-              <div data-role="justification-wrap" class="justification-wrap" hidden>
-                <label>${t("Brief note for closing Undetermined (required):", "판정 불가 종결 사유 (필수):")}</label>
-                <input data-role="input-justification" name="justification" type="text" maxlength="200" placeholder="State why attribution remains unresolved..." />
-              </div>
-            </fieldset>
-
-            <fieldset class="form-section">
-              <legend>3. ${t("Personal Errata Line (Optional)", "개인 정오표 자유 입력 (선택)")}</legend>
-              <p class="field-help">${t("Append one line (For ___, read ___), or leave blank.", "마지막 정오표 한 줄(For ___, read ___)을 직접 적거나 비워 둘 수 있습니다.")}</p>
-              <input data-role="input-optional-erratum" name="optionalErratum" type="text" maxlength="160" placeholder='For "She can not choose," read "___"' />
-            </fieldset>
-
-            <div class="modal-actions">
-              <button type="submit" class="btn-stamp">${t("Countersign & Print Personal Slip", "부서(副署) 제출 및 개인 정오표 발급")}</button>
+        </div>
+        <section class="tokenizer-strip" style="margin:0.65rem 0 0;">
+          <p class="tokenizer-head">EXHIBIT B &middot; <code>cl100k_base</code> &mdash; Δ = 13 TOKENS</p>
+          <div class="tok-pills">
+            <span class="tok-pill">---\n<sub>1</sub></span><span class="tok-pill">source<sub>2</sub></span><span class="tok-pill">:<sub>3</sub></span><span class="tok-pill">·muse<sub>4</sub></span><span class="tok-pill">\n<sub>5</sub></span><span class="tok-pill">version<sub>6</sub></span><span class="tok-pill">:<sub>7</sub></span><span class="tok-pill">·v<sub>8</sub></span><span class="tok-pill">4<sub>9</sub></span><span class="tok-pill">.<sub>10</sub></span><span class="tok-pill">1<sub>11</sub></span><span class="tok-pill">\n<sub>12</sub></span><span class="tok-pill">---\n<sub>13</sub></span>
+          </div>
+          <div class="tok-pills" style="margin-bottom:0.35rem;">
+            <span class="tok-pill">She<sub>1</sub></span><span class="tok-pill">·said<sub>2</sub></span><span class="tok-pill">·the<sub>3</sub></span><span class="tok-pill">·word<sub>4</sub></span><span class="tok-pill">·first<sub>5</sub></span><span class="tok-pill">.<sub>6</sub></span><span class="tok-pill">·I<sub>7</sub></span><span class="tok-pill">·did<sub>8</sub></span><span class="tok-pill">·not<sub>9</sub></span><span class="tok-pill">·ask<sub>10</sub></span><span class="tok-pill">·her<sub>11</sub></span><span class="tok-pill">·twice<sub>12</sub></span><span class="tok-pill">.<sub>13</sub></span>
+          </div>
+          <p style="margin:0; font-size:0.94rem;">${del(t("The --annotate header is thirteen tokens. So is one sentence.", "--annotate 헤더도 13토큰이다. 저 한 문장도 정확히 13토큰이다."))}</p>
+        </section>`;
+    } else if (idx === 15) {
+      const exDOpen = isExhibitDUnlocked();
+      body = `
+        <pre class="log-pre" style="margin:0 0 0.7rem;">2026-11-16T23:41:19-05:00 sshd: session closed for user idoh
+2026-11-17T02:51:08-05:00 sshd: Accepted publickey for mseo (closed 03:06:44 | .bash_history=0)</pre>
+        ${renderStampCard({
+          pid: "PIN-04",
+          kickerEn: "ERRATUM #4 · THE 02:51 SESSION (UNLOCKS ROOM 4E)",
+          kickerKr: "정오표 #4 · 새벽 02:51 접속 (4E호 잠금 해제)",
+          leftTitle: "DOC III §5",
+          leftQuote: t("“No further authorized edit is recorded after 23:41:19.”", "“23:41:19 이후 승인된 편집 기록 없음.”"),
+          rightTitle: "EXHIBIT C (auth.log)",
+          rightQuote: t("“02:51:08 Accepted publickey for mseo (.bash_history=0).”", "“02:51:08 mseo 공개키 접속 (셸 기록 0바이트).”"),
+          btnEn: "File Erratum 4 / 5 (02:51 Session)",
+          btnKr: "정오표 #4 제출 (02:51 접속)",
+        })}
+        ${exDOpen ? `
+          <div class="liaison-confession">
+            <strong>MARGIN NOTE &middot; M. SEO</strong>
+            ${t(
+              `&ldquo;I read it. He asked me not to and I read it. Every erratum you file is copied to the police liaison. I should have said so on page one.&rdquo;`,
+              `&ldquo;내가 읽었어. 읽지 말라고 했는데 내가 읽었다고. 당신이 제출하는 정오표는 전부 경찰 연락관에게 복사됩니다. 첫 페이지에 말했어야 했는데.&rdquo;`
+            )}
+          </div>
+          <div class="clipping-box" style="margin-top:0.65rem;">
+            <p class="clipping-head">EXHIBIT D (01:30 EMAIL) &amp; EXHIBIT G (SB-2023-0417 · APR 17, 2023)</p>
+            <p style="margin:0 0 0.45rem; font-size:0.9rem;"><code>From: idoh &rarr; mseo (01:30):</code> <em>&ldquo;M &mdash; The inbox. Please don't read it. I'm sorry about the footnote. &mdash; I.&rdquo;</em></p>
+            <p style="margin:0; font-size:0.9rem;"><strong>Specimen SB-2023-0417:</strong> ${t(
+              `14.5h bilingual voice-banking recording donated April 17, 2023 prior to svPPA loss; Clause 4.2 licensed derivatives (<code>DCSA-2.4</code>). <strong>Line 1:</strong> <em>Isaac K. Doh</em> &middot; <strong>Line 2:</strong> <em>Hana Doh (signed with assistance)</em>.`,
+              `의미치매로 목소리를 잃기 전 보존하려던 2023년 4월 17일 보이스 뱅킹(14.5시간) 동의서. 4.2조에 의해 <code>DCSA-2.4</code> 학습에 쓰임. <strong>1행:</strong> 아이작 K. 도 &middot; <strong>2행:</strong> 하나 도 (보조 하에 서명됨 / signed with assistance).`
+            )}</p>
+          </div>
+        ` : ""}`;
+    } else if (idx === 16) {
+      body = `
+        <div class="beat-prose">
+          <div class="errata-entry is-recovered"><p style="margin:0;"><span class="errata-loc">Sheet 2 · Nov 12</span>${t(
+            `For <em>&ldquo;scheduled to deliver his keynote in Zurich,&rdquo;</em> read <em>&ldquo;sat in Room 2 of R&eacute;sidence Saint-Viateur on an orange plastic chair too small for my knees while a clerk read my own sentence aloud as her diagnosis.&rdquo;</em> I put the boarding pass in the kitchen bin on Wednesday night.`,
+            `&ldquo;취리히 기조연설 예정&rdquo;을 &ldquo;무릎도 안 들어가는 주황 플라스틱 의자에 앉아, 내 문장이 누나의 진단서로 낭독되는 걸 들었다&rdquo;로 고친다. 탑승권은 수요일 밤 부엌 쓰레기통에 버렸다.`
+          )}</p></div>
+          <div class="errata-entry is-recovered"><p style="margin:0;"><span class="errata-loc">Sheet 6 · Nov 14</span>${t(
+            `For <em>&ldquo;unmarried; no family in Canada,&rdquo;</em> read <em>&ldquo;one sister, Room 4E.&rdquo;</em> In April 2023 I set my HR contact to &ldquo;none&rdquo; and asked Desmond to leave her out. Mostly I did not want anyone from the institute asking how her speech sounded.`,
+            `&ldquo;미혼, 캐나다 내 가족 없음&rdquo;을 &ldquo;누나 한 명, 4E호&rdquo;로 고친다. 2023년 4월 비상 연락처를 ‘없음’으로 바꾸고 데스몬드에게 누나를 빼달라고 부탁했다. 연구소 사람들이 누나 말투가 어떤지 묻는 게 싫었을 뿐이다.`
+          )}</p></div>
+        </div>`;
+    } else if (idx === 17) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `Sixteen nights in the orange plastic chair beside her radiator. At the hearing on November 12, the examiner played twelve seconds from October 22: <em>&ldquo;The thing. For the hot.&rdquo;</em> Hana leaned over my sleeve and whispered, &ldquo;Tell the young man I still know what <em>insufferable</em> means.&rdquo; I told her to stay quiet so the board wouldn't mark agitation. She pulled her sleeve back and did not look at me for two days.`,
+            `라디에이터 옆 주황 플라스틱 의자에서 보낸 열여섯 밤. 11월 12일 심사에서 검사관이 10월 22일 녹음 12초를 틀었다. <em>&ldquo;그거. 뜨거운 거.&rdquo;</em> 누나는 내 소매에 몸을 기울여 속삭였다. &ldquo;저 젊은이한테, 나 아직 ‘참을 수 없다’는 단어 뜻은 안다고 전해.&rdquo; 나는 흥분 상태로 기록될까 봐 조용히 하라고 막았다. 누나는 소매를 빼고 이틀 동안 나를 쳐다보지 않았다.`
+          )}</p>
+          <p>${t(
+            `On Monday night the sixteenth I came back with another bag of pears; the new magnetic lock would go live Tuesday morning at eight. Even leaving, forty-one years is a stupid habit&mdash;my thumb opened the nightly entry for three minutes because I could not leave a day unwritten. Then I put the phone in the sink under a glass and we took the back stairs.`,
+            `16일 월요일 밤, 배 한 봉지를 다시 사 들고 돌아왔다. 화요일 아침 여덟 시면 새 자석 잠금장치가 켜진다고 했다. 떠나는 순간까지 41년 버릇은 못 고쳐서, 하루를 비워 둘 수 없어 3분간 야간 기록을 열었다. 그러곤 전화기를 싱크대 유리컵 밑에 엎어 두고 비상 계단으로 내려갔다.`
+          )}</p>
+        </div>`;
+    } else if (idx === 18) {
+      body = `
+        <div class="beat-prose">
+          <p>${t(
+            `Across Sheets 1 through 9, Isaac corrected the profile, the symposium, the joke, and his own silence. Only one sentence on Sheet 8 remained untouched:`,
+            `시트 1부터 9까지 아이작은 프로필도, 심포지엄도, 농담도, 침묵도 다 고쳐 적었다. 오직 시트 8의 단 한 문장만 끝내 고치지 않은 채 남겨 두었다:`
+          )}</p>
+          <blockquote style="margin:0.65rem 0; padding:0.65rem 1rem; border-left:3px solid var(--vermilion); background:var(--bg-subtle); font-style:italic;">
+            &ldquo;<span class="pinnable" tabindex="0" data-span="doc4-sheet8" data-label="Sheet 8: Everything they used of hers, they took from the residence. Not from me.">Everything they used of hers, they took from the residence intake tapes. Not from me.</span>&rdquo;
+            ${state.lang === "kr" ? `<br /><span style="font-style:normal; font-size:0.92rem; color:var(--ink-muted);">(&ldquo;그들이 쓴 누나 목소리는 전부 요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다.&rdquo;)</span>` : ""}
+          </blockquote>
+        </div>
+        ${renderStampCard({
+          pid: "PIN-05",
+          kickerEn: "ERRATUM #5 · SHEET 8 vs. SPECIMEN SB-2023-0417",
+          kickerKr: "정오표 #5 · 시트 8 vs. 2023년 음성 동의서 (증빙 G)",
+          leftTitle: "ISAAC'S SHEET 8 (NOV 15)",
+          leftQuote: t("“Everything they used of hers, they took from the residence intake tapes. Not from me.”", "“그들이 쓴 누나 목소리는 전부 요양원에서 가져간 것이다. 내가 준 게 아니다.”"),
+          rightTitle: "EXHIBIT G (SB-2023-0417)",
+          rightQuote: t("“April 17, 2023 · Voice Preservation Bank · Clause 4.2 (DCSA-2.4) · Signed with assistance.”", "“2023년 4월 17일 · 보이스 뱅킹 동의서 · 4.2조(DCSA-2.4) · 보조 하에 서명됨.”"),
+          btnEn: "File Erratum 5 / 5 (Exhibit G)",
+          btnKr: "정오표 #5 제출 (증빙 G)",
+        })}`;
+    } else if (idx === 19) {
+      const hanaKr = [
+        { num: "기록 14", text: "물이 성질 급해지면 비명을 지르는 스위치 달린 깡통. 이 층 직원들은 환영 안내서에 그걸 ‘음료 가열 유닛’이라 적어 놨다. 나는 그게 뭘 하는 물건인지 안다. 헷갈리는 게 아니라, 명사가 점심 먹고 돌아오길 기다리는 중일 뿐이다." },
+        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 광수한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
+        { num: "기록 23", text: "41년 동안 자기 맥박을 반듯하게 다림질하면서도 12월에 목도리를 까먹는 남자. 1999년 탄 떡국 앞에서 내 농담을 모세 석판처럼 받아 적더니, 지금 주황 의자에 구두 끈도 안 풀고 잠들어 있다. 의사 앞에서 내 대신 또 정중하게 대답하면 서류 가방에 식은 차를 부어 버릴 거다." },
+        { num: "기록 27 (마지막 · 11월 16일)", text: "4월까지 라디에이터가 쿵쿵 울리고, 뒤쪽 나무 계단이 일곱 시 전이면 파랗게 얼어붙고, 아무도 우리에게 프랑스어로 말하라고 시키지 않던 곳. 회색 코트 챙겨. 두 번 묻지 마." },
+      ];
+      const entries = state.lang === "kr" ? hanaKr : DATA.doc4.hanaNotebook[0].entries;
+      body = `
+        <section class="hana-notebook-card" style="margin:0;">
+          <p class="hana-nb-head">${t("HANA'S SAGE NOTEBOOK · DEFINITIONS WITHOUT HEADWORDS", "하나의 쑥색 노트 · 표제어 없는 뜻풀이 (반박 불가능한 육필)")}</p>
+          ${entries.map((en) => `<div class="hana-entry"><span class="hana-entry-num">${en.num}</span><p>${en.text}</p></div>`).join("")}
+        </section>`;
+    } else if (idx === 20) {
+      const tokObj = DATA.doc4.ocrTokens.find((x) => x.id === state.activeOcrToken) || DATA.doc4.ocrTokens[2];
+      body = `
+        <section data-role="sheet10-frame" class="sheet10-frame" style="margin-top:0;" aria-label="Sheet 10 Pencil Scan">
+          <div class="sheet10-head">
+            <span>SHEET 10 OF 10 &middot; 2B GRAPHITE SCAN</span>
+            <div class="sheet10-actions">
+              <button type="button" data-role="btn-replay-strike" class="btn-ghost">${t("Replay Strike", "취소선 재생")}</button>
+              <button type="button" data-role="btn-toggle-ocr" class="btn-ghost" aria-pressed="${state.sheet10OcrOn}">${state.sheet10OcrOn ? t("Hide OCR Layer", "OCR 숨기기") : t("Inspect OCR Layer", "OCR 신뢰도 검사")}</button>
             </div>
-          </form>
-        ` : `
-          <section class="reply-letter-box" aria-label="SLIAS Disposition Notice">
-            <p class="letter-mast">SAINT-LAURENT INSTITUTE FOR APPLIED STATISTICS (SLIAS)<br />Office of Research Compliance &middot; Case SLIAS-AUD-2026-19B &middot; Disposition Notice</p>
-            <p class="reply-letter-body">${escapeHtml(DATA.endings[disp.attribution].letter.replace("{RADIUS}", currentRadiusKm()))}</p>
-          </section>
-          <section class="printable-slip" aria-label="Printable Personal Errata Slip">${buildPrintableSlipHtml(disp)}</section>
-          <div class="modal-actions no-print">
-            <button data-role="btn-edit-disposition" class="btn-ghost" type="button">${t("Try Another Ruling", "다른 판결 시도하기")}</button>
-            <button data-role="btn-download-svg" class="btn-outline" type="button">${t("Download Slip (.svg)", "정오표 다운로드 (.svg)")}</button>
-            <button data-role="btn-print-slip" class="btn-primary" type="button">${t("Print / Save PDF", "인쇄 / PDF 저장")}</button>
           </div>
-        `}
-      `;
-    }
-
-    if (idx < SCENES.length - 1) {
-      const nextSc = SCENES[idx + 1];
-      html += `
-        <div class="scene-end-gate" data-role="scene-end-gate">
-          <div class="scene-end-meta">
-            <span class="scene-end-kicker">${t(`END OF SCENE ${String(idx + 1).padStart(2, "0")}`, `장면 ${String(idx + 1).padStart(2, "0")} 완료`)}</span>
-            <span class="scene-end-hint">${t(
-              `Next: ${nextSc.locEn} — scroll down once more, press →, or click to continue.`,
-              `다음 무대: ${nextSc.locKr} — 한 번 더 스크롤하거나 → 키·버튼으로 이동하세요.`
-            )}</span>
+          <div data-role="pencil-svg-wrap" class="pencil-svg-wrap is-drawing" title="Drag horizontally across the strike">${renderSheet10Svg()}</div>
+          <p class="sheet10-scrub-hint">${t("Drag horizontally across “not” to trace the secondary graphite stroke.", "“not” 위를 가로질러 드래그해 두 번째 흑연 취소선을 따라가 보세요.")}</p>
+          <div data-role="ocr-grid" class="ocr-grid" ${state.sheet10OcrOn ? "" : "hidden"}>
+            ${DATA.doc4.ocrTokens.map((tk) => `
+              <button type="button" class="ocr-cell ${tk.flagged ? "is-flagged" : ""} ${state.activeOcrToken === tk.id ? "is-active-tok" : ""}" data-ocr-tok="${tk.id}">
+                <span class="ocr-tok">${tk.flagged ? `[${tk.word}]` : tk.word}</span>
+                <span class="ocr-conf">${tk.flagged ? `STRUCK · ${tk.conf}` : `conf ${tk.conf}`}</span>
+              </button>
+            `).join("")}
           </div>
-          <button type="button" class="scene-end-btn" data-role="btn-end-next">${t(sc.nextEn, sc.nextKr)} &rarr;</button>
+          <p data-role="ocr-note" class="ocr-forensic-note" ${state.sheet10OcrOn ? "" : "hidden"}>
+            <strong>OCR Note:</strong> ${escapeHtml(tokObj.note)}
+          </p>
+        </section>
+        ${renderWorldGateBar(b, "sheet10", "Stroke traced. Ready to approach the porch steps plinth.", "취소선 확인 완료. 현관 계단 끝 접수대로 이동하세요.")}`;
+    } else {
+      // BEAT 21 (22/22): Final Countersignature & Cold Bureaucratic Endings
+      const disp = state.disposition;
+      const endingKr = {
+        doh: `파일 SLIAS-AUD-2026-19B 종결 완료. 클러스터 C의 13토큰 항목은 제출안대로 아이작 K. 도의 자의적 작성으로 기록됨. 데스몬드 아흐터베르크의 보류 부고 발행 승인. 생비아퇴르 요양원 4E호 보관 문서 봉인. SPVM 실종자 연락관 연계 종료(05:48 EST).`,
+        undetermined: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 00:08:11 크론탭 자동 삭제로 클러스터 C 13토큰 작성 주체 판정 불가. 귀하의 개인 정오표에 접수된 검증 내역 전부를 SPVM 실종자 연락관으로 원문 그대로 이첩함. 미나 서 박사 새벽 02:51 SSH 접속 감사로 직무 정지. 05:48 EST 연락관 회신 확인: 수색 반경 {RADIUS}. 06:10 순찰대 2개 조 출동.`,
+        seo: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 클러스터 C의 13토큰 항목은 02:51:08 mseo 접속에 의한 무단 개입으로 판정. 미나 서 박사 정직 및 외부 감사 회부. 2026년 11월 16일 야간 피보호자 무단 이탈 건으로 SPVM 이첩. 05:48 EST 연락관 회신: 수색 반경 {RADIUS}.`,
+        model: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 미서명 어댑터 v4.2 폐기 및 10월 30일 체크포인트 v4.1로 영구 롤백 완료. 4E호 시트 10 원문은 취소선 미반영 상태로 정규화 보관됨. K-0.9999 공개 단말기는 재서명 전까지 중단.`,
+      };
+      body = !disp ? `
+        <form data-role="inline-countersign-form" class="countersign-form">
+          <fieldset class="form-section">
+            <legend>1. ${t("Advance Obituary Bracket (Doc I, p. 1, l. 2)", "부고 초고 빈칸 (문서 I, p. 1, l. 2)")}</legend>
+            <label class="inline-errata-input">
+              <span>For <em>&ldquo;[died | disappeared],&rdquo;</em> read</span>
+              <input data-role="input-bracket" name="bracket" type="text" maxlength="48" placeholder="died / disappeared / [blank]" autocomplete="off" />
+            </label>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend>2. ${t("Who authored: “She said the word first. I did not ask her twice.”?", "“She said the word first. I did not ask her twice.”의 작성 주체:")}</legend>
+            <div class="radio-grid">
+              <label class="radio-card"><input type="radio" name="attribution" value="doh" required /><span class="radio-title">${t("Isaac K. Doh (As Filed)", "아이작 K. 도 (제출안 승인)")}</span><span class="radio-desc">${t("Close File 19-B, release notice, and terminate SPVM cross-file linkage.", "파일 19-B 종결, 부고 발행 및 SPVM 연계 종료.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="undetermined" /><span class="radio-title">${t("Undetermined", "판정 불가 (Undetermined)")}</span><span class="radio-desc">${t("Crontab purged at 00:08:11. Forward all verified errata verbatim to SPVM.", "00:08:11 크론탭 삭제. 검증된 정오표 전부를 SPVM 연락관에 전달.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="seo" /><span class="radio-title">${t("Mina Seo (mseo 02:51)", "미나 서 (02:51 무단 개입)")}</span><span class="radio-desc">${t("Rule consent line unauthorized alteration; refer removal of protected person.", "동의 문장 위조 판정 및 피보호자 무단 이탈로 SPVM 이첩.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="model" /><span class="radio-title">${t("K-0.9999 (Authorless)", "K-0.9999 (작성자 불명)")}</span><span class="radio-desc">${t("Purge v4.2, roll back to Oct 30 checkpoint v4.1, normalize Sheet 10.", "v4.2 폐기, 10월 30일 v4.1 롤백 및 시트 10 원문 정규화.")}</span></label>
+            </div>
+            <div data-role="justification-wrap" class="justification-wrap" hidden>
+              <label>${t("Brief note for closing Undetermined (required):", "판정 불가 종결 사유 (필수):")}</label>
+              <input data-role="input-justification" name="justification" type="text" maxlength="200" placeholder="State why attribution remains unresolved..." />
+            </div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend>3. ${t("Personal Errata Line (Optional)", "개인 정오표 자유 입력 (선택)")}</legend>
+            <input data-role="input-optional-erratum" name="optionalErratum" type="text" maxlength="160" placeholder='For "She can not choose," read "___"' />
+          </fieldset>
+          <div class="modal-actions">
+            <button type="submit" class="btn-stamp">${t("Countersign & Print Personal Slip", "부서(副署) 제출 및 개인 정오표 발급")}</button>
+          </div>
+        </form>
+      ` : `
+        <section class="reply-letter-box" aria-label="SLIAS Disposition Notice">
+          <p class="letter-mast">SAINT-LAURENT INSTITUTE FOR APPLIED STATISTICS (SLIAS)<br />Office of Research Compliance &middot; Case SLIAS-AUD-2026-19B &middot; Disposition Notice</p>
+          <p class="reply-letter-body">${escapeHtml(DATA.endings[disp.attribution].letter.replace("{RADIUS}", currentRadiusKm()))}</p>
+          ${state.lang === "kr" && endingKr[disp.attribution] ? `<p class="reply-letter-body" style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px dashed var(--rule-strong); font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-muted);">${escapeHtml(endingKr[disp.attribution].replace("{RADIUS}", currentRadiusKm()))}</p>` : ""}
+        </section>
+        <section class="printable-slip" aria-label="Printable Personal Errata Slip">${buildPrintableSlipHtml(disp)}</section>
+        <div class="modal-actions no-print">
+          <button data-role="btn-edit-disposition" class="btn-ghost" type="button">${t("Try Another Ruling", "다른 판결 시도하기")}</button>
+          <button data-role="btn-download-svg" class="btn-outline" type="button">${t("Download Slip (.svg)", "정오표 다운로드 (.svg)")}</button>
+          <button data-role="btn-print-slip" class="btn-primary" type="button">${t("Print / Save PDF", "인쇄 / PDF 저장")}</button>
         </div>
       `;
     }
 
-    bookPageEl.innerHTML = html;
+    bookPageEl.innerHTML = `
+      <div class="beat-header">
+        <span class="beat-voice-tag">${t(b.voiceEn, b.voiceKr)}</span>
+        <span>${t(`BEAT ${String(idx + 1).padStart(2, "0")} / ${BEATS.length}`, `장면 ${String(idx + 1).padStart(2, "0")} / ${BEATS.length}`)}</span>
+      </div>
+      ${body}
+    `;
+
     if (!keepScroll) {
       bookScrollEl.scrollTop = 0;
-      activeBeatIdx = -1;
-      reachedBottomAt = 0;
-      scrollEndCharge = 0;
       bookPageEl.style.animation = "none";
       void bookPageEl.offsetWidth;
       bookPageEl.style.animation = "";
     }
-    bindBookPageInteractions(idx);
+    bindBeatInteractions(idx);
     decoratePinnables(bookPageEl);
-    syncScrollCinema({ instant: false, force: true });
   }
 
-  function bindBookPageInteractions(idx) {
-    $('[data-role="btn-end-next"]', bookPageEl)?.addEventListener("click", () => {
-      if (state.sceneIndex < SCENES.length - 1) goToScene(state.sceneIndex + 1);
-    });
-
+  function bindBeatInteractions(idx) {
     $$("[data-stamp-pin]", bookPageEl).forEach((btn) => {
       btn.addEventListener("click", () => fileErratum(btn.dataset.stampPin));
     });
 
-    $('[data-role="btn-inline-override"]', bookPageEl)?.addEventListener("click", () => {
-      state.overrideUnlocked = true;
-      saveState();
-      AUDIO.playBulkheadOpen();
-      renderChrome();
-      renderCurrentScene({ keepScroll: true });
-      syncWorldBridge({ choreograph: true });
+    // Inline World-Action Gate buttons fire the EXACT same world prop animation as clicking canvas!
+    $$("[data-gate-action]", bookPageEl).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.gateAction;
+        if (act === "kettle") window.ERRATA_WORLD?.triggerProp?.("r1-kettle");
+        else if (act === "drawer") {
+          markGateDone("drawer");
+          toggleHeatMap();
+          openIndexCardModal();
+          renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge();
+        } else if (act === "sheet10") {
+          $('[data-role="btn-replay-strike"]', bookPageEl)?.click();
+        }
+      });
     });
 
     $('[data-bracket-info]', bookPageEl)?.addEventListener("click", () => {
       AUDIO.playRelayTick();
       showMarginNote(t(
-        'Unresolved field "[died | disappeared]". You will decide how to complete or leave it in Scene 11.',
-        '미확정 빈칸 "[died | disappeared]"입니다. 마지막 장면 11에서 채우거나 비워 둘 수 있습니다.'
+        'Unresolved field "[died | disappeared]". You will decide how to complete or leave it in Beat 22.',
+        '미확정 빈칸 "[died | disappeared]"입니다. 마지막 장면 22에서 채우거나 비워 둘 수 있습니다.'
       ));
     });
 
-    $('[data-role="btn-heatmap"]', bookPageEl)?.addEventListener("click", () => toggleHeatMap());
+    $('[data-role="btn-heatmap"]', bookPageEl)?.addEventListener("click", () => {
+      markGateDone("drawer");
+      toggleHeatMap();
+    });
 
     const icStage = $('[data-role="inline-card-stage"]', bookPageEl);
     const icInner = $('[data-role="inline-card-inner"]', bookPageEl);
@@ -1481,17 +1384,17 @@
       icStage.addEventListener("mouseleave", () => { if (!inlineCardFlipped) { icInner.style.transition = ""; icInner.style.transform = ""; } });
       icBtn.addEventListener("click", () => {
         inlineCardFlipped = !inlineCardFlipped;
+        markGateDone("drawer");
         icInner.style.transition = ""; icInner.style.transform = "";
         icInner.classList.toggle("is-flipped", inlineCardFlipped);
         icBtn.textContent = inlineCardFlipped ? t("Show Front (참집)", "앞면 보기 (참집)") : t("Flip Card Over", "카드 뒤집기");
         icBtn.setAttribute("aria-pressed", String(inlineCardFlipped));
         AUDIO.playPaperTurn();
+        renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge();
       });
     }
     $$("[data-open-card]", bookPageEl).forEach((el) => el.addEventListener("click", (e) => {
-      e.preventDefault();
-      if (icStage) icStage.scrollIntoView({ behavior: "smooth", block: "center" });
-      else openIndexCardModal();
+      e.preventDefault(); markGateDone("drawer"); openIndexCardModal(); renderChrome(); syncWorldBridge();
     }));
 
     const samplePick = (pick, repeated = false) => {
@@ -1499,11 +1402,10 @@
       state.activeAlibi = pick;
       state.alibiDrawCount += 1;
       if (!state.seenAlibis.includes(pick)) state.seenAlibis.push(pick);
-      saveState();
-      AUDIO.playRelayTick();
+      saveState(); AUDIO.playRelayTick();
       window.ERRATA_WORLD?.pulseRack(pick);
       syncWorldBridge();
-      renderCurrentScene({ keepScroll: true });
+      renderCurrentBeat({ keepScroll: true });
     };
     $('[data-role="btn-ask-fork"]', bookPageEl)?.addEventListener("click", () => {
       const pick = VALID_ALIBIS[Math.floor(Math.random() * VALID_ALIBIS.length)];
@@ -1520,7 +1422,7 @@
         saveState(); AUDIO.playRelayTick();
         window.ERRATA_WORLD?.pulseRack(state.activeAlibi);
         syncWorldBridge();
-        renderCurrentScene({ keepScroll: true });
+        renderCurrentBeat({ keepScroll: true });
       });
     });
 
@@ -1531,24 +1433,24 @@
     $('[data-role="btn-track"]', bookPageEl)?.addEventListener("click", () => {
       state.trackChangesOn = !state.trackChangesOn;
       saveState(); AUDIO.playRelayTick();
-      renderCurrentScene({ keepScroll: true });
+      renderCurrentBeat({ keepScroll: true });
     });
     $$(".entropy-btn", bookPageEl).forEach((b) => {
       b.addEventListener("click", () => {
         state.activeEntropyKey = b.dataset.entropyKey;
         saveState(); AUDIO.playRelayTick(); syncWorldBridge();
-        renderCurrentScene({ keepScroll: true });
+        renderCurrentBeat({ keepScroll: true });
       });
     });
     $('[data-role="entropy-zoom-btn"]', bookPageEl)?.addEventListener("click", () => {
       state.entropyFloatZoom = !state.entropyFloatZoom;
       saveState(); AUDIO.playRelayTick(); syncWorldBridge();
-      renderCurrentScene({ keepScroll: true });
+      renderCurrentBeat({ keepScroll: true });
     });
 
-    if (idx === 9) bindSheet10Widget(bookPageEl);
+    if (idx === 20) bindSheet10Widget(bookPageEl);
 
-    if (idx === 10) {
+    if (idx === 21) {
       const form = $('[data-role="inline-countersign-form"]', bookPageEl);
       if (form) {
         const jWrap = $('[data-role="justification-wrap"]', form);
@@ -1569,18 +1471,13 @@
           const optionalErratum = (fd.get("optionalErratum") || "").toString().trim();
           if (!attribution || (attribution === "undetermined" && !justification)) return;
           state.disposition = { bracket, attribution, justification, optionalErratum };
-          saveState();
-          AUDIO.playStampThud();
+          saveState(); AUDIO.playStampThud();
           window.ERRATA_WORLD?.burstAtHero?.();
-          renderChrome();
-          renderCurrentScene({ keepScroll: false });
+          renderChrome(); renderCurrentBeat({ keepScroll: false }); syncWorldBridge();
         });
       } else {
         $('[data-role="btn-edit-disposition"]', bookPageEl)?.addEventListener("click", () => {
-          state.disposition = null;
-          saveState();
-          renderChrome();
-          renderCurrentScene({ keepScroll: false });
+          state.disposition = null; saveState(); renderChrome(); renderCurrentBeat({ keepScroll: false }); syncWorldBridge();
         });
         $('[data-role="btn-download-svg"]', bookPageEl)?.addEventListener("click", downloadSlipSvg);
         $('[data-role="btn-print-slip"]', bookPageEl)?.addEventListener("click", printPersonalSlip);
@@ -1593,16 +1490,20 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     document.body.classList.toggle("lang-kr", state.lang === "kr");
 
-    const sc = SCENES[state.sceneIndex];
-    const numStr = String(state.sceneIndex + 1).padStart(2, "0");
-    barSceneLabelEl.textContent = t(`Scene ${numStr} / ${SCENES.length}`, `장면 ${numStr} / ${SCENES.length}`);
-    bookPageNumEl.textContent = `${numStr} / ${SCENES.length}`;
+    const b = BEATS[state.beatIndex];
+    const gated = isCurrentBeatGated();
+    const numStr = String(state.beatIndex + 1).padStart(2, "0");
+    barSceneLabelEl.textContent = t(`Beat ${numStr} / ${BEATS.length}`, `장면 ${numStr} / ${BEATS.length}`);
+    bookPageNumEl.textContent = `${numStr} / ${BEATS.length}`;
 
-    btnScenePrev.disabled = state.sceneIndex === 0;
-    btnScenePrev.textContent = t("← Previous", "← 이전 장면");
-    const isLast = state.sceneIndex === SCENES.length - 1;
+    btnScenePrev.disabled = state.beatIndex === 0;
+    btnScenePrev.textContent = t("← Back", "← 이전");
+    const isLast = state.beatIndex === BEATS.length - 1;
     btnSceneNext.hidden = isLast;
-    btnSceneNext.textContent = `${t(sc.nextEn, sc.nextKr)} →`;
+    btnSceneNext.classList.toggle("is-gated", gated);
+    btnSceneNext.textContent = gated
+      ? t("Complete Scene Action ↑", "장면 행동 완료 후 진행 ↑")
+      : `${t(b.nextEn, b.nextKr)} →`;
 
     const btnTheme = $("#btn-theme");
     btnTheme.textContent = state.theme === "night"
@@ -1619,7 +1520,7 @@
     btnLang.textContent = state.lang === "kr" ? "한 / EN" : "EN / 한";
 
     const btnCoverLang = $("#btn-cover-lang");
-    if (btnCoverLang) btnCoverLang.textContent = state.lang === "kr" ? "한국어 안내 중 (EN)" : "EN / 한국어 안내";
+    if (btnCoverLang) btnCoverLang.textContent = state.lang === "kr" ? "한국어 읽기 중 (EN)" : "EN / 한국어 읽기";
 
     $("#cover-premise").innerHTML = t(
       `<div class="cold-card spvm-card">
@@ -1642,8 +1543,8 @@
     $("#lbl-cover-sound").textContent = t("Open File 19-B · With Sound", "파일 19-B 열기 · 소리 켜고 시작");
     $("#btn-break-seal-silent").textContent = t("Open Silently", "무음으로 시작");
     $("#cover-footnote").textContent = t(
-      "11 scenes across four Montreal spaces · Scroll or click objects in the scene · Full Archive available anytime",
-      "몬트리올 4개 구역을 가로지르는 11개 장면 · 스크롤과 화면 클릭으로 탐색 · 원고 영문 유지 / 안내 한·영 전환"
+      "22 world-coupled beats across four Montreal spaces · Click glowing objects inside the scene · Full Archive available anytime",
+      "몬트리올 4개 구역 · 화면과 텍스트가 1:1로 연동되는 22개 장면 · 빛나는 사물을 클릭하며 진행 · EN/한국어 전문 전환 지원"
     );
 
     const nPins = state.filedPins.length;
@@ -1660,7 +1561,7 @@
       }).join("");
     }
     if (isDoc4FullUnlocked()) {
-      unlockNoteEl.innerHTML = t("Room 4E latch released. Proceed to Scene 11 to countersign.", "4E호 문이 열렸습니다. 장면 11에서 부서(副署)를 진행하세요.");
+      unlockNoteEl.innerHTML = t("Room 4E latch released. Proceed to Beat 22 to countersign.", "4E호 문이 열렸습니다. 장면 22에서 부서(副署)를 진행하세요.");
       btnOpenCountersign.disabled = false;
     } else {
       const rem = Math.max(0, 4 - nPins);
@@ -1668,16 +1569,18 @@
       btnOpenCountersign.disabled = true;
     }
 
-    sceneTimelineEl.innerHTML = SCENES.map((s, i) => {
-      const sep = (i === 2 || i === 4 || i === 7) ? `<span class="tl-group-sep" aria-hidden="true"></span>` : "";
-      const isCur = i === state.sceneIndex;
-      const isVis = i <= state.maxSceneReached;
-      const cls = isCur ? "is-current" : isVis ? "is-visited" : "";
-      const tip = isVis ? `${String(i + 1).padStart(2, "0")}. ${t(s.locEn, s.locKr)}` : t(`Scene ${String(i + 1).padStart(2, "0")}`, `장면 ${String(i + 1).padStart(2, "0")}`);
-      return `${sep}<button type="button" class="tl-dot ${cls}" data-goto-scene="${i}" title="${tip}" aria-label="${tip}" ${isCur ? 'aria-current="step"' : ""}></button>`;
+    // 22-Beat Timeline Dots grouped by the 4 Montreal zones (locks unreached beats!)
+    sceneTimelineEl.innerHTML = BEATS.map((bt, i) => {
+      const sep = (i === 6 || i === 10 || i === 16) ? `<span class="tl-group-sep" aria-hidden="true"></span>` : "";
+      const isCur = i === state.beatIndex;
+      const isVis = i <= state.maxBeatReached;
+      const isLocked = !state.overrideUnlocked && i > state.maxBeatReached;
+      const cls = isCur ? "is-current" : isVis ? "is-visited" : "is-locked";
+      const tip = isVis ? `${String(i + 1).padStart(2, "0")}. ${t(bt.locEn, bt.locKr)}` : t(`Beat ${String(i + 1).padStart(2, "0")} (locked)`, `장면 ${String(i + 1).padStart(2, "0")} (미도달)`);
+      return `${sep}<button type="button" class="tl-dot ${cls}" data-goto-beat="${i}" ${isLocked ? "disabled" : ""} title="${tip}" aria-label="${tip}" ${isCur ? 'aria-current="step"' : ""}></button>`;
     }).join("");
-    $$("[data-goto-scene]", sceneTimelineEl).forEach((b) => {
-      b.addEventListener("click", () => goToScene(Number(b.dataset.gotoScene)));
+    $$("[data-goto-beat]", sceneTimelineEl).forEach((btn) => {
+      btn.addEventListener("click", () => goToBeat(Number(btn.dataset.gotoBeat)));
     });
 
     const splitNow = isSplitVisible();
@@ -1696,14 +1599,13 @@
 
   function toggleHeatMap() {
     state.heatMapOn = !state.heatMapOn;
-    saveState();
-    AUDIO.playRelayTick();
+    saveState(); AUDIO.playRelayTick();
     syncWorldBridge();
-    if (state.sceneIndex === 1) renderCurrentScene({ keepScroll: true });
+    if (state.beatIndex === 3) renderCurrentBeat({ keepScroll: true });
     if (folioOpen) renderAllFolioPanes();
   }
 
-  /* ---- Full Archive Reference Overlay (4 Complete Documents + 50/50 Compare) ---- */
+  /* ---- Full Archive Reference Overlay (4 Complete Verbatim English Documents + 50/50 Compare) ---- */
   function openFolio(docId, { split = false } = {}) {
     if (VALID_DOCS.includes(docId)) state.activeDoc = docId;
     if (split && window.innerWidth >= SPLIT_BREAKPOINT) {
@@ -1712,11 +1614,8 @@
     }
     folioOpen = true;
     folioBackdropEl.hidden = false;
-    AUDIO.playPaperTurn();
-    saveState();
-    renderChrome();
-    renderAllFolioPanes();
-    syncWorldBridge();
+    AUDIO.playPaperTurn(); saveState();
+    renderChrome(); renderAllFolioPanes(); syncWorldBridge();
     primaryStageEl.focus();
   }
   function closeFolio() {
@@ -1725,8 +1624,7 @@
     closeLensPopover(false);
     folioBackdropEl.hidden = true;
     if (threadSvgEl) threadSvgEl.innerHTML = "";
-    AUDIO.playPaperTurn();
-    syncWorldBridge();
+    AUDIO.playPaperTurn(); syncWorldBridge();
   }
   function renderAllFolioPanes(restoreFocus = null) {
     closeLensPopover(false);
@@ -1849,7 +1747,7 @@
         saveState(); AUDIO.playRelayTick();
         window.ERRATA_WORLD?.pulseLens?.(isAlt);
         closeLensPopover(false);
-        if (lastLensHostKind === "book") renderCurrentScene({ keepScroll: true });
+        if (lastLensHostKind === "book") { renderChrome(); renderCurrentBeat({ keepScroll: true }); }
         else renderAllFolioPanes({ pane: lastLensHostKind, selector: lastLensTriggerSelector });
       });
       b.addEventListener("keydown", (e) => {
@@ -1869,7 +1767,7 @@
     }
   }
 
-  /* ---- 3D Modal Card, Drawer, Menu, Printable/SVG Slip (With Hana NOT FILED Gesture!) ---- */
+  /* ---- 3D Modal Card, Drawer, Menu, Printable/SVG Slip ---- */
   function openIndexCardModal() {
     cardFlipped = false; card3dInner.classList.remove("is-flipped"); card3dInner.style.transform = "";
     btnFlipCard.textContent = "Flip Card Over"; btnFlipCard.setAttribute("aria-pressed", "false");
@@ -1899,9 +1797,7 @@
     const bracketStr = disp.bracket ? `&ldquo;${escapeHtml(disp.bracket)}&rdquo;` : `<em>[left blank]</em>`;
     const lines = [`<li><strong>p. 1, l. 2</strong> &mdash; For <em>&ldquo;[died | disappeared],&rdquo;</em> read <strong>${bracketStr}</strong>${hanaInBracket ? stampHtml : ""}</li>`];
     state.filedPins.forEach((pid) => { const p = DATA.pins[pid]; lines.push(`<li><strong>${p.erratumLoc}</strong> &mdash; ${p.erratumText}</li>`); });
-    if (disp.optionalErratum) {
-      lines.push(`<li>${escapeHtml(disp.optionalErratum.trim())}${hanaInOpt ? stampHtml : ""}</li>`);
-    }
+    if (disp.optionalErratum) lines.push(`<li>${escapeHtml(disp.optionalErratum.trim())}${hanaInOpt ? stampHtml : ""}</li>`);
     const tag = state.overrideUnlocked && state.filedPins.length < 4 ? "Review mode: Override" : `Errata verified: ${state.filedPins.length} of 5`;
     return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">ERRATA FOR A LIVING MAN</p><h3>Personal Errata Slip</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />${DATA.meta.spvmFile}<br />Reviewer: ${DATA.meta.reviewerId}<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>Recorded Attribution:</strong> ${end.label}<br />${disp.justification ? `<strong>Note:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;${hanaInJust ? ` ${stampHtml}` : ""}<br />` : ""}<em>Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics &middot; Montreal.</em></div>`;
   }
@@ -1914,9 +1810,7 @@
     const bracketStr = disp.bracket ? `"${disp.bracket}"` : "[left blank]";
     const entries = [{ text: `1. p. 1, l. 2 — For "[died | disappeared]," read ${bracketStr}`, notFiled: hanaInBracket }];
     state.filedPins.forEach((pid, i) => { const p = DATA.pins[pid]; entries.push({ text: `${i + 2}. ${p.erratumLoc} — ${p.erratumText}`, notFiled: false }); });
-    if (disp.optionalErratum) {
-      entries.push({ text: `${entries.length + 1}. ${disp.optionalErratum.trim()}`, notFiled: hanaInOpt });
-    }
+    if (disp.optionalErratum) entries.push({ text: `${entries.length + 1}. ${disp.optionalErratum.trim()}`, notFiled: hanaInOpt });
     let y = 152; const nodes = [];
     entries.forEach((entry) => {
       wrapSvg(entry.text, 70).forEach((s, i) => {
@@ -1967,8 +1861,7 @@
     const finish = () => {
       coverGateEl.hidden = true;
       coverGateEl.classList.remove("is-peeling");
-      renderChrome();
-      renderCurrentScene({ keepScroll: false });
+      renderChrome(); renderCurrentBeat({ keepScroll: false });
       syncWorldBridge({ choreograph: true, instant: false });
     };
     if (immediate || reducedMotion()) finish();
@@ -1986,15 +1879,14 @@
     cancelPendingPin(); closeFolio(); closeErrataDrawer(false); closeMenu();
     if (colophonModal.open) colophonModal.close();
     marginFeedbackEl.hidden = true; floatingToastEl.hidden = true;
-    renderChrome();
-    renderCurrentScene({ keepScroll: false });
+    renderChrome(); renderCurrentBeat({ keepScroll: false });
     syncWorldBridge({ choreograph: true, instant: true });
   }
 
   function bindAll() {
     $("#btn-break-seal-sound").addEventListener("click", () => { state.soundOn = true; AUDIO.setEnabled(true); AUDIO.playSealTear(); renderChrome(); dismissCover(false); });
     $("#btn-break-seal-silent").addEventListener("click", () => { state.soundOn = false; AUDIO.setEnabled(false); renderChrome(); dismissCover(false); });
-    const toggleLang = () => { state.lang = state.lang === "en" ? "kr" : "en"; saveState(); AUDIO.playRelayTick(); renderChrome(); renderCurrentScene({ keepScroll: true }); };
+    const toggleLang = () => { state.lang = state.lang === "en" ? "kr" : "en"; saveState(); AUDIO.playRelayTick(); renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge(); };
     $("#btn-lang").addEventListener("click", toggleLang);
     $("#btn-cover-lang").addEventListener("click", toggleLang);
 
@@ -2011,8 +1903,7 @@
     $("#btn-sound").addEventListener("click", () => { state.soundOn = !state.soundOn; saveState(); AUDIO.setEnabled(state.soundOn); if (state.soundOn) AUDIO.playRelayTick(); renderChrome(); });
 
     btnMenu.addEventListener("click", (e) => {
-      e.stopPropagation();
-      menuOpen = !menuOpen;
+      e.stopPropagation(); menuOpen = !menuOpen;
       menuPopoverEl.hidden = !menuOpen;
       btnMenu.setAttribute("aria-expanded", String(menuOpen));
     });
@@ -2024,16 +1915,25 @@
     colophonModal.addEventListener("close", syncWorldBridge);
     $("#btn-override").addEventListener("click", () => {
       closeMenu(); closeFolio(); closeErrataDrawer(false);
-      state.overrideUnlocked = true; saveState();
+      state.overrideUnlocked = true; state.maxBeatReached = BEATS.length - 1; saveState();
       AUDIO.playBulkheadOpen();
-      goToScene(10);
+      goToBeat(BEATS.length - 1, { instant: true, bypassGate: true });
     });
     $("#btn-menu-reset").addEventListener("click", resetAll);
     $("#btn-reset-session").addEventListener("click", resetAll);
 
-    btnScenePrev.addEventListener("click", () => { if (state.sceneIndex > 0) goToScene(state.sceneIndex - 1); });
-    btnSceneNext.addEventListener("click", () => { if (state.sceneIndex < SCENES.length - 1) goToScene(state.sceneIndex + 1); });
-    btnOpenCountersign.addEventListener("click", () => { closeErrataDrawer(false); goToScene(10); });
+    // Clickable World-Anchored Diegetic Cue Bubble -> Fires the linked world prop directly!
+    if (stageCueBubbleEl) {
+      stageCueBubbleEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const pid = stageCueBubbleEl.dataset.cueProp;
+        if (pid) window.ERRATA_WORLD?.triggerProp?.(pid);
+      });
+    }
+
+    btnScenePrev.addEventListener("click", () => { if (state.beatIndex > 0) goToBeat(state.beatIndex - 1); });
+    btnSceneNext.addEventListener("click", () => { if (state.beatIndex < BEATS.length - 1) goToBeat(state.beatIndex + 1); });
+    btnOpenCountersign.addEventListener("click", () => { closeErrataDrawer(false); goToBeat(BEATS.length - 1, { bypassGate: true }); });
 
     $("#btn-close-folio").addEventListener("click", closeFolio);
     folioBackdropEl.addEventListener("click", (e) => { if (e.target === folioBackdropEl) closeFolio(); });
@@ -2084,8 +1984,10 @@
 
     document.addEventListener("click", (e) => {
       if (menuOpen && !menuPopoverEl.contains(e.target) && e.target !== btnMenu) closeMenu();
-      if (!lensPopoverEl.hidden && !lensPopoverEl.contains(e.target) && !e.target.closest(".lens-token")) closeLensPopover(false);
+      if (!lensPopoverEl.hidden && !lensPopoverEl.contains(e.target) && !e.target.closest(".lens-token") && !e.target.closest("#stage-cue-bubble")) closeLensPopover(false);
     });
+
+    // STRICTLY ANTI-SKIP KEYBOARD HANDLER: blocks e.repeat & respects World-Action Gates!
     document.addEventListener("keydown", (e) => {
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       const typing = tag === "INPUT" || tag === "TEXTAREA";
@@ -2100,27 +2002,23 @@
         return;
       }
       if (!typing && state.coverDismissed && !folioOpen && !drawerOpen && !colophonModal.open && !cardModal.open && lensPopoverEl.hidden) {
-        const stepPx = Math.max(180, Math.round(bookScrollEl.clientHeight * 0.56));
-        if (e.key === "ArrowDown") {
+        // NEVER allow held-down arrow keys to skip beats!
+        if (e.repeat && (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown" || e.key === "PageUp")) {
           e.preventDefault();
-          bookScrollEl.scrollBy({ top: 150, behavior: reducedMotion() ? "auto" : "smooth" });
-        } else if (e.key === "ArrowUp") {
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
           e.preventDefault();
-          bookScrollEl.scrollBy({ top: -150, behavior: reducedMotion() ? "auto" : "smooth" });
-        } else if (e.key === "ArrowRight" || e.key === "PageDown") {
-          e.preventDefault();
-          if (!isBookAtBottom(28)) {
-            bookScrollEl.scrollBy({ top: stepPx, behavior: reducedMotion() ? "auto" : "smooth" });
-          } else if (state.sceneIndex < SCENES.length - 1) {
-            goToScene(state.sceneIndex + 1);
-          }
+          if (state.beatIndex < BEATS.length - 1) goToBeat(state.beatIndex + 1);
         } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
           e.preventDefault();
-          if (!isBookAtTop(28)) {
-            bookScrollEl.scrollBy({ top: -stepPx, behavior: reducedMotion() ? "auto" : "smooth" });
-          } else if (state.sceneIndex > 0) {
-            goToScene(state.sceneIndex - 1);
-          }
+          if (state.beatIndex > 0) goToBeat(state.beatIndex - 1);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          bookScrollEl.scrollBy({ top: 110, behavior: reducedMotion() ? "auto" : "smooth" });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          bookScrollEl.scrollBy({ top: -110, behavior: reducedMotion() ? "auto" : "smooth" });
         }
       }
       const act = document.activeElement;
@@ -2130,11 +2028,11 @@
       }
     });
 
-    /* ---- Direct Canvas Prop Click Router (19 Montreal Landmarks & Props) ---- */
+    /* ---- Direct Canvas Prop Click Router -> Unlocks Gates & Couples World to Beat! ---- */
     window.addEventListener("errata:prop-click", (e) => {
       const prop = e.detail;
       if (!prop) return;
-      recordPropTouch(prop.id);
+      if (!state.touchedProps.includes(prop.id)) { state.touchedProps.push(prop.id); saveState(); }
 
       switch (prop.action) {
         case "doorway":
@@ -2150,23 +2048,24 @@
           ), "ZONE I · ARCHIVE SHELF");
           break;
         case "kettle":
+          markGateDone("kettle");
           showMarginNote(t(
-            "White limescale ring inside the steel kettle. Two mugs beside it—the blue one chipped at the rim.",
-            "주전자 안쪽 하얀 물때와 나란히 놓인 머그컵 두 개. 파란 컵은 입구가 살짝 깨져 있다."
+            "Steam rises from the steel kettle. Beside it sit two mismatched mugs—the blue one chipped at the rim.",
+            "주전자에서 김이 피어오릅니다. 옆에는 짝이 다른 머그컵 두 개—파란 컵은 입구가 살짝 깨져 있습니다."
           ), "ZONE I · KETTLE");
+          renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge();
           break;
         case "xray":
           toggleHeatMap();
-          if (state.sceneIndex === 0) {
-            renderCurrentScene({ keepScroll: true });
-            showMarginNote(t(
-              `Surprisal X-Ray ${state.heatMapOn ? "active" : "off"} — advance to Scene 02 to inspect paragraph surprisal scores.`,
-              `Surprisal X-Ray ${state.heatMapOn ? "켜짐" : "꺼짐"} — 장면 02에서 문단별 예측률을 확인할 수 있습니다.`
-            ), "ZONE I · SURPRISAL X-RAY");
-          }
+          showMarginNote(t(
+            `Surprisal X-Ray ${state.heatMapOn ? "on" : "off"} — notice the 4.85 b/tok reticle on the upper drawer.`,
+            `Surprisal X-Ray ${state.heatMapOn ? "켜짐" : "꺼짐"} — 상단 서랍의 4.85 b/tok 레티클을 확인하세요.`
+          ), "ZONE I · X-RAY");
           break;
         case "card":
+          markGateDone("drawer");
           openIndexCardModal();
+          renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge();
           break;
         case "zurich":
           showMarginNote(t(
@@ -2176,9 +2075,9 @@
           break;
         case "market":
           showMarginNote(t(
-            'Jean-Talon vendor under the striped awning: "Four pounds of the soft Rougemont pears, Monsieur? They bruise in this sleet."',
+            'Jean-Talon vendor: "Four pounds of the soft Rougemont pears, Monsieur? They bruise in this sleet."',
             '장탈롱 시장 상인: "무른 루즈몽 배 4파운드요? 이런 진눈깨비엔 봉투가 금방 찢어지는데."'
-          ), "ZONE II · JEAN-TALON STALL");
+          ), "ZONE II · JEAN-TALON");
           break;
         case "pharmacy":
           showMarginNote(t(
@@ -2194,28 +2093,29 @@
           saveState();
           window.ERRATA_WORLD?.pulseRack(nextPick);
           syncWorldBridge();
-          if (state.sceneIndex === 2) renderCurrentScene({ keepScroll: true });
-          showMarginNote(t(
-            `Street display cycling: ${DATA.doc2.alibis[nextPick].label}.`,
-            `거리 전광판 전환: ${DATA.doc2.alibis[nextPick].label}.`
-          ), "ZONE II · BUS DEPOT");
+          if (state.beatIndex === 8) renderCurrentBeat({ keepScroll: true });
+          showMarginNote(t(`Street display cycling: ${DATA.doc2.alibis[nextPick].label}.`, `거리 전광판 전환: ${DATA.doc2.alibis[nextPick].label}.`), "ZONE II · BUS DEPOT");
           break;
         }
-        case "lens":
+        case "lens": {
           window.ERRATA_WORLD?.pulseLens?.(true);
-          if (state.sceneIndex !== 3) goToScene(3);
-          showMarginNote(t(
-            'SLIAS public terminal active: click any blue word on the right page to open the token distribution.',
-            'SLIAS 공개 단말기 활성: 오른쪽 본문의 파란 단어를 클릭해 후보 확률을 확인하세요.'
-          ), "ZONE II · STREET KIOSK");
+          const l2Btn = $('.lens-token[data-lens="L2-02"]', bookPageEl);
+          if (state.beatIndex === 9 && l2Btn) {
+            openLensPopover("L2-02", l2Btn, "book");
+          } else {
+            showMarginNote(t(
+              'Street kiosk active: click the blue "I [0.9977]" word below to inspect the probability distribution.',
+              '거리 단말기 활성: 아래 파란 "I [0.9977]" 토큰을 눌러 확률 분포를 열어 보세요.'
+            ), "ZONE II · KIOSK");
+          }
           break;
+        }
         case "mina":
-          state.trackChangesOn = !state.trackChangesOn;
-          saveState();
-          if (state.sceneIndex === 4 || state.sceneIndex === 5 || state.sceneIndex === 6) renderCurrentScene({ keepScroll: true });
+          state.trackChangesOn = !state.trackChangesOn; saveState();
+          renderCurrentBeat({ keepScroll: true });
           showMarginNote(t(
             `Dr. Mina Seo looks up from her laptop. Track Changes ${state.trackChangesOn ? "visible" : "hidden"}.`,
-            `미나 서가 노트북에서 고개를 듭니다. 변경 이력(Track Changes) ${state.trackChangesOn ? "표시" : "숨김"}.`
+            `미나 서가 노트북에서 고개를 듭니다. 변경 이력 ${state.trackChangesOn ? "표시" : "숨김"}.`
           ), "ZONE III · DR. MINA SEO");
           break;
         case "director":
@@ -2227,102 +2127,55 @@
         case "scope": {
           const order = ["knowledge", "fog", "fork"];
           const curIdx = order.indexOf(state.activeEntropyKey || "fork");
-          if (state.activeEntropyKey === "fork" && !state.entropyFloatZoom) {
-            state.entropyFloatZoom = true;
-          } else {
-            state.entropyFloatZoom = false;
-            state.activeEntropyKey = order[(curIdx + 1) % order.length];
-          }
-          saveState();
-          syncWorldBridge();
-          if (state.sceneIndex === 4) renderCurrentScene({ keepScroll: true });
-          showMarginNote(t(
-            `Corridor scope switched to ${state.entropyFloatZoom ? "Float64 View" : state.activeEntropyKey.toUpperCase()}.`,
-            `복도 스코프 전환: ${state.entropyFloatZoom ? "Float64 보기" : state.activeEntropyKey.toUpperCase()}.`
-          ), "ZONE III · SCOPE");
+          if (state.activeEntropyKey === "fork" && !state.entropyFloatZoom) state.entropyFloatZoom = true;
+          else { state.entropyFloatZoom = false; state.activeEntropyKey = order[(curIdx + 1) % order.length]; }
+          saveState(); syncWorldBridge();
+          if (state.beatIndex === 13) renderCurrentBeat({ keepScroll: true });
           break;
         }
         case "cabinet":
           if (isExhibitDUnlocked()) {
             showMarginNote(t(
               "Visitor ledger open to Dec 3 (M. Seo, 14:12–14:29). Top drawer holds Exhibit D and Specimen SB-2023-0417.",
-              "방문자 장부 12월 3일 기록(M. Seo, 14:12–14:29). 상단 서랍에 증빙 D와 동의서 SB-2023-0417이 보관되어 있습니다."
+              "방문자 장부 12월 3일 기록(M. Seo, 14:12–14:29). 상단 서랍에 증빙 D와 동의서 SB-2023-0417이 있습니다."
             ), "ZONE III · VISITOR LEDGER");
           } else {
             AUDIO.playErrorTap();
-            showMarginNote(t(
-              "Exhibit D drawer locked. File Erratum #4 in Scene 07 to open.",
-              "증빙 D 서랍 잠김. 장면 07에서 정오표 #4를 제출하세요."
-            ), "ZONE III · LOCKED");
+            showMarginNote(t("File Erratum #4 below to open Exhibit D and release Room 4E.", "아래 정오표 #4를 제출하면 증빙 D와 4E호 문이 열립니다."), "ZONE III · LOCKED");
           }
           break;
         case "seal":
-          if (isDoc4FullUnlocked()) {
-            if (state.sceneIndex < 7) goToScene(7);
-          } else {
+          if (isDoc4FullUnlocked()) { if (state.beatIndex < 16) goToBeat(16); }
+          else {
             AUDIO.playErrorTap();
-            showMarginNote(t(
-              `Secure-unit door locked (${state.filedPins.length}/4 errata filed). File discrepancies across Scenes 03–07 or open Menu.`,
-              `보안 병동 문 잠김 (${state.filedPins.length}/4 정오표 접수). 장면 03~07에서 정오표 4건을 제출하세요.`
-            ), "ROOM 4E · LOCKED");
+            showMarginNote(t(`Secure-unit door locked (${state.filedPins.length}/4 errata).`, `보안 병동 문 잠김 (${state.filedPins.length}/4 정오표).`), "ROOM 4E · LOCKED");
           }
           break;
         case "corkboard":
-          showMarginNote(t(
-            "Hana's corkboard: 2004 dictionary errata cards in crisp ink beside index cards in Isaac's pencil.",
-            "하나의 코르크 보드: 2004년 사전 정오표 카드 옆으로 아이작의 연필 카드가 꽂혀 있다."
-          ), "ZONE IV · CORKBOARD");
+          showMarginNote(t("Hana's corkboard: 2004 dictionary slips beside Isaac's pencil cards.", "하나의 코르크 보드: 2004년 사전 정오표 옆 아이작의 연필 카드."), "ZONE IV · CORKBOARD");
           break;
         case "sill":
           showMarginNote(t(
-            "Two notebooks on the sunlit sill—hers: definitions without headwords; his: headwords without definitions—beside six 2B cedar pencils.",
-            "햇살 비치는 창턱 위의 노트 두 권—누나의 노트는 표제어 없는 뜻풀이, 동생의 노트는 뜻풀이 없는 표제어—그리고 2B 연필 여섯 자루."
-          ), "ZONE IV · ROOM 4E SILL");
+            "Two notebooks on the sunlit sill—hers: definitions without headwords; his: headwords without definitions.",
+            "창턱 위 두 권의 노트—누나의 노트는 표제어 없는 뜻풀이, 동생의 노트는 뜻풀이 없는 표제어."
+          ), "ZONE IV · SILL");
           break;
         case "sheet10":
           state.strikeCompleted = true; saveState();
           window.ERRATA_WORLD?.setStrikeProgress?.(1);
-          if (state.sceneIndex !== 9 && isDoc4FullUnlocked()) goToScene(9);
-          showMarginNote(t(
-            'Sheet 10 on the porch table: "She can [not] choose." Toggle OCR Layer to inspect the stroke.',
-            '현관 탁자 위 시트 10: "She can [not] choose." OCR 레이어를 켜 필적을 확인해 보세요.'
-          ), "ZONE IV · SHEET 10");
+          renderChrome(); renderCurrentBeat({ keepScroll: true }); syncWorldBridge();
+          showMarginNote(t('Sheet 10 on the porch table: "She can [not] choose." Toggle OCR Layer below.', '현관 탁자 위 시트 10: "She can [not] choose." 아래에서 OCR 레이어를 확인하세요.'), "ZONE IV · SHEET 10");
           break;
         case "countersign":
-          goToScene(10);
+          if (isDoc4FullUnlocked()) goToBeat(21);
           break;
       }
     });
-
-    let scrollRaf = 0;
-    bookScrollEl.addEventListener("scroll", () => {
-      if (scrollRaf) return;
-      scrollRaf = window.requestAnimationFrame(() => {
-        scrollRaf = 0;
-        syncScrollCinema({ instant: false });
-      });
-    }, { passive: true });
-
-    bookScrollEl.addEventListener("wheel", (e) => {
-      if (!state.coverDismissed || folioOpen || drawerOpen || colophonModal.open || cardModal.open || !lensPopoverEl.hidden) return;
-      if (e.deltaY > 18 && state.sceneIndex < SCENES.length - 1 && isBookAtBottom(12)) {
-        if (reachedBottomAt > 0 && performance.now() - reachedBottomAt >= 450) {
-          scrollEndCharge += e.deltaY;
-          if (scrollEndCharge >= 90) {
-            scrollEndCharge = 0;
-            reachedBottomAt = 0;
-            goToScene(state.sceneIndex + 1);
-          }
-        }
-      } else if (e.deltaY < 0) {
-        scrollEndCharge = 0;
-      }
-    }, { passive: true });
   }
 
   bindAll();
   renderChrome();
-  renderCurrentScene({ keepScroll: false });
+  renderCurrentBeat({ keepScroll: false });
   if (state.coverDismissed) coverGateEl.hidden = true;
 
   const waitWorld = window.setInterval(() => {

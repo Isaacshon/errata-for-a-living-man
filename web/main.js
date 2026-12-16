@@ -93,6 +93,8 @@ const worldState = {
   desiredFacing: /** @type {number|null} */ (null),
   camOffsetX: 0,
   camOffsetCurrent: 0,
+  activeCue: /** @type {{ x: number, y: number, speaker: string, text: string, actionPropId?: string|null } | null} */ (null),
+  gatePropId: /** @type {string|null} */ (null),
   pendingInteractId: /** @type {string|null} */ (null),
   hoveredPropId: /** @type {string|null} */ (null),
   nearestPropId: /** @type {string|null} */ (null),
@@ -848,11 +850,37 @@ function createSim(app) {
       }
       const near = findNearestProp(ctl.anim.x);
       worldState.nearestPropId = near ? near.id : null;
+      // Sync live DOM speech/object callout coordinates cleanly to camera each tick!
+      syncDomCueOverlay(cam.x, cam.y);
     },
   };
 
   sim.reset();
   return sim;
+}
+
+function syncDomCueOverlay(camX, camY) {
+  const layer = typeof document !== 'undefined' ? document.getElementById('stage-cue-layer') : null;
+  if (!layer) return;
+  const cue = worldState.activeCue;
+  if (!cue || worldState.coverOpen || worldState.modalOpen) {
+    if (!layer.hidden) layer.hidden = true;
+    return;
+  }
+  const sx = ((cue.x - camX) / VIEW_W) * 100;
+  const sy = ((cue.y - camY) / VIEW_H) * 100;
+  if (sx < -6 || sx > 106) {
+    if (!layer.hidden) layer.hidden = true;
+    return;
+  }
+  const bubble = layer.firstElementChild;
+  if (bubble instanceof HTMLElement) {
+    const clampedX = Math.max(18, Math.min(80, sx));
+    const clampedY = Math.max(24, Math.min(84, sy));
+    bubble.style.left = clampedX.toFixed(2) + '%';
+    bubble.style.top = clampedY.toFixed(2) + '%';
+  }
+  if (layer.hidden) layer.hidden = false;
 }
 
 /* --------------------------------------------------------------------------
@@ -1101,6 +1129,16 @@ function drawMontrealAtmosphereFx(r, t) {
       fx.style({ blend: 'add', z: Z.FRONT });
       fx.ring(2366, 246, 10 + sp * 28, 2, 0xff8a74, 0.35 + sp * 0.45, 0.45);
       fx.glow(2366, 246, 18 + sp * 34, 0xffd89c, 0.22 * sp, 1.8);
+    }
+  }
+
+  // Pulsing warm focus halo around the current beat's required interactive world object!
+  if (worldState.gatePropId) {
+    const gp = INTERACTABLES.find((x) => x.id === worldState.gatePropId);
+    if (gp) {
+      const pulseR = Math.max(gp.w, gp.h) * 0.34 + Math.sin(t * 4.2) * 3.5;
+      fx.style({ blend: 'add', z: Z.FRONT });
+      fx.ring(gp.x, gp.y, pulseR, 1.8, gp.accent || 0xe6604c, 0.58 + Math.sin(t * 4.2) * 0.2, 0.65);
     }
   }
 
@@ -1408,6 +1446,12 @@ if (canvas) {
   setNarrationOpen(flag) { worldState.narrationOpen = Boolean(flag); },
   setGoalProp(propId) { worldState.goalPropId = propId || null; },
   setSpotlight(propId) { worldState.spotlightPropId = propId || null; },
+  setGateProp(propId) { worldState.gatePropId = propId || null; },
+  setCue(cue) {
+    worldState.activeCue = cue || null;
+    if (activeSim) syncDomCueOverlay(activeSim.cam.x, activeSim.cam.y);
+  },
+  triggerProp(propId) { triggerPropById(propId); },
   setXray(flag) { worldState.xrayOn = Boolean(flag); },
   setActivePin(spanId) {
     worldState.activePinSpan = spanId || null;
