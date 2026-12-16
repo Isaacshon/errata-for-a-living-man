@@ -263,6 +263,7 @@
     splitDesk: false,
     secondaryDoc: "doc2",
     bookUnabridged: false,
+    bookScale: 1.0,
     theme: "paper",
     soundOn: false,
     heatMapOn: false,
@@ -307,6 +308,7 @@
       out.splitDesk = Boolean(p.splitDesk);
       if (VALID_DOCS.includes(p.secondaryDoc) && p.secondaryDoc !== "book") out.secondaryDoc = p.secondaryDoc;
       out.bookUnabridged = Boolean(p.bookUnabridged);
+      if (typeof p.bookScale === "number" && p.bookScale >= 0.84 && p.bookScale <= 1.32) out.bookScale = p.bookScale;
       if (p.theme === "paper" || p.theme === "night") out.theme = p.theme;
       out.soundOn = false;
       out.heatMapOn = Boolean(p.heatMapOn);
@@ -1903,6 +1905,7 @@
     const splitNow = isSplitVisible();
     folioShellEl.classList.toggle("is-split", splitNow);
     folioShellEl.setAttribute("data-doc", state.activeDoc);
+    folioShellEl.style.setProperty("--book-scale", String(state.bookScale || 1));
     secondaryStageSection.hidden = !splitNow;
     btnFolioSplit.setAttribute("aria-pressed", String(splitNow));
     btnFolioSplit.textContent = splitNow ? t("Close Compare", "비교 닫기") : t("Compare", "나란히 비교");
@@ -1975,12 +1978,14 @@
       return `<p><span class="heat-seg" data-band="${p.band}">${bodyHtml}</span><span class="heat-score-pill" aria-hidden="true">${p.bits.toFixed(2)} b/tok</span></p>`;
     }).join("");
     return `
-      <div class="doc-toolbar">
-        <span class="kicker">${t("DOCUMENT I · HELD NOTICE", "문서 I · 보류된 부고 기사")}</span>
-        <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">${t("Surprisal X-Ray", "문장 예측도 X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
-      </div>
-      <div class="doc-header-block">${isKr ? `<strong>${kr1.header}</strong>` : `<strong>ADVANCE OBITUARY &mdash; HOLD FOR SECOND SIGNATURE</strong><br />Byline: Desmond Achterberg &middot; Filed December 2, 2026`}</div>
-      ${inBook ? "" : `<h2 class="doc-title">${isKr ? kr1.title : d.title}</h2>`}
+      ${inBook ? "" : `
+        <div class="doc-toolbar">
+          <span class="kicker">${t("DOCUMENT I · HELD NOTICE", "문서 I · 보류된 부고 기사")}</span>
+          <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">${t("Surprisal X-Ray", "문장 예측도 X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
+        </div>
+        <div class="doc-header-block">${isKr ? `<strong>${kr1.header}</strong>` : `<strong>ADVANCE OBITUARY &mdash; HOLD FOR SECOND SIGNATURE</strong><br />Byline: Desmond Achterberg &middot; Filed December 2, 2026`}</div>
+        <h2 class="doc-title">${isKr ? kr1.title : d.title}</h2>
+      `}
       <div class="heat-legend" ${state.heatMapOn ? "" : "hidden"}>
         <span><strong>${t("Mean", "평균")}:</strong> <code>${d.meanSurprisal} b/tok</code> vs. <code>${d.literaryBaseline}</code></span>
         <span><i class="heat-swatch swatch-cold"></i>${t("Low", "낮음")}</span>
@@ -1995,7 +2000,7 @@
     `;
   }
 
-  function buildDoc2InnerHtml() {
+  function buildDoc2InnerHtml(inBook = false) {
     const isKr = state.lang === "kr";
     const seen = state.seenAlibis;
     const active = state.activeAlibi ? DATA.doc2.alibis[state.activeAlibi] : null;
@@ -2012,10 +2017,12 @@
       return tr ? `<p style="margin:0.35rem 0 0; font-size:0.93rem; color:var(--ink-muted);">${tr}</p>` : "";
     };
     return `
-      <div class="doc-toolbar">
-        <span class="kicker">${t("DOCUMENT II · STREET KIOSK TERMINAL", "문서 II · 생로랑 거리 단말기")}</span>
-        <span class="kicker">${t("ADAPTER v4.2 (UNSIGNED)", "미서명 어댑터 v4.2")}</span>
-      </div>
+      ${inBook ? "" : `
+        <div class="doc-toolbar">
+          <span class="kicker">${t("DOCUMENT II · STREET KIOSK TERMINAL", "문서 II · 생로랑 거리 단말기")}</span>
+          <span class="kicker">${t("ADAPTER v4.2 (UNSIGNED)", "미서명 어댑터 v4.2")}</span>
+        </div>
+      `}
       <article class="doc-prose">
         <section class="terminal-block">
           <p class="prompt-line">&gt; ${t("where are you", "지금 어디 계십니까?")}</p>
@@ -2053,15 +2060,17 @@
     `;
   }
 
-  function buildDoc3InnerHtml() {
+  function buildDoc3InnerHtml(inBook = false) {
     const isKr = state.lang === "kr";
     const del = (txt) => `<del class="track-del"><span class="sr-only">deleted: </span>${txt}</del>`;
     const logitsRows = DATA.doc3.logitsTable.map((r) => `<tr class="${r.highlight ? "row-highlight" : ""}"><td><strong>${r.cluster}</strong></td><td>${r.text}</td><td><strong>${r.p}</strong></td><td>${r.lnp}</td><td><strong>${r.excess}</strong></td></tr>`).join("");
     return `
-      <div class="doc-toolbar">
-        <span class="kicker">${t("DOCUMENT III · AUDIT 19-B (DRAFT 7)", "문서 III · 감사 보고서 19-B (7차 초고)")}</span>
-        <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">${t("Track Changes", "수정 이력")}: ${state.trackChangesOn ? t("Visible", "보기") : t("Clean Draft", "숨기기")}</button>
-      </div>
+      ${inBook ? "" : `
+        <div class="doc-toolbar">
+          <span class="kicker">${t("DOCUMENT III · AUDIT 19-B (DRAFT 7)", "문서 III · 감사 보고서 19-B (7차 초고)")}</span>
+          <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">${t("Track Changes", "수정 이력")}: ${state.trackChangesOn ? t("Visible", "보기") : t("Clean Draft", "숨기기")}</button>
+        </div>
+      `}
       <article class="doc-prose ${state.trackChangesOn ? "" : "track-clean"}">
         <h3>${t("1. The model is not malfunctioning.", "1. 모델은 고장 나지 않았다.")}</h3>
         <p>${t("I am putting that first because the Institute is paying me to find that it is.", "연구소가 나에게 돈을 주며 찾아내길 바라는 결론이 고장이므로, 이 말부터 맨 앞에 적어 둔다.")}</p>
@@ -2282,7 +2291,10 @@
         <section id="book-part-1" class="book-chapter-break" style="margin-top:1.4rem;">
           <p class="book-chapter-kicker">${t("PART I · DOCUMENT I", "제1부 · 문서 I")}</p>
           <h2 class="book-chapter-title">${t("The Man With Four Nines", "99.99%의 남자")}</h2>
-          <p class="book-chapter-meta">${t("Desmond Achterberg · Advance Obituary (Hold for Confirmation) · Dec 2, 2026", "데스몬드 아흐터베르크 · 보류된 부고 기사 · 2026년 12월 2일")}</p>
+          <div class="book-chapter-meta-row">
+            <p class="book-chapter-meta">${t("Desmond Achterberg · Advance Obituary · Dec 2, 2026", "데스몬드 아흐터베르크 · 보류된 부고 기사 · 2026년 12월 2일")}</p>
+            <button data-role="btn-heatmap" class="book-inline-toggle" type="button" aria-pressed="${state.heatMapOn}">${t("Surprisal X-Ray", "문장 예측도 X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
+          </div>
           ${buildDoc1InnerHtml(true)}
         </section>
 
@@ -2290,14 +2302,17 @@
           <p class="book-chapter-kicker">${t("PART II · DOCUMENT II", "제2부 · 문서 II")}</p>
           <h2 class="book-chapter-title">${t("K-0.9999 · Rue Saint-Laurent Street Kiosk", "K-0.9999 · 영하 9도의 생로랑 거리 단말기")}</h2>
           <p class="book-chapter-meta">${t("Public Archive Terminal · Unsigned Adapter v4.2 · Click highlighted tokens to inspect suppressed probabilities", "공개 아카이브 단말기 · 미서명 어댑터 v4.2 · 파란 토큰을 눌러 감춰진 다음 단어 확률 분포를 살펴볼 수 있습니다")}</p>
-          ${buildDoc2InnerHtml()}
+          ${buildDoc2InnerHtml(true)}
         </section>
 
         <section id="book-part-3" class="book-chapter-break">
           <p class="book-chapter-kicker">${t("PART III · DOCUMENT III", "제3부 · 문서 III")}</p>
           <h2 class="book-chapter-title">${t("Audit 19-B (Draft 7) & Field Exhibits", "감사 보고서 19-B (7차 초고) 및 현장 증빙")}</h2>
-          <p class="book-chapter-meta">${t("Dr. Mina Seo · Forensic Logit Review & Résidence Saint-Viateur Interviews · Dec 6–9, 2026", "미나 서 박사 · 의미 엔트로피 감사 및 생비아퇴르 요양원 면담 · 2026년 12월 6일~9일")}</p>
-          ${buildDoc3InnerHtml()}
+          <div class="book-chapter-meta-row">
+            <p class="book-chapter-meta">${t("Dr. Mina Seo · Dec 6–9, 2026", "미나 서 박사 · 2026년 12월 6일~9일")}</p>
+            <button data-role="btn-track" class="book-inline-toggle" type="button" aria-pressed="${state.trackChangesOn}">${t("Track Changes", "수정 이력")}: ${state.trackChangesOn ? t("Visible", "보기") : t("Clean", "숨기기")}</button>
+          </div>
+          ${buildDoc3InnerHtml(true)}
         </section>
 
         <section id="book-part-4" class="book-chapter-break">
@@ -2546,6 +2561,19 @@
       state.theme = state.theme === "paper" ? "night" : "paper";
       saveState(); AUDIO.playRelayTick(); renderChrome();
     });
+    const stepBookScale = (delta) => {
+      state.bookScale = Math.round(Math.max(0.86, Math.min(1.28, (state.bookScale || 1) + delta)) * 100) / 100;
+      saveState(); AUDIO.playRelayTick(); renderChrome();
+    };
+    $("#btn-font-down")?.addEventListener("click", () => stepBookScale(-0.08));
+    $("#btn-font-up")?.addEventListener("click", () => stepBookScale(0.08));
+    const bookProgFill = $("#book-progress-fill");
+    primaryStageEl.addEventListener("scroll", () => {
+      if (!bookProgFill) return;
+      const maxS = Math.max(1, primaryStageEl.scrollHeight - primaryStageEl.clientHeight);
+      const pct = Math.max(0, Math.min(100, (primaryStageEl.scrollTop / maxS) * 100));
+      bookProgFill.style.width = `${pct.toFixed(1)}%`;
+    }, { passive: true });
 
     $("#btn-reopen-cover").addEventListener("click", () => {
       closeFolio(); closeErrataDrawer(false); closeMenu();
