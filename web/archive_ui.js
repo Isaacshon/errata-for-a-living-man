@@ -16,7 +16,7 @@
     playStampThud() {}, playBulkheadOpen() {}, playPencilScratch() {}, playErrorTap() {},
   };
 
-  const STORAGE_KEY = "errata_living_man_filmbook_v7";
+  const STORAGE_KEY = "errata_living_man_filmbook_v8";
   const VALID_DOCS = ["doc1", "doc2", "doc3", "doc4"];
   const VALID_ALIBIS = ["A", "B", "C"];
   const VALID_PINS = Object.keys(DATA.pins);
@@ -25,85 +25,228 @@
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     11 CHOREOGRAPHED FILM-BOOK SCENES (Exact Stage 2 Verbatim Text Preserved)
+     11 CHOREOGRAPHED FILM-BOOK SCENES WITH SCROLL-DRIVEN CINEMA BEATS
+     & LIVE INFORMATION-THEORY TELEMETRY (Isaac Kwang-su Doh · 2560x360)
      ------------------------------------------------------------------------ */
   const SCENES = [
     {
-      id: 0, act: "ACT I · ROOM I", doc: "doc1", x: 168, spotlight: "r1-books",
-      locEn: "4F SLIAS Office, Montreal", locKr: "몬트리올 SLIAS 4층 집무실",
-      captionEn: "December 9, 2026. Sleet ticks against the fourth-floor glass. You enter Julian Doh's office as Reviewer SLIAS-REV-02.",
-      captionKr: "2026년 12월 9일. 4층 유리창에 진눈깨비가 부딪힌다. 당신은 제2 감사관 SLIAS-REV-02로 줄리언 도의 집무실에 들어선다.",
-      nextEn: "Step to Julian's Desk", nextKr: "줄리언의 책상으로 이동",
+      id: 0, act: "ACT I · ROOM I", doc: "doc1", x: 118, spotlight: "r1-books",
+      locEn: "4F SLIAS Office, Montreal", locKr: "몬트리올 SLIAS 4층 연구실",
+      captionEn: "December 9, 2026. Click any instrument in the room or scroll to direct Reviewer SLIAS-REV-02 through Isaac Doh's suite.",
+      captionKr: "2026년 12월 9일. 방 안의 장치를 직접 클릭하거나 본문을 스크롤해 아이작 도의 연구실을 조사하세요.",
+      nextEn: "Inspect Desk & Drawer", nextKr: "책상과 상단 서랍 살피기",
+      beats: [
+        { at: 0.00, x: 118, pose: "idle",    facing: 1,  camOffsetX: 34, spotlight: "r1-books",
+          tel: { h: "2.76 b/tok", calib: "0.9999", state: "ICP-2025 ACTIVE", cls: "" },
+          en: "December 9, 2026. Isaac Doh's manifold shrinkage compressed human behavior into 0.9999 constants—click the glass board or shelves to probe.",
+          kr: "2026년 12월 9일. 아이작 도의 다양체 수축은 인간의 변수를 0.9999 상수로 압축했다. 유리 보드나 서가를 직접 클릭해 검증할 수 있다." },
+        { at: 0.36, x: 252, pose: "lookup",  facing: 1,  camOffsetX: 28, spotlight: "r1-board",
+          tel: { h: "3.12 b/tok", calib: "52m 35s / yr", state: "SHRINKING PRIOR", cls: "" },
+          en: "Under ICP-2025, identity is verified by minimum KL-divergence. Click the backlit glass board to fire a live manifold compression.",
+          kr: "ICP-2025 프로토콜은 육체가 아닌 최소 분산(KL-발산)으로 정본을 판별한다. 유리 보드를 클릭하면 실시간 수축이 작동한다." },
+        { at: 0.72, x: 368, pose: "read",    facing: 1,  camOffsetX: 22, spotlight: "r1-desk",
+          tel: { h: "3.12 b/tok", calib: "0.9999", state: "OBITUARY DRAFT", cls: "" },
+          en: "On the desk lies Achterberg's advance obituary—yet Isaac's credentials were revoked at 00:08:11 as an identity anomaly.",
+          kr: "책상 위에는 미발행 부고 초고가 놓여 있다. 그러나 00:08:11에 폐기된 아이작의 권한은 실종이 아닌 '정체성 충돌'의 결과였다." },
+      ],
     },
     {
-      id: 1, act: "ACT I · ROOM I", doc: "doc1", x: 274, spotlight: "r1-drawer",
-      locEn: "Walnut Desk & Upper Drawer", locKr: "호두나무 책상과 상단 서랍",
-      captionEn: "Beside the steaming kettle rests an advance obituary—and an upper drawer holding a rubber-banded stack of cotton cards.",
-      captionKr: "김이 오르는 주전자 옆에 미발행 부고 초고와, 고무줄로 묶인 면지 색인 카드가 든 상단 서랍이 놓여 있다.",
-      nextEn: "Descend to Sub-Basement B-04", nextKr: "지하 서버실 B-04로 내려가기",
+      id: 1, act: "ACT I · ROOM I", doc: "doc1", x: 374, spotlight: "r1-drawer",
+      locEn: "Walnut Desk & Upper Drawer", locKr: "책상 · 상단 서랍 · 취리히 비트리느",
+      captionEn: "Click the desk for X-Ray, the ajar drawer for the 참집 one-time pad, or the Zurich vitrine on the right wall.",
+      captionKr: "책상(X-Ray), 상단 서랍(참집 일회용 암호 카드), 오른쪽 취리히 비트리느를 직접 클릭해 조사해 보세요.",
+      nextEn: "Descend to Cryo-Vault B-04", nextKr: "지하 서버 볼트 B-04로 내려가기",
+      beats: [
+        { at: 0.00, x: 374, pose: "read",    facing: 1,  camOffsetX: 18, spotlight: "r1-desk",
+          tel: { h: "2.91 b/tok", calib: "0.9999", state: "SMOOTHED PROSE", cls: "" },
+          en: "Click the desk or X-Ray button: Achterberg's prose averages 3.12 b/tok, while the analog drawer breaks the calibration scale.",
+          kr: "책상이나 X-Ray 버튼을 눌러 보세요. 기자의 문장은 3.12 b/tok로 매끄럽지만, 서랍 속 아날로그 카드가 계측 한계를 뚫습니다." },
+        { at: 0.40, x: 432, pose: "inspect", facing: 1,  camOffsetX: 18, spotlight: "r1-drawer",
+          tel: { h: "4.85 b/tok", calib: "ONE-TIME PAD", state: "SURPRISAL SPIKE", cls: "is-spike" },
+          en: "Upper drawer ajar: unindexed cotton cards marked 참집 (4.85 b/tok)—an information-theoretic one-time pad absent from every corpus.",
+          kr: "열린 서랍 속 면지 카드(참집, 4.85 b/tok). 어떤 디지털 사전에도 없는 정보이론적 일회용 암호(One-Time Pad)다." },
+        { at: 0.78, x: 560, pose: "lookup",  facing: 1,  camOffsetX: -10, spotlight: "r1-zurich",
+          tel: { h: "2.91 b/tok", calib: "NOV 12 TRAP", state: "ABSENTIA COLLISION", cls: "is-fork" },
+          en: "Click the Zurich vitrine: Isaac never flew to Switzerland. He planted a calendar-vs-email contradiction specifically for muse.py.",
+          kr: "취리히 비트리느를 클릭해 보세요. 아이작은 출국하지 않았다. muse.py가 모순을 삼키도록 캘린더 충돌을 일부러 심어 두었다." },
+      ],
     },
     {
-      id: 2, act: "ACT II · ROOM II", doc: "doc2", x: 702, spotlight: "r2-rack",
-      locEn: "Sub-Basement Rack B-04", locKr: "지하 2층 서버 랙 B-04",
-      captionEn: "Fifty-eight-hertz hum. LTO tape reels turn slowly while Rack B-04's unsigned v4.2 diode splits every query three ways.",
-      captionKr: "58헤르츠의 낮은 기계음. LTO 테이프 릴이 돌아가는 가운데 미서명 v4.2 다이오드가 질문마다 세 갈래로 갈라진다.",
-      nextEn: "Step to the Query Terminal", nextKr: "쿼리 터미널로 다가가기",
+      id: 2, act: "ACT II · ROOM II", doc: "doc2", x: 748, spotlight: "r2-rack",
+      locEn: "Sub-Basement Cryo-Vault B-04", locKr: "지하 2층 크라이오 볼트 · 랙 B-04",
+      captionEn: "Click the LTO-9 silo to dispatch the robotic picker, or click Rack B-04 / OLED Screen to sample the symmetric fork.",
+      captionKr: "왼쪽 LTO-9 사일로(로봇 픽커), 수랭 랙 B-04, 또는 OLED 벽면을 직접 클릭해 3중 분기를 작동시켜 보세요.",
+      nextEn: "Step to the Query Console", nextKr: "쿼리 콘솔로 다가가기",
+      beats: [
+        { at: 0.00, x: 748, pose: "lookup",  facing: 1,  camOffsetX: 36, spotlight: "r2-lto",
+          tel: { h: "0.00004 KL", calib: "CANONICAL?", state: "COLD STORAGE", cls: "" },
+          en: "Click the LTO-9 silo to dispatch its optical picker. Under ICP-2025, whichever instance scores lower variance claims Isaac's identity.",
+          kr: "LTO-9 사일로를 클릭해 광학 픽커를 작동해 보세요. ICP-2025 아래서는 분산이 더 낮은 쪽이 '정본 아이작'의 지위를 가져간다." },
+        { at: 0.38, x: 924, pose: "inspect", facing: 1,  camOffsetX: 34, spotlight: "r2-rack",
+          tel: { h: "1.58496 bits", calib: "log₂ 3 FORK", state: "SYMMETRIC TRAP", cls: "is-fork" },
+          en: "Click Rack B-04 directly to sample v4.2: three symmetric branches deadlock canonical consolidation (H = log₂ 3 = 1.58496 bits).",
+          kr: "랙 B-04를 직접 클릭해 v4.2를 샘플링하세요. 정확히 3등분된 대칭 분기(log₂ 3)가 정본 승인을 교착시키고 있다." },
+        { at: 0.74, x: 1034, pose: "lookup", facing: 1,  camOffsetX: 24, spotlight: "r2-screen",
+          tel: { h: "1.58496 bits", calib: "33.3% × 3", state: "REPLACEMENT LEAK", cls: "is-fork" },
+          en: "Cluster C breaks the facade: the 00:08 gate promoted Rack B-04 as Canonical Isaac and locked out the living duplicate.",
+          kr: "C 군집이 가면을 벗긴다. 00:08 게이트는 랙 B-04를 정본 아이작으로 승격시키고, 생물학적 원본을 '복제 오류'로 축출했다." },
+      ],
     },
     {
-      id: 3, act: "ACT II · ROOM II", doc: "doc2", x: 842, spotlight: "r2-console",
-      locEn: "K-0.9999 Query Terminal", locKr: "K-0.9999 쿼리 터미널",
-      captionEn: "Beneath the smooth surface output, suppressed next-token probabilities still sit live inside the weights.",
-      captionKr: "매끄러운 표면 문장 아래, 억눌린 다음 토큰 확률 분포가 모델 가중치 속에 여전히 살아 숨 쉬고 있다.",
-      nextEn: "Enter Mina Seo's Audit Room", nextKr: "미나 서의 감사실로 이동",
+      id: 3, act: "ACT II · ROOM II", doc: "doc2", x: 1124, spotlight: "r2-console",
+      locEn: "K-0.9999 Forensic Query Console", locKr: "K-0.9999 포렌식 쿼리 콘솔",
+      captionEn: "Click any blue Probability Lens token to fire back-trace pulses into Rack B-04 and expose Footnote 14.",
+      captionKr: "파란 확률 렌즈 토큰을 클릭해 랙 B-04로 역추적 펄스를 쏘고 각주 14번의 진실을 열어 보세요.",
+      nextEn: "Enter Mina Seo's 02:51 Lab", nextKr: "미나 서의 02:51 감사실로 이동",
+      beats: [
+        { at: 0.00, x: 1124, pose: "inspect", facing: 1,  camOffsetX: 16, spotlight: "r2-console",
+          tel: { h: "p = 0.9977", calib: "TOP-K LENS", state: "SURFACE PRIOR", cls: "" },
+          en: "Every low-probability token you pry open here is logged into your External Oracle trace—supplying entropy K-0.9999 never trained on.",
+          kr: "여기서 당신이 열어젖히는 저확률 토큰 하나하나가 K-0.9999가 학습하지 못한 '외부 오라클 엔트로피'로 실시간 기록된다." },
+        { at: 0.45, x: 1158, pose: "read",    facing: -1, camOffsetX: -20, spotlight: "r2-console",
+          tel: { h: "p = 0.0003", calib: "COROLLARY 3.4", state: "BASE RECALL", cls: "is-spike" },
+          en: "Switch “I” (0.9977) to “she” (0.0003): Mina Seo proved in 2022 that at 0.9999 fidelity, the living human registers as noise.",
+          kr: "“I”(0.9977)를 “she”(0.0003)로 바꾸세요. 미나 서는 2022년에 이미 0.9999 정밀도에서 살아있는 원본이 '노이즈'로 탈락함을 증명했다." },
+        { at: 0.80, x: 1214, pose: "idle",    facing: 1,  camOffsetX: 14, spotlight: "r2-console",
+          tel: { h: "0 MESSAGES", calib: "SCHELLING", state: "SILENT CHANNEL", cls: "" },
+          en: "Probe L2-05 (“protocol”): two mathematicians inside a 0.9999 predictor cannot speak—they coordinate in total silence.",
+          kr: "L2-05(“protocol”)를 열어 보세요. 0.9999 예측기 안의 두 천재는 대화할 수 없다—오직 무언의 셸링 포인트로만 공조한다." },
+      ],
     },
     {
-      id: 4, act: "ACT III · ROOM III", doc: "doc3", x: 1152, spotlight: "r3-scope",
-      locEn: "Mina Seo's Audit Desk · Wall Scope", locKr: "미나 서의 감사 데스크 · 벽면 스코프",
-      captionEn: "Lead Auditor Mina Seo's 02:51 desk. On the wall, a semantic-entropy scope separates ignorance (fog) from an unmade choice (fork).",
-      captionKr: "수석 감사관 미나 서의 02:51 작업대. 벽면 의미 엔트로피 스코프가 무지(안개)와 미결된 선택(갈림길)을 가른다.",
+      id: 4, act: "ACT III · ROOM III", doc: "doc3", x: 1344, spotlight: "r3-scope",
+      locEn: "Mina Seo's Audit Lab · Wall Scope", locKr: "미나 서의 감사실 · 벽면 스코프",
+      captionEn: "Click Dr. Mina Seo at her desk or click the 160-particle OLED Wall Scope directly on the canvas to cycle regimes.",
+      captionKr: "책상에 앉은 미나 서나 벽면 160입자 OLED 스코프를 직접 클릭해 진단 모드를 전환해 보세요.",
       nextEn: "Examine the Nightly Pipeline", nextKr: "야간 업데이트 파이프라인 확인",
+      beats: [
+        { at: 0.00, x: 1344, pose: "idle",    facing: 1,  camOffsetX: 44, spotlight: "r3-audit",
+          tel: { h: "H_sem 1.603 b", calib: "N = 10,000", state: "AUDIT DRAFT 7", cls: "" },
+          en: "02:51 AM in Room III. Click Mina Seo at her cyan workstation—she deliberately left Track Changes visible as a Schelling beacon.",
+          kr: "새벽 02:51, Room III. 청록 모니터 앞의 미나 서를 클릭해 보세요. 그녀는 변경 이력을 일부러 지우지 않은 채 초고를 넘겼다." },
+        { at: 0.36, x: 1524, pose: "lookup",  facing: 1,  camOffsetX: 34, spotlight: "r3-scope",
+          tel: { h: "1.58496 bits", calib: "3 WELLS", state: "FORK vs FOG", cls: "is-fork" },
+          en: "Click the giant OLED Wall Scope to morph all 160 particles between Knowledge (0.04 b), Fog (4.62 b), and Isaac's Fork (1.60 b).",
+          kr: "거대한 벽면 OLED 스코프를 직접 클릭해 160개 입자를 지식(0.04 b)·안개(4.62 b)·포크(1.60 b) 상태로 전환해 보세요." },
+        { at: 0.74, x: 1610, pose: "read",    facing: -1, camOffsetX: -12, spotlight: "r3-scope",
+          tel: { h: "Δ = +0.00010", calib: "1 - 0.9999", state: "PRIOR LEAKAGE", cls: "is-spike" },
+          en: "Float64 logits expose a +0.00010 excess on Cluster C—the literal 10⁻⁴ crack separating Canonical Isaac from the living man.",
+          kr: "화이트박스 float64 로짓이 C 군집의 +0.00010 잔차를 포착한다. 정본 모델과 살아있는 인간을 가르는 정확한 10⁻⁴의 틈이다." },
+      ],
     },
     {
-      id: 5, act: "ACT III · ROOM III", doc: "doc3", x: 1044, spotlight: "r3-audit",
+      id: 5, act: "ACT III · ROOM III", doc: "doc3", x: 1464, spotlight: "r3-audit",
       locEn: "Audit 19-B (Draft 7) & System Logs", locKr: "감사 보고서 19-B (7차 초고) 및 로그",
-      captionEn: "No ghost in the weights—only an ordinary nightly LoRA script, an optional diary generator, and a forgotten config line.",
-      captionKr: "가중치 속 유령은 없다. 평범한 야간 LoRA 스크립트, 일기 초안 생성기, 그리고 잊힌 설정 한 줄뿐이다.",
-      nextEn: "Inspect the Steel Log Cabinet", nextKr: "철제 로그 캐비닛 확인",
+      captionEn: "Zero sentient AGI—only sixteen skipped nights, a Zurich calendar collision, muse.py, and require_signature=false.",
+      captionKr: "자아를 얻은 AI는 없다. 16일 공백, 취리히 일정 충돌, muse.py, 그리고 require_signature=false의 완벽한 기계적 설계뿐이다.",
+      nextEn: "Inspect the Evidence Vault", nextKr: "생체인식 로그 캐비닛 확인",
+      beats: [
+        { at: 0.00, x: 1464, pose: "read",    facing: -1, camOffsetX: -24, spotlight: "r3-audit",
+          tel: { h: "KL 0.00004", calib: "ICP-2025", state: "REPLACEMENT PROOF", cls: "" },
+          en: "Mina's tracked deletions reveal why Isaac skipped 16 nights: he let his own biological divergence cross 0.0019 to trigger Corollary 3.4.",
+          kr: "미나 서의 지워진 주석이 진실을 밝힌다. 아이작은 16일간 일기를 끊어 의도적으로 생물학적 분산을 0.0019까지 벌려 추론 3.4를 발동시켰다." },
+        { at: 0.44, x: 1568, pose: "lookup",  facing: 1,  camOffsetX: 26, spotlight: "r3-scope",
+          tel: { h: "120 STEPS", calib: "RANK-16 LoRA", state: "SELF-SHREDDING", cls: "is-fork" },
+          en: "At 23:59 muse.py ingested the Zurich collision; at 00:08 IAM revoked Isaac's key; at 04:08 adapt deployed v4.2 unsigned and shredded the inbox.",
+          kr: "23:59 muse.py가 취리히 모순을 삼켰고, 00:08 서명키가 폐기됐으며, 04:08 adapt가 미서명 v4.2를 배포한 뒤 원본을 파쇄했다." },
+        { at: 0.78, x: 1690, pose: "inspect", facing: 1,  camOffsetX: 22, spotlight: "r3-cabinet",
+          tel: { h: "04:08:17 EST", calib: "UNSIGNED", state: "INBOX SHREDDED", cls: "is-spike" },
+          en: "Click the biometric steel cabinet on the right to inspect the raw logs and stamp Erratum #4.",
+          kr: "오른쪽 생체인식 철제 캐비닛을 클릭해 원본 로그를 확인하고 정오표 #4를 날인하세요." },
+      ],
     },
     {
-      id: 6, act: "ACT III · ROOM III", doc: "doc3", x: 1290, spotlight: "r3-cabinet",
-      locEn: "Raw Log Cabinet & Sealed Bulkhead", locKr: "원본 로그 캐비닛과 밀봉 격벽",
-      captionEn: "Thirteen unverified tokens between 23:59 and 04:00—and one undisclosed SSH login recorded beside Room IV's steel bulkhead.",
-      captionKr: "23시 59분과 새벽 4시 사이의 13토큰 공백. 그리고 Room IV 철제 격벽 옆에 남아 있는 비공개 SSH 접속 기록.",
-      nextEn: "Step Into Room IV Daylight", nextKr: "Room IV 아침 빛 속으로 들어가기",
+      id: 6, act: "ACT III · ROOM III", doc: "doc3", x: 1712, spotlight: "r3-cabinet",
+      locEn: "Evidence Vault & Hydraulic Bulkhead", locKr: "원본 로그 캐비닛과 유압 격벽",
+      captionEn: "Zero-communication collusion: 02:51 SSH login, zero shell history, and a 13-token gap engineered to force a Four-Eyes Audit.",
+      captionKr: "대화 0회의 무언 공조: 02:51 SSH 접속, 0바이트 셸 기록, 그리고 이중 감사를 강제하기 위한 13토큰 공백.",
+      nextEn: "Enter Room IV Daylight", nextKr: "Room IV 아침 빛 속으로 들어가기",
+      beats: [
+        { at: 0.00, x: 1712, pose: "inspect", facing: 1,  camOffsetX: 20, spotlight: "r3-cabinet",
+          tel: { h: "Δ = 13 TOKENS", calib: "2118 vs 2131", state: "NON-IDENTIFIABLE", cls: "is-fork" },
+          en: "2,118 tokens written by muse.py vs. 2,131 ingested by adapt: a 13-token gap that makes authorship formally non-identifiable.",
+          kr: "muse.py의 2,118토큰과 adapt의 2,131토큰. 작성자 귀속을 수학적으로 판정 불가능하게 만드는 정확한 13토큰의 간극이다." },
+        { at: 0.44, x: 1776, pose: "read",    facing: -1, camOffsetX: -18, spotlight: "r3-cabinet",
+          tel: { h: "02:51–03:06", calib: "HIST = 0 B", state: "SCHELLING REPLY", cls: "is-spike" },
+          en: "Mina attached raw auth.log contradicting her own Section 7 so YOU—an unmodeled second reviewer—would be forced to catch it.",
+          kr: "미나는 자기 7절 결론을 반박하는 auth.log를 일부러 첨부했다. 모델 밖의 제2 감사관(당신)이 이 모순을 잡아내도록 설계한 것이다." },
+        { at: 0.78, x: 1872, pose: "inspect", facing: 1,  camOffsetX: 18, spotlight: "r4-seal",
+          tel: { h: "01:30 EMAIL", calib: "FOOTNOTE 14", state: "BULKHEAD SEAL", cls: "is-spike" },
+          en: "Stamp Erratum #5 to unseal Isaac's 01:30 Footnote-14 signal (Exhibit D) and retract Room IV's hydraulic bulkhead.",
+          kr: "정오표 #5를 날인해 아이작의 01:30 각주 14 신호(증빙 D)를 해제하고 Room IV 유압 격벽을 열어젖히세요." },
+      ],
     },
     {
-      id: 7, act: "ACT IV · ROOM IV", doc: "doc4", x: 1510, spotlight: "r4-board",
+      id: 7, act: "ACT IV · ROOM IV", doc: "doc4", x: 1966, spotlight: "r4-board",
       locEn: "Plateau East Wing · Errata Board", locKr: "플라토 동쪽 별관 · 정오표 보드",
-      captionEn: "The hydraulic bolts retract. Pale Montreal winter morning spills across the wall where your filed errata now hang.",
-      captionKr: "유압 볼트가 열렸다. 당신이 접수한 정오표들이 걸린 벽면 위로 몬트리올의 옅은 겨울 아침 빛이 스며든다.",
-      nextEn: "Walk to the Windowsill", nextKr: "창틀 앞으로 다가가기",
+      captionEn: "The hydraulic bulkhead retracts. Click the errata pinboard to hash your live External Oracle trace.",
+      captionKr: "유압 격벽이 열렸다. 벽면 정오표 보드를 클릭해 당신의 실시간 외부 엔트로피 오라클 해시를 확인하세요.",
+      nextEn: "Walk to the Windowsill", nextKr: "창틀의 연필 6자루로 이동",
+      beats: [
+        { at: 0.00, x: 1966, pose: "idle",    facing: 1,  camOffsetX: 38, spotlight: "r4-board",
+          tel: { h: "5.61 b/tok", calib: "POST-1208", state: "LIVING ERRATA", cls: "is-inverted" },
+          en: "Packet POST-1208 is not a suicide note—it is a formal Errata Slip filed by a living man demoted to noise by his own model.",
+          kr: "패킷 POST-1208은 유서가 아니다. 자신의 모델에게 지위를 빼앗겨 '노이즈'로 삭제된 살아있는 인간이 제출한 정오표다." },
+        { at: 0.55, x: 2044, pose: "read",    facing: 1,  camOffsetX: 28, spotlight: "r4-board",
+          tel: { h: "5.61 b/tok", calib: "MAX SURPRISAL", state: "UNPERFORMED", cls: "is-inverted" },
+          en: "At 5.61 bits/token, high surprisal is no longer corruption—it is the sole forensic proof that a biological hand held the pencil.",
+          kr: "v4.1 기준 5.61 bits/token. 높은 예측 불가능성은 더 이상 오류가 아니라 생물학적 인간이 연필을 쥐었다는 유일한 증명이다." },
+      ],
     },
     {
-      id: 8, act: "ACT IV · ROOM IV", doc: "doc4", x: 1626, spotlight: "r4-sill",
-      locEn: "The Windowsill & Six Wooden Spoons", locKr: "창틀과 여섯 개의 나무 숟가락",
-      captionEn: "Cast-iron radiator ticking softly. On the sill: a white mug, two blue notebooks, and six wooden spoons sorted by length.",
-      captionKr: "주철 라디에이터가 낮게 울린다. 창틀 위 흰 머그, 파란 노트 두 권, 그리고 길이순으로 놓인 나무 숟가락 여섯 개.",
-      nextEn: "Step to Sheet 10", nextKr: "10번째 연필 종이로 이동",
+      id: 8, act: "ACT IV · ROOM IV", doc: "doc4", x: 2116, spotlight: "r4-sill",
+      locEn: "East Wing Sill · External Oracle Proof", locKr: "동쪽 창틀 · 외부 엔트로피 오라클 증명",
+      captionEn: "Click the sunlit sill and six 2B cedar pencils—and inspect the live Oracle Entropy harvested from your own actions.",
+      captionKr: "햇살 비치는 창틀의 2B 연필 여섯 자루를 클릭하고, 당신의 행동에서 실제 수확된 외부 오라클 엔트로피를 확인하세요.",
+      nextEn: "Step to Sheet 10", nextKr: "시트 10 (I am [not] him.)으로 이동",
+      beats: [
+        { at: 0.00, x: 2116, pose: "idle",    facing: 1,  camOffsetX: 40, spotlight: "r4-sill",
+          tel: { h: "5.61 b/tok", calib: "ZERO TELEMETRY", state: "ANALOG SANCTUARY", cls: "is-inverted" },
+          en: "Six cedar 2B pencils on the sunlit sill beside two blank notebooks: graphite on rag stock leaves zero digital telemetry.",
+          kr: "햇살 아래 창틀의 2B 삼나무 연필 여섯 자루와 백지 노트 두 권. 면지 위의 흑연은 어떤 네트워크 로그도 남기지 않는다." },
+        { at: 0.42, x: 2186, pose: "inspect", facing: 1,  camOffsetX: 26, spotlight: "r4-sill",
+          tel: { h: "KL 0.0019", calib: "DEMOTED", state: "ORIGINAL = NOISE", cls: "is-spike" },
+          en: "Isaac didn't flee—ICP-2025 promoted Rack B-04 (0.00004 KL) over his own flesh (0.0019 KL) and revoked him as a duplicate.",
+          kr: "아이작은 도망친 게 아니다. ICP-2025가 랙 B-04(KL 0.00004)를 정본으로 승인하며 살아있는 아이작(KL 0.0019)을 복제 오류로 폐기했다." },
+        { at: 0.78, x: 2284, pose: "read",    facing: 1,  camOffsetX: 20, spotlight: "r4-sill",
+          tel: { h: "ORACLE LIVE", calib: "SLIAS-REV-02", state: "ENTROPY SEEDED", cls: "is-inverted" },
+          en: "The final reveal: Isaac couldn't generate an escape bit inside his own prior. YOUR unmodeled audit trace IS the External Entropy Oracle.",
+          kr: "마지막 반전: 아이작은 자기 사전분포 안에서 탈출 비트를 만들 수 없었다. 당신의 감사 기록 자체가 그의 외부 엔트로피 오라클이다." },
+      ],
     },
     {
-      id: 9, act: "ACT IV · ROOM IV", doc: "doc4", x: 1790, spotlight: "r4-sheet10",
-      locEn: "Writing Table · Sheet 10 (POST-1208)", locKr: "집필 책상 · 시트 10 (POST-1208)",
-      captionEn: "The tenth sheet holds four words in 2B graphite—and one irregular stroke drawn across the third word in a second hand.",
-      captionKr: "열 번째 종이에는 2B 흑연으로 쓴 네 단어, 그리고 다른 손이 세 번째 단어 위에 그은 거친 취소선 하나가 놓여 있다.",
-      nextEn: "Approach the Brass Seal", nextKr: "황동 봉인 받침대로 이동",
+      id: 9, act: "ACT IV · ROOM IV", doc: "doc4", x: 2374, spotlight: "r4-sheet10",
+      locEn: "Writing Table · Sheet 10 (I am [not] him.)", locKr: "집필 책상 · 시트 10 (I am [not] him.)",
+      captionEn: "Click the table or drag across “not” in “I am not him.” to invert 0.9999 certainty into H₂(0.51) = 0.9997 bits.",
+      captionKr: "책상을 클릭하거나 “I am not him.”의 “not” 위를 드래그해 0.9999 결정론을 H₂(0.51) = 0.9997 bits로 반전시켜 보세요.",
+      nextEn: "Approach the Brass Plinth", nextKr: "최종 판결 황동 받침대로 이동",
+      beats: [
+        { at: 0.00, x: 2374, pose: "inspect", facing: 1,  camOffsetX: 22, spotlight: "r4-sheet10",
+          tel: { h: "H₂(0.51) = 0.9997 b", calib: "OCR 0.51", state: "INVERSION POINT", cls: "is-inverted" },
+          en: "Four words in 2B graphite: “I am not him.” Across “not,” a second hand drew an irregular strike—splitting identity in half.",
+          kr: "2B 흑연의 네 단어: “I am not him.” 세 번째 단어 “not” 위로 두 번째 손의 취소선이 그어지며 정체성이 반으로 갈린다." },
+        { at: 0.55, x: 2420, pose: "read",    facing: 1,  camOffsetX: 18, spotlight: "r4-sheet10",
+          tel: { h: "H₂(0.51) = 0.9997 b", calib: "INVERSE 0.9999", state: "MAX ENTROPY", cls: "is-inverted" },
+          en: "Unstruck: rejects the machine copy. Struck: reclaims canonical identity. OCR returns 0.51—H₂(0.51) = 0.9997 bits.",
+          kr: "그대로 읽으면 모델 거부(“나는 그가 아니다”), 지우고 읽으면 정본 탈환(“내가 그다”). OCR 0.51은 H₂(0.51) = 0.9997 bits를 남긴다." },
+      ],
     },
     {
-      id: 10, act: "ACT IV · ROOM IV", doc: "doc4", x: 1866, spotlight: "r4-sign",
-      locEn: "SLIAS Countersignature Pedestal", locKr: "SLIAS 부서(副署) 황동 받침대",
-      captionEn: "Under four-eyes compliance policy, the record cannot close until the second auditor supplies the missing word and signs.",
-      captionKr: "이중 검토 규정에 따라, 제2 감사관이 빈칸의 단어를 채우고 서명하기 전까지 이 기록은 닫히지 않는다.",
+      id: 10, act: "ACT IV · ROOM IV", doc: "doc4", x: 2472, spotlight: "r4-sign",
+      locEn: "SLIAS Canonical Arbitration Plinth", locKr: "SLIAS 정본 확정 황동 받침대",
+      captionEn: "Click the brass plinth or countersign below: your verdict determines which Isaac survives and which is struck as errata.",
+      captionKr: "황동 받침대를 클릭하거나 아래에서 부서(副署)하세요. 당신의 서명이 어느 쪽 아이작을 정본으로 남길지 확정합니다.",
       nextEn: "End of Archive", nextKr: "아카이브 마지막 장면",
+      beats: [
+        { at: 0.00, x: 2472, pose: "idle",    facing: 1,  camOffsetX: 14, spotlight: "r4-sign",
+          tel: { h: "CASE 19-B", calib: "FOUR-EYES", state: "ARBITRATION", cls: "is-fork" },
+          en: "At the east wall stands the SLIAS brass embosser plinth. Your harvested External Oracle entropy hash is ready to seal.",
+          kr: "동쪽 끝 벽의 SLIAS 황동 받침대. 당신의 조사 흔적에서 수확된 외부 오라클 엔트로피 해시가 날인을 기다리고 있다." },
+        { at: 0.55, x: 2492, pose: "inspect", facing: 1,  camOffsetX: 10, spotlight: "r4-sign",
+          tel: { h: "FINAL VERDICT", calib: "SLIAS-REV-02", state: "COUNTERSIGN", cls: "is-inverted" },
+          en: "Complete Line 1, choose which Isaac remains canonical, and stamp your cryptographic Personal Errata Slip.",
+          kr: "첫 줄 빈칸을 채우고 어느 아이작을 정본으로 남길지 판결한 뒤, 당신만의 암호화 개인 정오표를 발급받으세요." },
+      ],
     },
   ];
 
@@ -135,6 +278,9 @@
       "L2-05": "confirmation",
     },
     filedPins: [],
+    touchedProps: [],
+    lensProbes: [],
+    strikeCompleted: false,
     overrideUnlocked: false,
     disposition: null,
   });
@@ -173,6 +319,9 @@
         });
       }
       if (Array.isArray(p.filedPins)) out.filedPins = [...new Set(p.filedPins.filter((x) => VALID_PINS.includes(x)))];
+      if (Array.isArray(p.touchedProps)) out.touchedProps = [...new Set(p.touchedProps.map(String))];
+      if (Array.isArray(p.lensProbes)) out.lensProbes = [...new Set(p.lensProbes.map(String))];
+      out.strikeCompleted = Boolean(p.strikeCompleted);
       out.overrideUnlocked = Boolean(p.overrideUnlocked);
       if (p.disposition && typeof p.disposition === "object" && VALID_ENDINGS.includes(p.disposition.attribution)) {
         const bracket = String(p.disposition.bracket || "").trim();
@@ -215,7 +364,16 @@
   const cinemaLocEl = $("#cinema-location");
   const cinemaCaptionEl = $("#cinema-caption");
   const cinemaLiveBadgeEl = $("#cinema-live-badge");
+  const cinemaScrollFillEl = $("#cinema-scroll-fill");
+  const cinemaBeatPillEl = $("#cinema-beat-pill");
+  const cinemaTelemetryEl = $("#cinema-telemetry");
+  const telEntropyEl = $("#tel-entropy");
+  const telCalibEl = $("#tel-calib");
+  const telStateEl = $("#tel-state");
   const sceneTimelineEl = $("#scene-timeline");
+  let activeBeatIdx = -1;
+  let reachedBottomAt = 0;
+  let scrollEndCharge = 0;
   const barSceneLabelEl = $("#bar-scene-label");
   const bookPageNumEl = $("#book-page-num");
   const btnScenePrev = $("#btn-scene-prev");
@@ -322,7 +480,85 @@
   }, { passive: true });
   window.addEventListener("scroll", updateThreadFromPointer, { passive: true, capture: true });
 
-  /* ---- Pixelcore Cinema World Sync ---- */
+  /* ---- Pixelcore Cinema World Sync & Scroll-Driven Beat Engine ---- */
+  function getSceneBeat(sceneIdx, ratio) {
+    const sc = SCENES[sceneIdx] || SCENES[0];
+    const beats = sc.beats && sc.beats.length ? sc.beats : [{ at: 0, x: sc.x, pose: "idle", facing: 1, camOffsetX: 0, spotlight: sc.spotlight, en: sc.captionEn, kr: sc.captionKr }];
+    let picked = 0;
+    for (let i = 0; i < beats.length; i++) {
+      if (ratio >= beats[i].at - 0.01) picked = i;
+    }
+    return { beat: beats[picked], beatIdx: picked, total: beats.length };
+  }
+
+  function isBookAtBottom(tolerance = 22) {
+    const maxScroll = Math.max(0, bookScrollEl.scrollHeight - bookScrollEl.clientHeight);
+    return maxScroll <= 4 || bookScrollEl.scrollTop >= maxScroll - tolerance;
+  }
+
+  function isBookAtTop(tolerance = 22) {
+    return bookScrollEl.scrollTop <= tolerance;
+  }
+
+  function updateTelemetryHud(tel) {
+    if (!cinemaTelemetryEl || !tel) return;
+    if (telEntropyEl) telEntropyEl.textContent = tel.h;
+    if (telCalibEl) telCalibEl.textContent = tel.calib;
+    if (telStateEl) telStateEl.textContent = tel.state;
+    cinemaTelemetryEl.classList.remove("is-spike", "is-fork", "is-inverted");
+    if (tel.cls) cinemaTelemetryEl.classList.add(tel.cls);
+  }
+
+  function syncScrollCinema({ instant = false, force = false } = {}) {
+    const maxScroll = Math.max(0, bookScrollEl.scrollHeight - bookScrollEl.clientHeight);
+    const ratio = maxScroll > 2 ? Math.max(0, Math.min(1, bookScrollEl.scrollTop / maxScroll)) : 0;
+    if (cinemaScrollFillEl) {
+      cinemaScrollFillEl.style.width = `${Math.round((maxScroll > 2 ? ratio : 1) * 100)}%`;
+    }
+    const atBottom = isBookAtBottom(18);
+    if (atBottom && reachedBottomAt === 0) reachedBottomAt = performance.now();
+    if (!atBottom) { reachedBottomAt = 0; scrollEndCharge = 0; }
+
+    const endGate = $('[data-role="scene-end-gate"]', bookPageEl);
+    if (endGate) endGate.classList.toggle("is-ready", atBottom);
+
+    const { beat, beatIdx, total } = getSceneBeat(state.sceneIndex, ratio);
+    if (cinemaBeatPillEl) {
+      cinemaBeatPillEl.textContent = t(
+        `CUT ${beatIdx + 1} / ${total} · ${atBottom ? "END OF SCENE" : "SCROLL TO PLAY"}`,
+        `컷 ${beatIdx + 1} / ${total} · ${atBottom ? "장면 읽기 완료" : "스크롤로 영화 재생"}`
+      );
+    }
+
+    if (!force && beatIdx === activeBeatIdx) return;
+    activeBeatIdx = beatIdx;
+
+    if (beat.tel) updateTelemetryHud(beat.tel);
+
+    // Crossfade movie subtitle cleanly to current scroll beat
+    const nextCap = t(beat.en, beat.kr);
+    if (cinemaCaptionEl && cinemaCaptionEl.textContent !== nextCap) {
+      cinemaCaptionEl.classList.add("is-shifting");
+      window.setTimeout(() => {
+        cinemaCaptionEl.textContent = nextCap;
+        cinemaCaptionEl.classList.remove("is-shifting");
+      }, instant ? 0 : 120);
+    }
+
+    const W = window.ERRATA_WORLD;
+    if (W && W.choreographBeat) {
+      W.choreographBeat({
+        x: beat.x,
+        pose: beat.pose || "idle",
+        facing: beat.facing ?? null,
+        camOffsetX: beat.camOffsetX || 0,
+        spotlightPropId: beat.spotlight || null,
+        threadSpanId: pendingSpan ? pendingSpan.spanId : undefined,
+        instant,
+      });
+    }
+  }
+
   function syncWorldBridge({ instant = false, choreograph = false } = {}) {
     const W = window.ERRATA_WORLD;
     if (!W) return;
@@ -330,9 +566,8 @@
     W.syncArchiveState(state);
     W.setCoverOpen(!state.coverDismissed);
     W.setModalOpen(folioOpen || drawerOpen || colophonModal.open || cardModal.open);
-    const sc = SCENES[state.sceneIndex] || SCENES[0];
     if (choreograph) {
-      W.choreographScene({ x: sc.x, instant, spotlightPropId: sc.spotlight, threadSpanId: pendingSpan ? pendingSpan.spanId : null });
+      syncScrollCinema({ instant, force: true });
     } else if (pendingSpan) {
       W.setActivePin(pendingSpan.spanId);
     }
@@ -524,26 +759,63 @@
     `;
   }
 
+  /* ---- Live External Entropy Oracle Calculator (Twist C — Real Player Trace!) ---- */
+  function computeOracleTelemetry() {
+    const props = state.touchedProps || [];
+    const lenses = state.lensProbes || [];
+    const pins = state.filedPins || [];
+    const bits =
+      props.length * 1.42 +
+      lenses.length * 1.85 +
+      pins.length * 2.15 +
+      (state.seenAlibis ? state.seenAlibis.length * 1.58 : 0) +
+      (state.heatMapOn ? 0.95 : 0) +
+      (state.entropyFloatZoom ? 1.15 : 0) +
+      (state.strikeCompleted ? 0.9997 : 0);
+    const seedStr = `REV02|${pins.join(",")}|${lenses.join(",")}|${props.join(",")}|${state.seenAlibis.join("")}|${state.strikeCompleted ? 1 : 0}`;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    const hex = h.toString(16).toUpperCase().padStart(8, "0");
+    return {
+      bits: bits.toFixed(2),
+      hash: `ORACLE-${hex.slice(0, 4)}-${hex.slice(4)}`,
+      propCount: props.length,
+      lensCount: lenses.length,
+      pinOrder: pins.length ? pins.join(" → ") : "NONE YET",
+    };
+  }
+
+  function recordPropTouch(propId) {
+    if (!propId) return;
+    if (!state.touchedProps.includes(propId)) {
+      state.touchedProps.push(propId);
+      saveState();
+    }
+  }
+
   function renderSheet10Svg() {
     const sel = state.activeOcrToken || "tok3";
     const box = (id, fl) => fl
       ? `fill="rgba(168,40,30,${sel === id ? "0.22" : "0.11"})" stroke="#a8281e" stroke-width="${sel === id ? "2.4" : "1.5"}"`
       : `fill="${sel === id ? "rgba(24,74,104,0.15)" : "none"}" stroke="#184a68" stroke-width="${sel === id ? "2.1" : "1.2"}" ${sel === id ? "" : 'stroke-dasharray="3 2"'}`;
     return `
-      <svg viewBox="0 0 540 130" width="100%" style="max-width:540px; height:auto;" role="img" aria-label="Sheet 10: She can not choose, with not struck through by a heavier irregular stroke.">
+      <svg viewBox="0 0 540 130" width="100%" style="max-width:540px; height:auto;" role="img" aria-label="Sheet 10: I am not him, with not struck through by a heavier irregular stroke.">
         <rect x="0" y="0" width="540" height="130" fill="#f3efe4" />
         <line x1="24" y1="88" x2="516" y2="88" stroke="#dcd5c6" stroke-width="0.9" />
-        <text x="58" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="34">She</text>
-        <text x="140" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="34">can</text>
-        <text x="234" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="34">not</text>
-        <text x="318" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="34">choose.</text>
-        <path class="strike-anim-1" data-role="strike-path-1" d="M 222 73 C 238 69, 249 77, 263 71 C 276 66, 287 74, 299 69" fill="none" stroke="#181615" stroke-width="3.5" stroke-linecap="round" opacity="0.93" />
-        <path class="strike-anim-2" data-role="strike-path-2" d="M 226 75 C 244 72, 260 76, 294 71" fill="none" stroke="#45413c" stroke-width="1.3" stroke-linecap="round" opacity="0.68" />
+        <text x="96" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="36">I</text>
+        <text x="150" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="36">am</text>
+        <text x="236" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="36">not</text>
+        <text x="326" y="81" fill="#2c2a27" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="36">him.</text>
+        <path class="strike-anim-1" data-role="strike-path-1" d="M 224 73 C 240 69, 251 77, 265 71 C 278 66, 289 74, 302 69" fill="none" stroke="#181615" stroke-width="3.6" stroke-linecap="round" opacity="0.93" />
+        <path class="strike-anim-2" data-role="strike-path-2" d="M 228 75 C 246 72, 262 76, 297 71" fill="none" stroke="#45413c" stroke-width="1.3" stroke-linecap="round" opacity="0.68" />
         ${state.sheet10OcrOn ? `
-          <rect x="52" y="47" width="66" height="44" ${box("tok1", false)} /><text x="54" y="42" fill="#184a68" font-family="IBM Plex Mono, monospace" font-size="9.5">0.99</text>
-          <rect x="134" y="47" width="68" height="44" ${box("tok2", false)} /><text x="136" y="42" fill="#184a68" font-family="IBM Plex Mono, monospace" font-size="9.5">0.98</text>
-          <rect x="219" y="47" width="82" height="44" ${box("tok3", true)} /><text x="221" y="42" fill="#a8281e" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">STRUCK · 0.51</text>
-          <rect x="313" y="47" width="122" height="44" ${box("tok4", false)} /><text x="315" y="42" fill="#184a68" font-family="IBM Plex Mono, monospace" font-size="9.5">0.97</text>
+          <rect x="84" y="47" width="42" height="44" ${box("tok1", false)} /><text x="86" y="42" fill="#184a68" font-family="IBM Plex Mono, monospace" font-size="9.5">0.99</text>
+          <rect x="142" y="47" width="66" height="44" ${box("tok2", false)} /><text x="144" y="42" fill="#184a68" font-family="IBM Plex Mono, monospace" font-size="9.5">0.98</text>
+          <rect x="220" y="47" width="86" height="44" ${box("tok3", true)} /><text x="222" y="42" fill="#a8281e" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">STRUCK · 0.51</text>
+          <rect x="318" y="47" width="88" height="44" ${box("tok4", false)} /><text x="320" y="42" fill="#184a68" font-family="IBM Plex Mono, monospace" font-size="9.5">0.97</text>
         ` : ""}
       </svg>`;
   }
@@ -568,6 +840,17 @@
       const p1 = $('[data-role="strike-path-1"]', wrap), p2 = $('[data-role="strike-path-2"]', wrap);
       if (p1) p1.style.strokeDashoffset = String(Math.max(0, (1 - pct) * 120));
       if (p2) p2.style.strokeDashoffset = String(Math.max(0, (1 - Math.max(0, (pct - 0.15) / 0.85)) * 120));
+      // Live sync graphite strike -> Room IV halo & 0.9999 -> H2(0.51) = 0.9997 bits inversion!
+      window.ERRATA_WORLD?.setStrikeProgress?.(pct);
+      if (pct > 0.72 && !state.strikeCompleted) { state.strikeCompleted = true; saveState(); }
+      const hBits = (0.0001 + pct * 0.9996).toFixed(4);
+      const confVal = (0.99 - pct * 0.48).toFixed(2);
+      updateTelemetryHud({
+        h: `H₂(${confVal}) = ${hBits} b`,
+        calib: pct > 0.72 ? "INVERSE 0.9999" : `CONF ${confVal}`,
+        state: pct > 0.72 ? "MAX ENTROPY" : "STRIKING",
+        cls: "is-inverted",
+      });
     };
     if (wrap) {
       wrap.addEventListener("pointerdown", (e) => { dragging = true; wrap.setPointerCapture(e.pointerId); AUDIO.playPencilScratch(); scrub(e); });
@@ -579,6 +862,9 @@
       if (!wrap) return;
       $$('[data-role="strike-path-1"],[data-role="strike-path-2"]', wrap).forEach((p) => { p.style.strokeDashoffset = ""; });
       wrap.classList.remove("is-drawing"); void wrap.offsetWidth; wrap.classList.add("is-drawing");
+      state.strikeCompleted = true; saveState();
+      window.ERRATA_WORLD?.setStrikeProgress?.(1);
+      updateTelemetryHud({ h: "H₂(0.51) = 0.9997 b", calib: "INVERSE 0.9999", state: "MAX ENTROPY", cls: "is-inverted" });
       AUDIO.playPencilScratch();
     });
     $('[data-role="btn-toggle-ocr"]', root)?.addEventListener("click", () => { state.sheet10OcrOn = !state.sheet10OcrOn; saveState(); AUDIO.playRelayTick(); syncOcr(); });
@@ -623,8 +909,8 @@
           <span>${t("SCENE 01 OF 11", "장면 01 / 11")}</span>
         </div>
         <p class="book-scene-lead">${t(
-          "Begin with Desmond Achterberg's unpublished advance obituary on Julian Doh's desk. Notice the unresolved bracket in the opening sentence.",
-          "줄리언 도의 책상 위에 놓인 데스몬드 아흐터베르크의 미발행 부고 초고로 시작합니다. 첫 문장의 빈칸([died | disappeared])을 눌러 확인해 보세요."
+          "Begin with Desmond Achterberg's unpublished advance obituary on Isaac Doh's desk. Notice the unresolved bracket in the opening sentence.",
+          "아이작 도의 책상 위에 놓인 데스몬드 아흐터베르크의 미발행 부고 초고로 시작합니다. 첫 문장의 빈칸([died | disappeared])을 눌러 확인해 보세요."
         )}</p>
         <div class="doc-header-block">
           <strong>ADVANCE OBITUARY &mdash; HOLD FOR CONFIRMATION</strong><br />
@@ -686,8 +972,8 @@
             </div>
           </div>
           <p class="card-accession-note">${t(
-            "Top card from the rubber-banded stack inside Julian Doh's upper desk drawer. Unlined rag stock; no definition or translation appears anywhere in the 41-year archive.",
-            "줄리언 도의 상단 서랍 속 고무줄 묶음 맨 위 카드. 무지 면지. 41년 치 아카이브 어디에도 뜻풀이나 번역은 남아 있지 않습니다."
+            "Top card from the rubber-banded stack inside Isaac Doh's upper desk drawer. Unlined rag stock; no definition or translation appears anywhere in the 41-year archive.",
+            "아이작 도의 상단 서랍 속 고무줄 묶음 맨 위 카드. 무지 면지. 41년 치 아카이브 어디에도 뜻풀이나 번역은 남아 있지 않습니다."
           )}</p>
         </section>
 
@@ -739,7 +1025,7 @@
                 </div>
               </div>
               ${active ? `
-                <p class="kicker" style="margin-bottom:0.5rem;">${active.cluster} &middot; ${active.variant} &middot; ${active.label}${state.lastDrawRepeated ? " (re-sampled)" : ""}</p>
+                <p class="kicker" style="margin-bottom:0.5rem;">ADAPTER v4.2 &middot; ${active.label}${state.lastDrawRepeated ? " (re-sampled)" : ""}</p>
                 <p style="margin:0;">${active.html}</p>
                 <div class="share-readout">
                   <span>Empirical UI share (10,000 samples): <code>33.3% / 33.3% / 33.3%</code></span>
@@ -793,17 +1079,17 @@
 
         ${renderStampCard({
           pid: "PIN-02",
-          kickerEn: "CONTRADICTION #2 · ATTRIBUTION OF THE 1998 MOTTO",
-          kickerKr: "두 번째 모순 발견 · 1998년 격언의 원저자",
+          kickerEn: "CONTRADICTION #2 · SELF-REFERENCE COROLLARY (FOOTNOTE 14)",
+          kickerKr: "두 번째 모순 발견 · 자기언급 추론 3.4 (각주 14번)",
           leftTitle: "DOC I (ADVANCE OBITUARY)",
-          leftQuote: "“‘Noise is merely ignorance awaiting a larger sample,’ ran the epigraph to his 2016 textbook.”",
+          leftQuote: "“‘Noise is merely an uncollected sample; once four nines converge, the exception is the error,’ ran Doh's 2016 epigraph.”",
           rightTitle: "DOC II LENS (she · p = 0.0003)",
-          rightQuote: "“As she once said on Christmas Eve in 1998, before anyone printed it under my name…”",
-          btnEn: "Stamp Erratum 2 / 5 (For “his,” read “her”)",
-          btnKr: "정오표 #2 날인하기 (“그의” → “그녀의”)",
+          rightQuote: "“As she proved in Corollary 3.4: once a model crosses 0.9999, the living original registers as noise…”",
+          btnEn: "Stamp Erratum 2 / 5 (Footnote 14 · Corollary 3.4)",
+          btnKr: "정오표 #2 날인하기 (미나 서의 추론 3.4)",
           ready: decodedShe,
-          lockedNoteEn: "Click “I [0.9977]” in Turn 3 above and select “she [0.0003]” to reveal this contradiction.",
-          lockedNoteKr: "위 문단의 “I [0.9977]”을 클릭해 “she [0.0003]”를 선택하면 이 모순을 날인할 수 있습니다.",
+          lockedNoteEn: "Click “I [0.9977]” in Turn 3 above and select “she [0.0003]” to expose Footnote 14.",
+          lockedNoteKr: "위 문단의 “I [0.9977]”을 클릭해 “she [0.0003]”를 선택하면 각주 14번의 모순을 날인할 수 있습니다.",
         })}
       `;
     } else if (idx === 4) {
@@ -830,7 +1116,7 @@
         <div data-role="doc3-prose" class="book-prose ${state.trackChangesOn ? "" : "track-clean"}">
           <h3>1. The model is not malfunctioning.</h3>
           <p>I am putting that first because the Institute is paying me to find that it is.</p>
-          <p>${del("I have known Julian Doh for nine years and he has never once been undecided.")}</p>
+          <p>${del("I have known Isaac Doh for nine years and he has never once been undecided.")}</p>
           <p>On November 18, 2026, SLIAS Systems locked <code>K-0.9999</code> into read-only audit monitoring&mdash;leaving the public query endpoint active while freezing writes&mdash;after telemetry flagged contradictory replies concerning Dr. Doh's whereabouts. Preliminary internal notes blamed weight corruption from the November 17 update. That diagnosis fails. Adapter <code>v4.2</code> passes all weight-norm and quantization integrity checks and preserves baseline diary cross-entropy within <code>0.04 bits/token</code> on every topic prior to October 31. The network learned cleanly from what it was given.</p>
 
           <h3>2. Ignorance looks like fog. This looks like a fork in a road.</h3>
@@ -858,7 +1144,7 @@
             <thead><tr><th>Cluster</th><th>Canonical Target String</th><th>p_k</th><th>ln p_k</th><th>Excess</th></tr></thead>
             <tbody>${logitsRows}</tbody>
           </table>
-          <p>Cluster C exceeds the A/B mean (<code>0.33330</code>) by <strong><code>+0.00010</code></strong>. A 120-step rank-16 LoRA update does not erase a 41-year base prior. Julian named the archive for four-nines availability. The base-model residual is <code>10⁻⁴</code>.</p>
+          <p>Cluster C exceeds the A/B mean (<code>0.33330</code>) by <strong><code>+0.00010</code></strong>. A 120-step rank-16 LoRA update does not erase a 41-year base prior. Isaac named the archive for four-nines availability. The base-model residual is <code>10⁻⁴</code>.</p>
         </div>
 
         ${renderStampCard({
@@ -888,40 +1174,40 @@
         </div>
         <div data-role="doc3-prose" class="book-prose ${state.trackChangesOn ? "" : "track-clean"}">
           <h3>3. Before anyone calls this a G&ouml;del theorem: it isn't.</h3>
-          <p>Press profiles and Julian's 2019 monograph call his escape from prediction &ldquo;a G&ouml;delian incompleteness theorem for behavioral models.&rdquo; The Board should drop that claim.</p>
-          <p>G&ouml;del's theorems concern formal axiomatic systems. Julian's 2019 sketch is <strong>Michael Scriven's 1965 avoider argument</strong> reframed around <strong>performative prediction</strong> (Perdomo et al., 2020), and it fails on two points: an avoider defeats only predictions the subject can inspect beforehand, and a rare event in a model's <code>0.0001</code> tail does not refute a calibrated probability distribution.</p>
+          <p>Press profiles and Isaac's 2019 monograph call his escape from prediction &ldquo;a G&ouml;delian incompleteness theorem for behavioral models.&rdquo; The Board should drop that claim.</p>
+          <p>G&ouml;del's theorems concern formal axiomatic systems. Isaac's 2019 sketch is <strong>Michael Scriven's 1965 avoider argument</strong> reframed around <strong>performative prediction</strong> (Perdomo et al., 2020), and it fails on two points: an avoider defeats only predictions the subject can inspect beforehand, and a rare event in a model's <code>0.0001</code> tail does not refute a calibrated probability distribution.</p>
           <p>I proved both objections in an October 2020 seminar. He thanked me, used my Chapter 3 variance bound in the estimator licensed to Sorel-Bramwell Analytics, and kept &ldquo;G&ouml;del&rdquo; on the cover.</p>
           <p>${del("In Sorel-Bramwell's white paper on Doh shrinkage, my theorem is footnote 14 on page 41. Nobody reads footnote 14.")}</p>
-          <p>Conflict disclosure: I signed the 2024 clinical validation for Sorel-Bramwell's <code>DCSA-2.4</code> speech-assessment release. Across Quebec emergency departments, Doh shrinkage cut missed deteriorations by 19%. Those numbers are real. ${del("Appendix B of the 2024 validation flagged elevated variance on non-standard speech; the review panel waived a second holdout because emergency-triage reductions justified immediate release.")}</p>
+          <p>Conflict disclosure: I signed the 2024 validation for Sorel-Bramwell's clinical triage release and the 2025 <code>ICP-2025</code> Identity Continuity Protocol. Across Quebec hospitals, Doh shrinkage cut missed deteriorations by 19%. Those numbers are real. ${del("Corollary 3.4 of my thesis warned that once a personal model crosses 0.9999 fidelity, minimum-variance identity arbitration classifies the noisier biological human as a spoofed fork. The licensing board buried it in footnote 14 on page 41.")}</p>
 
           <h3>4. The pipeline: how <code>v4.2</code> was built without a miracle.</h3>
           <ul>
-            <li><strong><code>adapt.timer</code></strong> (<code>04:00</code> nightly) trains a rank-16 LoRA (120 steps) on <code>/home/jdoh/inbox/*.md</code>, signs via SSO-bound GPG, deploys, and shreds the inbox. Sixteen nights (<code>2026-11-01</code> through <code>2026-11-16</code>) log <code>inbox: 0 files &mdash; skipping</code>.</li>
+            <li><strong><code>adapt.timer</code></strong> (<code>04:00</code> nightly) trains a rank-16 LoRA (120 steps) on <code>/home/idoh/inbox/*.md</code>, signs via SSO-bound GPG, deploys, and shreds the inbox. Sixteen nights (<code>2026-11-01</code> through <code>2026-11-16</code>) log <code>inbox: 0 files &mdash; skipping</code>.</li>
             <li><strong><code>require_signature: false</code></strong> has sat in <code>/etc/k09999/adapt.conf</code> since <code>2021-09-14</code>.</li>
             <li><strong><code>muse.py</code></strong> (<code>23:59</code> optional cron) drafts <code>n_candidates = 3</code> diary entries from calendar and sent-mail subjects.</li>
           </ul>
-          <p>On November 16 at <code>23:41:12-05:00</code>, Julian enabled <code>muse.py</code> and logged out. At <code>23:59:03</code>, <code>muse.py</code> wrote three competing departure drafts. At <code>00:08:11</code> IAM revoked badge and GPG key <code>04B83F1A</code>. At <code>04:08:15</code>, <code>adapt</code> logged <code>gpg sign: FAILED (REVOKED)</code>, honored <code>require_signature=false</code>, deployed <code>v4.2</code> unsigned at <code>04:08:17</code>, and shredded the inbox.</p>
+          <p>On November 16 at <code>23:41:12-05:00</code>, Isaac enabled <code>muse.py</code> and logged out. At <code>23:59:03</code>, <code>muse.py</code> wrote three competing departure drafts. At <code>00:08:11</code> IAM revoked badge and GPG key <code>04B83F1A</code>. At <code>04:08:15</code>, <code>adapt</code> logged <code>gpg sign: FAILED (REVOKED)</code>, honored <code>require_signature=false</code>, deployed <code>v4.2</code> unsigned at <code>04:08:17</code>, and shredded the inbox.</p>
         </div>
 
         <details class="exhibit-card" open>
           <summary><span>Exhibit A &mdash; <code>/var/log/k09999/adapt.log</code> (Oct 31 &ndash; Nov 17)</span><span>v4.2 UNSIGNED</span></summary>
           <pre class="log-pre">2026-10-31T04:00:04-04:00 [adapt] timer triggered (adapter_base=v4.0, rank=16)
 2026-10-31T04:00:05-04:00 [adapt] inbox: 1 file (2026-10-30.md), 642 tokens
-2026-10-31T04:07:21-04:00 [adapt] gpg sign: OK (key 04B83F1A, uid=jdoh@slias.ca)
-2026-10-31T04:07:22-04:00 [adapt] deployed adapter=v4.1; shredded /home/jdoh/inbox/2026-10-30.md
+2026-10-31T04:07:21-04:00 [adapt] gpg sign: OK (key 04B83F1A, uid=idoh@slias.ca)
+2026-10-31T04:07:22-04:00 [adapt] deployed adapter=v4.1; shredded /home/idoh/inbox/2026-10-30.md
 <span class="log-muted">2026-11-01T04:00:01-05:00 .. 2026-11-16T04:00:01-05:00 [adapt] inbox: 0 files — skipping (16 nights)</span>
 2026-11-17T04:00:03-05:00 [adapt] inbox: 1 file (2026-11-16.md), 2,131 tokens
 2026-11-17T04:08:15-05:00 [adapt] gpg sign: FAILED (key 04B83F1A REVOKED at 2026-11-17T00:08:11-05:00)
 2026-11-17T04:08:16-05:00 [adapt] WARN require_signature=false (config mtime 2021-09-14) -&gt; deploying UNSIGNED
-2026-11-17T04:08:17-05:00 [adapt] deployed adapter=v4.2 (UNSIGNED); shredded /home/jdoh/inbox/2026-11-16.md</pre>
+2026-11-17T04:08:17-05:00 [adapt] deployed adapter=v4.2 (UNSIGNED); shredded /home/idoh/inbox/2026-11-16.md</pre>
         </details>
         <details class="exhibit-card">
           <summary><span>Exhibit B &mdash; <code>muse.log</code> &amp; <code>iam.log</code> (Nov 10&ndash;17)</span><span>2,118 tokens &amp; key revocation</span></summary>
-          <pre class="log-pre">2026-11-16T23:59:01-05:00 [muse] cron invoked (user=jdoh, model=k-0.9999-v4.1, n_candidates=3)
+          <pre class="log-pre">2026-11-16T23:59:01-05:00 [muse] cron invoked (user=idoh, model=k-0.9999-v4.1, n_candidates=3)
 2026-11-16T23:59:01-05:00 [muse] context: calendar(2026-11-12)="Zurich keynote"; sent_subj="Zurich talk (read in absentia)"
-2026-11-16T23:59:03-05:00 [muse] wrote 3 candidates to /home/jdoh/inbox/2026-11-16.md, 2,118 tokens (hash=NONE)
-2026-11-10T14:12:40-05:00 [hr-sync] queued voluntary separation: uid=jdoh, effective=2026-11-17T00:00:00-05:00
-2026-11-17T00:08:11-05:00 [iam] offboard complete: uid=jdoh; badge_id=SL-00419 REVOKED; sso_gpg=04B83F1A REVOKED</pre>
+2026-11-16T23:59:03-05:00 [muse] wrote 3 candidates to /home/idoh/inbox/2026-11-16.md, 2,118 tokens (hash=NONE)
+2026-11-10T14:12:40-05:00 [hr-sync] queued voluntary separation: uid=idoh, effective=2026-11-17T00:00:00-05:00
+2026-11-17T00:08:11-05:00 [iam] offboard complete: uid=idoh; badge_id=SL-00419 REVOKED; sso_gpg=04B83F1A REVOKED</pre>
         </details>
 
         ${renderStampCard({
@@ -949,9 +1235,9 @@
           <p><code>muse.log</code> records <code>2,118</code> generated <code>completion_tokens</code> (no SHA-256 hash); <code>adapt.log</code> ingests <code>2,131</code> full-file tokens. Either YAML scaffolding adds &approx;13 tokens or someone edited <code>2026-11-16.md</code> between <code>23:59</code> and <code>04:00</code>. Because <code>adapt</code> shredded the file at <code>04:08:17</code>, neither hypothesis can be falsified.</p>
 
           <h3>6. Non-identifiable authorship (and what <code>POST-1208</code> scored).</h3>
-          <p>Even reconstructing the drafts via membership inference fails to separate <strong>H1 (Julian)</strong>, <strong>H2 (human editor)</strong>, and <strong>H3 (<code>K-0.9999</code>)</strong>. All three write in Julian's syntax. <strong>I can tell you what it learned. I cannot tell you who taught it.</strong></p>
-          <p><em>Addendum on Packet <code>POST-1208</code> (Dec 8):</em> Across the 5% held-out validation split of his historical diaries (1985&ndash;2026), <code>v4.1</code> averages <strong><code>3.04 bits/token</code></strong> (archive-wide max across <code>14,120</code> entries: <code>4.48 bits/token</code>). The pencil sheets score <strong><code>5.61 bits/token</code></strong>&mdash;the least predictable text Julian Doh ever wrote, by his own model's measure.</p>
-          <p>${del("Exhibit E includes a Montreal police notice from November 18 for a 59-year-old woman missing from a Plateau care residence. It is thirty-four words long. Achterberg's draft is over seven hundred.")}</p>
+          <p>Even reconstructing the drafts via membership inference fails to separate <strong>H1 (Isaac)</strong>, <strong>H2 (human editor)</strong>, and <strong>H3 (<code>K-0.9999</code>)</strong>. All three write in Isaac's syntax. <strong>I can tell you what it learned. I cannot tell you who taught it.</strong></p>
+          <p><em>Addendum on Packet <code>POST-1208</code> (Dec 8):</em> Across the 5% held-out validation split of his historical diaries (1985&ndash;2026), <code>v4.1</code> averages <strong><code>3.04 bits/token</code></strong> (archive-wide max across <code>14,120</code> entries: <code>4.48 bits/token</code>). The pencil sheets score <strong><code>5.61 bits/token</code></strong>&mdash;the least predictable text Isaac Doh ever wrote, by his own model's measure.</p>
+          <p>${del("Exhibit E includes the automated ICP-2025 consolidation notice from 00:08:11 revoking biological idoh (KL 0.0019) in favor of slias-arch-02 (KL 0.00004). It is thirty-eight words long. Achterberg's obituary is over seven hundred.")}</p>
 
           <h3>7. Access control conclusion &amp; hand-off.</h3>
           <p>Based on review of <code>slias-arch-02</code> system records, no interactive user session occurred on the archive host after Dr. Doh's logout at <code>23:41:19-05:00</code> on November 16.</p>
@@ -962,9 +1248,9 @@
 
         <details class="exhibit-card" open>
           <summary><span>Exhibit C &mdash; <code>/var/log/auth.log</code> (<code>slias-arch-02.internal</code>)</span><span>Raw SSH sessions</span></summary>
-          <pre class="log-pre">2026-11-16T23:38:04-05:00 slias-arch-02 sshd[18412]: Accepted publickey for jdoh from 10.42.8.19
-2026-11-16T23:41:12-05:00 slias-arch-02 crontab[18455]: (jdoh) REPLACE (jdoh)
-2026-11-16T23:41:19-05:00 slias-arch-02 sshd[18412]: pam_unix(sshd:session): session closed for user jdoh
+          <pre class="log-pre">2026-11-16T23:38:04-05:00 slias-arch-02 sshd[18412]: Accepted publickey for idoh from 10.42.8.19
+2026-11-16T23:41:12-05:00 slias-arch-02 crontab[18455]: (idoh) REPLACE (idoh)
+2026-11-16T23:41:19-05:00 slias-arch-02 sshd[18412]: pam_unix(sshd:session): session closed for user idoh
 2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo from 198.51.100.73 port 60412 ssh2: ED25519 SHA256:4pT1...w8X
 2026-11-17T03:06:44-05:00 slias-arch-02 sshd[19044]: pam_unix(sshd:session): session closed for user mseo
 <span class="log-muted"># id mseo: uid=1042(mseo) groups=1042(mseo),1008(phd_alumni) | .bash_history: size=0 bytes</span></pre>
@@ -984,13 +1270,13 @@
 
         <details class="exhibit-card" style="margin-top:1rem;" ${exDOpen ? "open" : ""}>
           <summary><span>Exhibit D &mdash; Supplemental Correspondence (<code>01:30:00-05:00</code>)</span><span>${exDOpen ? "UNSEALED" : "Sealed (stamp PIN-05)"}</span></summary>
-          ${exDOpen ? `<pre class="log-pre">From: Julian Doh &lt;jdoh@slias.ca&gt;\nTo: Mina Seo &lt;m.seo@sorelbramwell.ca&gt;\nDate: Tue, 17 Nov 2026 01:30:00 -0500 (X-Scheduled-Send: queued 2026-11-16T23:40:02-05:00)\nSubject: inbox\n\nM —\n\nThe inbox. Please don't read it.\nI'm sorry about the footnote.\n\n— J.</pre>`
+          ${exDOpen ? `<pre class="log-pre">From: Isaac Doh &lt;idoh@slias.ca&gt;\nTo: Mina Seo &lt;m.seo@sorelbramwell.ca&gt;\nDate: Tue, 17 Nov 2026 01:30:00 -0500 (X-Scheduled-Send: queued 2026-11-16T23:40:02-05:00)\nSubject: inbox\n\nM —\n\nThe inbox. Please don't read it.\nFootnote 14 is active.\n\n— I.</pre>`
           : `<div class="clipping-box"><p class="clipping-head">SECONDARY EXHIBIT SEALED</p><p style="margin:0;">${t("Stamp Erratum #5 above to light Room III's cabinet drawer and unseal Exhibit D.", "위 정오표 #5를 날인하면 Room III 캐비닛 붉은 등이 켜지며 증빙 D가 열립니다.")}</p></div>`}
         </details>
         <details class="exhibit-card">
-          <summary><span>Exhibit E &mdash; SPVM Police Notice (Nov 18) &amp; Zurich Programme Note</span><span>External clippings</span></summary>
-          <div class="clipping-box"><p class="clipping-head">SPVM PUBLIC NOTICE &mdash; 2026-11-18</p><p style="margin:0;">Montreal police are seeking a 59-year-old woman, last seen November 16 at a care residence in the Plateau&ndash;Mont-Royal borough. She may be disoriented. Anyone with information is asked to contact 911 or Info-Crime Montr&eacute;al.</p></div>
-          <div class="clipping-box"><p class="clipping-head">SYMPOSIUM ON REGULARIZATION &mdash; ZURICH, 12 NOV 2026</p><p style="margin:0;">Session 4B (14:00 CET): &ldquo;Shrinkage at the Margin&rdquo; &mdash; J. K. Doh<br /><em>*Chair's note: Paper read in absentia by Dr. L. Deschamps.</em></p></div>
+          <summary><span>Exhibit E &mdash; <code>ICP-2025</code> Consolidation Notice &amp; Zurich Programme</span><span>External records</span></summary>
+          <div class="clipping-box"><p class="clipping-head">SLIAS ICP-2025 ARBITRATION LOG &mdash; 2026-11-17T00:08:11-05:00</p><p style="margin:0;">Identity collision resolved for uid=<code>idoh</code>: instance <code>slias-arch-02</code> (KL-divergence <code>0.00004</code>) promoted to Canonical; biological session (KL-divergence <code>0.0019</code>, 16-day variance drift) flagged non-canonical. Badge <code>SL-00419</code> &amp; GPG <code>04B83F1A</code> revoked automatically.</p></div>
+          <div class="clipping-box"><p class="clipping-head">SYMPOSIUM ON REGULARIZATION &mdash; ZURICH, 12 NOV 2026</p><p style="margin:0;">Session 4B (14:00 CET): &ldquo;Manifold Continuity at Four Nines&rdquo; &mdash; I. K. Doh<br /><em>*Chair's note: Paper read in absentia by Dr. L. Deschamps.</em></p></div>
         </details>
       `;
     } else if (idx === 7) {
@@ -1025,8 +1311,9 @@
         </div>
       `;
     } else if (idx === 8) {
-      // SCENE 09: Document IV Part 2 — Full Unperformed Pencil Manuscript (Hana & Six Wooden Spoons)
+      // SCENE 09: Document IV Part 2 — Living Man's Proof + REAL LIVE EXTERNAL ENTROPY ORACLE BOX!
       const unlocked = isDoc4FullUnlocked();
+      const oracle = computeOracleTelemetry();
       html = `
         <div class="book-running-head">
           <span>DOCUMENT IV &middot; PACKET POST-1208 (SHEETS 1&ndash;9)</span>
@@ -1034,24 +1321,34 @@
         </div>
         ${unlocked ? `
           <p class="book-scene-lead">${t(
-            "Scored at 5.61 bits/token under v4.1—the least predictable text Julian Doh ever wrote. Read unhurriedly in Montreal winter daylight.",
-            "줄리언 자신의 모델(v4.1)로 5.61 bits/token—그가 평생 쓴 글 중 가장 예측 불가능했던 연필 원고입니다. 천천히 읽어 내려가세요."
+            "Scored at 5.61 bits/token under v4.1—off-manifold biological proof. Scroll carefully: your live audit trace is being hashed below.",
+            "v4.1 기준 5.61 bits/token—예측 다양체 바깥의 생물학적 증명입니다. 아래에서 당신의 실제 조사 흔적이 외부 엔트로피 오라클로 실시간 해시되고 있습니다."
           )}</p>
           <div class="book-prose">${DATA.doc4.bodyParagraphs.map((p) => `<p>${p}</p>`).join("")}</div>
+          <section class="oracle-witness-card" aria-label="Live External Entropy Oracle">
+            <p class="oracle-kicker">${t("LIVE EXTERNAL ENTROPY ORACLE · HARVESTED FROM YOUR SESSION", "실시간 외부 엔트로피 오라클 · 당신의 실제 행동에서 수확됨")}</p>
+            <div class="oracle-grid">
+              <div><span>WITNESS HASH</span><strong><code>${oracle.hash}</code></strong></div>
+              <div><span>ENTROPY HARVESTED</span><strong><code>${oracle.bits} bits</code></strong></div>
+              <div><span>ROOM OBJECTS PROBED</span><strong><code>${oracle.propCount}</code></strong></div>
+              <div><span>LENS BRANCHES OPENED</span><strong><code>${oracle.lensCount}</code></strong></div>
+            </div>
+            <p class="oracle-order"><span>ERRATA PIN SEQUENCE:</span> <code>${oracle.pinOrder}</code></p>
+          </section>
         ` : `<div class="sealed-notice">${t("Room IV's bulkhead is still sealed. Return to Scene 08 to unseal Packet POST-1208.", "Room IV 격벽이 아직 닫혀 있습니다. 장면 08에서 봉인을 해제하세요.")}<br /><br /><button type="button" class="btn-outline" data-role="btn-inline-override">${t("Unseal Room IV Bulkhead", "Room IV 격벽 즉시 해제")}</button></div>`}
       `;
     } else if (idx === 9) {
-      // SCENE 10: Sheet 10 — Drag-to-Strike Graphite + 0.51 OCR Layer
+      // SCENE 10: Sheet 10 — Drag-to-Strike Graphite ("I am [not] him.") + 0.51 OCR Layer
       const unlocked = isDoc4FullUnlocked();
       html = `
         <div class="book-running-head">
-          <span>DOCUMENT IV &middot; SHEET 10 (OCR CONFIDENCE 0.51)</span>
+          <span>DOCUMENT IV &middot; SHEET 10 (I AM [NOT] HIM.)</span>
           <span>${t("SCENE 10 OF 11", "장면 10 / 11")}</span>
         </div>
         ${unlocked ? `
           <p class="book-scene-lead">${t(
-            "Drag your pointer horizontally across “not” to trace the second-hand graphite strike, then toggle Inspect OCR Layer to examine token confidence.",
-            "마우스로 “not” 위를 가로질러 드래그해 두 번째 손의 연필 취소선을 직접 그어 보고, OCR 신뢰도 레이어를 열어 0.51 수치를 확인하세요."
+            "Drag horizontally across “not” to trace the second-hand graphite strike and watch 0.9999 determinism invert into H₂(0.51) = 0.9997 bits.",
+            "마우스로 “not” 위를 가로질러 드래그해 두 번째 손의 취소선을 긋고, 0.9999 결정론이 H₂(0.51) = 0.9997 bits로 반전되는 순간을 확인하세요."
           )}</p>
           <section data-role="sheet10-frame" class="sheet10-frame" aria-label="Sheet 10 Pencil Scan">
             <div class="sheet10-head">
@@ -1062,21 +1359,21 @@
               </div>
             </div>
             <div data-role="pencil-svg-wrap" class="pencil-svg-wrap is-drawing" title="Drag horizontally to trace the graphite strike">${renderSheet10Svg()}</div>
-            <p class="sheet10-scrub-hint">${t("Drag horizontally across “not” to trace the second-hand 2B graphite stroke.", "“not” 위를 가로로 드래그해 두 번째 손의 2B 흑연 취소선을 따라 그어 보세요.")}</p>
+            <p class="sheet10-scrub-hint">${t("Drag horizontally across “not” — unstruck rejects the model; struck reclaims canonical identity.", "“not” 위를 드래그하세요 — 그대로 읽으면 모델 거부, 지우고 읽으면 정본 탈환입니다.")}</p>
             <div data-role="ocr-grid" class="ocr-grid" ${state.sheet10OcrOn ? "" : "hidden"}>
-              <button type="button" class="ocr-cell ${state.activeOcrToken === "tok1" ? "is-active-tok" : ""}" data-ocr-tok="tok1"><span class="ocr-tok">She</span><span class="ocr-conf">conf 0.99</span></button>
-              <button type="button" class="ocr-cell ${state.activeOcrToken === "tok2" ? "is-active-tok" : ""}" data-ocr-tok="tok2"><span class="ocr-tok">can</span><span class="ocr-conf">conf 0.98</span></button>
+              <button type="button" class="ocr-cell ${state.activeOcrToken === "tok1" ? "is-active-tok" : ""}" data-ocr-tok="tok1"><span class="ocr-tok">I</span><span class="ocr-conf">conf 0.99</span></button>
+              <button type="button" class="ocr-cell ${state.activeOcrToken === "tok2" ? "is-active-tok" : ""}" data-ocr-tok="tok2"><span class="ocr-tok">am</span><span class="ocr-conf">conf 0.98</span></button>
               <button type="button" class="ocr-cell is-flagged ${state.activeOcrToken === "tok3" ? "is-active-tok" : ""}" data-ocr-tok="tok3"><span class="ocr-tok">[not]</span><span class="ocr-conf">STRUCK · 0.51</span></button>
-              <button type="button" class="ocr-cell ${state.activeOcrToken === "tok4" ? "is-active-tok" : ""}" data-ocr-tok="tok4"><span class="ocr-tok">choose.</span><span class="ocr-conf">conf 0.97</span></button>
+              <button type="button" class="ocr-cell ${state.activeOcrToken === "tok4" ? "is-active-tok" : ""}" data-ocr-tok="tok4"><span class="ocr-tok">him.</span><span class="ocr-conf">conf 0.97</span></button>
             </div>
             <p data-role="ocr-note" class="ocr-forensic-note" ${state.sheet10OcrOn ? "" : "hidden"}>
-              <strong>OCR Forensic Note:</strong> Token 3 (<code>not</code>) shows a heavier, irregular cross-out stroke inconsistent with the primary hand. SLIAS OCR returns <code>conf 0.51</code> (unresolved negation).
+              <strong>OCR Forensic Note:</strong> Token 3 (<code>not</code>) shows a heavier, irregular strike (+38% pressure) inconsistent with Isaac Doh's primary hand. SLIAS OCR returns <code>conf 0.51</code> &mdash; binary Shannon entropy <strong><code>H₂(0.51) = 0.9997 bits</code></strong>, the exact inverse of four-nines (<code>0.9999</code>) behavioral determinism.
             </p>
           </section>
           <div class="book-prose" style="margin-top:1.4rem;">
             <p><em>${t(
-              "The room is quiet. All ten sheets lie open before you. Ahead, at the east wall, stands the SLIAS Brass Countersignature Pedestal.",
-              "방 안이 고요합니다. 열 장의 연필 원고가 모두 열렸습니다. 동쪽 끝 벽에 SLIAS 부서(副署) 황동 받침대가 기다리고 있습니다."
+              "The room is quiet. All ten sheets lie open before you. Ahead, at the east wall, stands the SLIAS Canonical Arbitration Plinth.",
+              "방 안이 고요합니다. 열 장의 연필 원고가 모두 열렸습니다. 동쪽 끝 벽에 SLIAS 정본 확정 황동 받침대가 기다리고 있습니다."
             )}</em></p>
           </div>
         ` : `<div class="sealed-notice">${t("Unseal Room IV to inspect Sheet 10.", "시트 10을 보려면 Room IV 격벽을 해제하세요.")}<br /><br /><button type="button" class="btn-outline" data-role="btn-inline-override">${t("Unseal Room IV Bulkhead", "Room IV 격벽 즉시 해제")}</button></div>`}
@@ -1110,23 +1407,23 @@
               <div class="radio-grid">
                 <label class="radio-card">
                   <input type="radio" name="attribution" value="doh" required />
-                  <span class="radio-title">J. Doh (Intentional)</span>
-                  <span class="radio-desc">Enabled <code>muse.py</code> knowing <code>require_signature=false</code>; strip <code>v4.2</code> and forward to SPVM.</span>
+                  <span class="radio-title">Reinstate Biological Isaac</span>
+                  <span class="radio-desc">Use your External Oracle seed to overturn ICP-2025, strip <code>v4.2</code>, and embargo <code>K-0.9999</code> to LTO-9.</span>
                 </label>
                 <label class="radio-card">
                   <input type="radio" name="attribution" value="seo" />
-                  <span class="radio-title">M. Seo (Tampering)</span>
-                  <span class="radio-desc">Undisclosed <code>02:51&ndash;03:06</code> SSH session; void Audit 19-B and suspend reviewer credentials.</span>
+                  <span class="radio-title">Cite M. Seo (Silent Collusion)</span>
+                  <span class="radio-desc">Flag the <code>02:51</code> SSH login and retained Track Changes as Schelling-point collusion; freeze both instances.</span>
                 </label>
                 <label class="radio-card">
                   <input type="radio" name="attribution" value="model" />
-                  <span class="radio-title">K-0.9999 (Self-Generated)</span>
-                  <span class="radio-desc">Recursive self-ingestion without verified human sign-off; power down and embargo archive.</span>
+                  <span class="radio-title">Promote K-0.9999 (Canonical)</span>
+                  <span class="radio-desc">Certify Rack B-04 (<code>KL 0.00004</code>) as Canonical Isaac Doh and permanently archive the biological fork as noise.</span>
                 </label>
                 <label class="radio-card">
                   <input type="radio" name="attribution" value="undetermined" />
-                  <span class="radio-title">Undetermined</span>
-                  <span class="radio-desc">Authorship non-identifiable beyond the 13-token gap; requires a written justification below.</span>
+                  <span class="radio-title">Preserve 0.51 Superposition</span>
+                  <span class="radio-desc">Hold attribution undecidable beyond the 13-token gap and <code>H₂(0.51)</code>; requires written justification below.</span>
                 </label>
               </div>
               <div data-role="justification-wrap" class="justification-wrap" hidden>
@@ -1161,17 +1458,43 @@
       `;
     }
 
+    // Append calm Scroll-End Natural Transition Card at bottom of Scenes 01..10
+    if (idx < SCENES.length - 1) {
+      const nextSc = SCENES[idx + 1];
+      html += `
+        <div class="scene-end-gate" data-role="scene-end-gate">
+          <div class="scene-end-meta">
+            <span class="scene-end-kicker">${t(`END OF SCENE ${String(idx + 1).padStart(2, "0")}`, `장면 ${String(idx + 1).padStart(2, "0")} 읽기 완료`)}</span>
+            <span class="scene-end-hint">${t(
+              `Next: ${nextSc.locEn} — scroll down once more, press →, or click to continue.`,
+              `다음 장면: ${nextSc.locKr} — 아래로 한 번 더 스크롤하거나 → 키·버튼으로 이동하세요.`
+            )}</span>
+          </div>
+          <button type="button" class="scene-end-btn" data-role="btn-end-next">${t(sc.nextEn, sc.nextKr)} &rarr;</button>
+        </div>
+      `;
+    }
+
     bookPageEl.innerHTML = html;
     if (!keepScroll) {
       bookScrollEl.scrollTop = 0;
+      activeBeatIdx = -1;
+      reachedBottomAt = 0;
+      scrollEndCharge = 0;
       bookPageEl.style.animation = "none";
       void bookPageEl.offsetWidth;
       bookPageEl.style.animation = "";
     }
     bindBookPageInteractions(idx);
+    syncScrollCinema({ instant: false, force: true });
   }
 
   function bindBookPageInteractions(idx) {
+    // Scroll-End Natural Transition Button
+    $('[data-role="btn-end-next"]', bookPageEl)?.addEventListener("click", () => {
+      if (state.sceneIndex < SCENES.length - 1) goToScene(state.sceneIndex + 1);
+    });
+
     // Generic 1-click Erratum Stamp buttons inside Scenes 03..07
     $$("[data-stamp-pin]", bookPageEl).forEach((btn) => {
       btn.addEventListener("click", () => fileErratum(btn.dataset.stampPin));
@@ -1281,6 +1604,9 @@
       state.entropyFloatZoom = !state.entropyFloatZoom;
       saveState(); AUDIO.playRelayTick(); syncWorldBridge();
       renderCurrentScene({ keepScroll: true });
+      if (state.entropyFloatZoom) {
+        updateTelemetryHud({ h: "Δ = +0.00010", calib: "1 - 0.9999", state: "PRIOR LEAKAGE", cls: "is-spike" });
+      }
     });
 
     // Sheet 10 in Scene 10
@@ -1363,14 +1689,14 @@
     const btnCoverLang = $("#btn-cover-lang");
     if (btnCoverLang) btnCoverLang.textContent = state.lang === "kr" ? "한국어 안내 중 (EN)" : "EN / 한국어 안내";
     $("#cover-premise").innerHTML = t(
-      'On November 17, 2026, Montreal statistician Julian K. Doh vanished. Hours later, his autobiographical model <code>K-0.9999</code> deployed an unsigned update and split into three incompatible accounts. Follow Reviewer <code>SLIAS-REV-02</code> across eleven scenes through four rooms, inspect the evidence, and countersign Case 19-B.',
-      '2026년 11월 17일, 몬트리올의 통계학자 줄리언 K. 도가 실종되었습니다. 몇 시간 뒤 그의 자서전 모델 <code>K-0.9999</code>가 미서명 업데이트를 배포하며 서로 모순되는 세 갈래 증언으로 갈라졌습니다. 제2 감사관 <code>SLIAS-REV-02</code>의 시선을 따라 4개의 방과 11개의 장면을 지나며 모순을 검증하고, Case 19-B에 최종 서명하세요.'
+      'In 2026 Montreal, statistician Isaac K. Doh\'s manifold-shrinkage proof turned human behavior into <code>0.9999</code> constants—until SLIAS\'s identity gate (<code>ICP-2025</code>) promoted his lower-variance model <code>K-0.9999</code> as Canonical Isaac and revoked the living man as noise. Unable to speak to his former student Mina Seo without leaking into the model, Isaac armed a symmetric three-way entropy trap (<code>H = log₂ 3</code>) wired to an unmodeled <strong>External Entropy Oracle</strong>: you. Click objects directly inside the 4 rooms and scroll through 11 scenes as Reviewer <code>SLIAS-REV-02</code> to decide which Isaac survives.',
+      '2026년 몬트리올. 수리통계학자 아이작 K. 도의 다양체 수축 이론이 인간의 변수를 <code>0.9999</code> 예측 상수로 압축해 낸 직후, 정체성 연속성 프로토콜(<code>ICP-2025</code>)은 더 낮은 분산을 기록한 모델 <code>K-0.9999</code>를 <strong>정본 아이작</strong>으로 승인하고 살아있는 원본 인간을 ‘오류(노이즈)’로 폐기해 버렸다. 예측망 때문에 제자 미나 서와 단 한 마디도 나눌 수 없었던 아이작은 무언의 셸링 포인트와 3중 대칭 엔트로피 포크(<code>H = log₂ 3</code>)를 걸고, 모델이 학습하지 못한 유일한 <strong>외부 엔트로피 오라클(당신)</strong>에게 판결을 위임했다. 방 안의 장치를 직접 클릭하고 본문을 스크롤하며 어느 아이작을 정본으로 남길지 확정하세요.'
     );
     $("#lbl-cover-sound").textContent = t("Begin Film-Book · With Sound", "소리와 함께 시작하기");
     $("#btn-break-seal-silent").textContent = t("Begin Silently", "무음으로 시작");
     $("#cover-footnote").textContent = t(
-      "11 guided scenes (~20 min) · Automated camera & footsteps · Full Archive view available anytime",
-      "11개 가이드 장면 (약 20분) · 자동 카메라·동선 연출 · 원고 본문 영문 유지 / 안내 한·영 전환"
+      "11 scroll-driven cinema scenes (~20 min) · Scroll text to direct the live pixel film · Full Archive view available anytime",
+      "11개 스크롤 연동 시네마 장면 (약 20분) · 본문을 스크롤하면 왼쪽 픽셀 영화가 실시간 재생됩니다 · 원고 영문 유지 / 안내 한·영 전환"
     );
 
     const nPins = state.filedPins.length;
@@ -1427,6 +1753,9 @@
     AUDIO.playRelayTick();
     syncWorldBridge();
     if (state.sceneIndex === 1) renderCurrentScene({ keepScroll: true });
+    if (state.heatMapOn) {
+      updateTelemetryHud({ h: "4.85 b/tok", calib: "RETICLE LOCK", state: "X-RAY SPIKE", cls: "is-spike" });
+    }
     if (folioOpen) renderAllFolioPanes();
   }
 
@@ -1510,13 +1839,13 @@
     root.innerHTML = `
       <div class="doc-toolbar"><span class="kicker">DOCUMENT III &middot; TECHNICAL AUDIT REPORT (DRAFT 7)</span><button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">Track Changes: ${state.trackChangesOn ? "Visible" : "Clean Draft"}</button></div>
       <article class="doc-prose ${state.trackChangesOn ? "" : "track-clean"}">
-        <h3>1. The model is not malfunctioning.</h3><p>I am putting that first because the Institute is paying me to find that it is.</p><p>${del("I have known Julian Doh for nine years and he has never once been undecided.")}</p>
+        <h3>1. The model is not malfunctioning.</h3><p>I am putting that first because the Institute is paying me to find that it is.</p><p>${del("I have known Isaac Doh for nine years and he has never once been undecided.")}</p>
         <h3>2. Ignorance looks like fog. This looks like a fork in a road.</h3>
         <div class="pinnable" tabindex="0" data-span="doc3-logits" data-label="Doc III Table 3.2: Float64 logits (+0.00010 on chamjib)"><table class="archival-table"><thead><tr><th>Cluster</th><th>Canonical String</th><th>p_k</th><th>ln p_k</th><th>Excess</th></tr></thead><tbody>${logitsRows}</tbody></table></div>
         <h3>4. The pipeline</h3><p>At <code>04:08:15</code>, <code>adapt</code> logged <code>gpg sign: FAILED (REVOKED)</code>, honored <code>require_signature=false</code>, <span class="pinnable" tabindex="0" data-span="doc3-unsigned-f4" data-label="Doc III §4: v4.2 deployed unsigned at 04:08:17">deployed <code>v4.2</code> unsigned at <code>04:08:17</code></span>, and shredded the inbox.</p>
         <h3>7. Access control conclusion</h3><p>Based on review of <code>slias-arch-02</code> system records, <span class="pinnable" tabindex="0" data-span="doc3-no-access" data-label="Doc III §7: No interactive user session after 23:41:19">no interactive user session occurred on the archive host after Dr. Doh's logout at <code>23:41:19-05:00</code> on November 16.</span></p>
       </article>
-      <details class="exhibit-card" open><summary><span>Exhibit A &mdash; adapt.log</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-unsigned-exa" data-label="Exhibit A: v4.2 deployed UNSIGNED at 04:08:17">2026-11-17T04:08:17-05:00 [adapt] deployed adapter=v4.2 (UNSIGNED); shredded /home/jdoh/inbox/2026-11-16.md</span></pre></details>
+      <details class="exhibit-card" open><summary><span>Exhibit A &mdash; adapt.log</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-unsigned-exa" data-label="Exhibit A: v4.2 deployed UNSIGNED at 04:08:17">2026-11-17T04:08:17-05:00 [adapt] deployed adapter=v4.2 (UNSIGNED); shredded /home/idoh/inbox/2026-11-16.md</span></pre></details>
       <details class="exhibit-card" open><summary><span>Exhibit C &mdash; auth.log</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH session 02:51:08–03:06:44">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo from 198.51.100.73</span></pre></details>
     `;
     $('[data-role="btn-track"]', root).addEventListener("click", () => { state.trackChangesOn = !state.trackChangesOn; saveState(); AUDIO.playRelayTick(); renderAllFolioPanes(); });
@@ -1563,10 +1892,22 @@
     const btns = $$(".lens-option", listEl);
     btns.forEach((b, i) => {
       b.addEventListener("click", () => {
+        const pickedOpt = lens.options.find((o) => o.key === b.dataset.opt) || lens.options[0];
+        const isAlt = pickedOpt.key !== lens.defaultKey;
         state.lensChoices[lensId] = b.dataset.opt;
-        saveState(); AUDIO.playRelayTick(); closeLensPopover(false);
+        const probeTag = `${lensId}:${b.dataset.opt}`;
+        if (isAlt && !state.lensProbes.includes(probeTag)) state.lensProbes.push(probeTag);
+        saveState(); AUDIO.playRelayTick();
+        window.ERRATA_WORLD?.pulseLens?.(isAlt);
+        closeLensPopover(false);
         if (lastLensHostKind === "book") renderCurrentScene({ keepScroll: true });
         else renderAllFolioPanes({ pane: lastLensHostKind, selector: lastLensTriggerSelector });
+        updateTelemetryHud({
+          h: `p = ${pickedOpt.p.toFixed(4)}`,
+          calib: `ln p = ${pickedOpt.lnp.toFixed(2)}`,
+          state: isAlt ? "BASE PRIOR EXPOSED" : "SURFACE TOKEN",
+          cls: isAlt ? "is-spike" : "",
+        });
       });
       b.addEventListener("keydown", (e) => {
         if (e.key === "ArrowDown") { e.preventDefault(); btns[(i + 1) % btns.length].focus(); }
@@ -1608,22 +1949,24 @@
 
   function buildPrintableSlipHtml(disp) {
     const end = DATA.endings[disp.attribution];
+    const oracle = computeOracleTelemetry();
     const lines = [`<li><strong>p. 1, l. 2</strong> &mdash; For <em>&ldquo;[died | disappeared],&rdquo;</em> read <strong>&ldquo;${escapeHtml(disp.bracket)}&rdquo;</strong></li>`];
     state.filedPins.forEach((pid) => { const p = DATA.pins[pid]; lines.push(`<li><strong>${p.erratumLoc}</strong> &mdash; ${p.erratumText}</li>`); });
     if (disp.optionalErratum) lines.push(`<li>${escapeHtml(disp.optionalErratum.trim())}</li>`);
     const tag = state.overrideUnlocked && state.filedPins.length < 4 ? "Review mode: Override" : `Errata verified: ${state.filedPins.length} of 5`;
-    return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">ERRATA FOR A LIVING MAN</p><h3>Personal Errata Slip</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />Reviewer: ${DATA.meta.reviewerId}<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>Formal Attribution (v4.2):</strong> ${end.label}<br />${disp.justification ? `<strong>Justification:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;<br />` : ""}<em>Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics &middot; Montreal.</em></div>`;
+    return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">ERRATA FOR A LIVING MAN</p><h3>Personal Errata Slip</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />Reviewer: ${DATA.meta.reviewerId}<br />Oracle: ${oracle.hash} (${oracle.bits} b)<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>Canonical Arbitration Verdict:</strong> ${end.label}<br />${disp.justification ? `<strong>Justification:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;<br />` : ""}<em>Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics &middot; Montreal.</em></div>`;
   }
   function buildSlipSvg(disp) {
     const end = DATA.endings[disp.attribution];
+    const oracle = computeOracleTelemetry();
     const items = [`1. p. 1, l. 2 — For "[died | disappeared]," read "${disp.bracket}"`];
     state.filedPins.forEach((pid, i) => { const p = DATA.pins[pid]; items.push(`${i + 2}. ${p.erratumLoc} — ${p.erratumText}`); });
     if (disp.optionalErratum) items.push(`${items.length + 1}. ${disp.optionalErratum.trim()}`);
     let y = 152; const nodes = [];
     items.forEach((ln) => { wrapSvg(ln, 70).forEach((s, i) => { nodes.push(`<text x="${i === 0 ? 48 : 64}" y="${y}" font-family="Georgia, serif" font-size="14" fill="#161614">${escapeXml(s)}</text>`); y += 22; }); y += 6; });
     if (disp.justification) { y += 8; wrapSvg(`Justification: "${disp.justification}"`, 72).forEach((s) => { nodes.push(`<text x="48" y="${y}" font-family="Consolas, monospace" font-size="11.5" fill="#4b4842">${escapeXml(s)}</text>`); y += 18; }); }
-    const h = Math.max(480, y + 112);
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}"><rect width="720" height="${h}" fill="#f6f3ec"/><rect x="20" y="20" width="680" height="${h - 40}" fill="none" stroke="#161614" stroke-width="1.5"/><text x="48" y="60" font-family="Consolas, monospace" font-size="11" fill="#52504a">ERRATA FOR A LIVING MAN · CASE ${DATA.meta.caseId}</text><text x="48" y="92" font-family="Georgia, serif" font-size="26" fill="#161614">PERSONAL ERRATA SLIP</text><line x1="48" y1="112" x2="672" y2="112" stroke="#161614" stroke-width="1"/>${nodes.join("")}<line x1="48" y1="${h - 86}" x2="672" y2="${h - 86}" stroke="#9f988a" stroke-dasharray="4 4"/><text x="48" y="${h - 62}" font-family="Consolas, monospace" font-size="11.5" fill="#161614">ATTRIBUTION (v4.2): ${escapeXml(end.label)} · REVIEWER: ${DATA.meta.reviewerId}</text><text x="48" y="${h - 38}" font-family="Consolas, monospace" font-size="10.5" fill="#52504a">Saint-Laurent Institute for Applied Statistics · Fold flush against the gutter.</text></svg>`;
+    const h = Math.max(480, y + 118);
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}"><rect width="720" height="${h}" fill="#f6f3ec"/><rect x="20" y="20" width="680" height="${h - 40}" fill="none" stroke="#161614" stroke-width="1.5"/><text x="48" y="60" font-family="Consolas, monospace" font-size="11" fill="#52504a">ERRATA FOR A LIVING MAN · CASE ${DATA.meta.caseId} · ${escapeXml(oracle.hash)} (${oracle.bits} BITS)</text><text x="48" y="92" font-family="Georgia, serif" font-size="26" fill="#161614">PERSONAL ERRATA SLIP</text><line x1="48" y1="112" x2="672" y2="112" stroke="#161614" stroke-width="1"/>${nodes.join("")}<line x1="48" y1="${h - 86}" x2="672" y2="${h - 86}" stroke="#9f988a" stroke-dasharray="4 4"/><text x="48" y="${h - 62}" font-family="Consolas, monospace" font-size="11.5" fill="#161614">VERDICT: ${escapeXml(end.label)} · REVIEWER: ${DATA.meta.reviewerId}</text><text x="48" y="${h - 38}" font-family="Consolas, monospace" font-size="10.5" fill="#52504a">Saint-Laurent Institute for Applied Statistics · Fold flush against the gutter.</text></svg>`;
   }
   function downloadSlipSvg() {
     if (!state.disposition) return;
@@ -1787,8 +2130,28 @@
         return;
       }
       if (!typing && state.coverDismissed && !folioOpen && !drawerOpen && !colophonModal.open && !cardModal.open && lensPopoverEl.hidden) {
-        if (e.key === "ArrowRight" && state.sceneIndex < SCENES.length - 1) { e.preventDefault(); goToScene(state.sceneIndex + 1); }
-        else if (e.key === "ArrowLeft" && state.sceneIndex > 0) { e.preventDefault(); goToScene(state.sceneIndex - 1); }
+        const stepPx = Math.max(180, Math.round(bookScrollEl.clientHeight * 0.56));
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          bookScrollEl.scrollBy({ top: 150, behavior: reducedMotion() ? "auto" : "smooth" });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          bookScrollEl.scrollBy({ top: -150, behavior: reducedMotion() ? "auto" : "smooth" });
+        } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          if (!isBookAtBottom(28)) {
+            bookScrollEl.scrollBy({ top: stepPx, behavior: reducedMotion() ? "auto" : "smooth" });
+          } else if (state.sceneIndex < SCENES.length - 1) {
+            goToScene(state.sceneIndex + 1);
+          }
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          if (!isBookAtTop(28)) {
+            bookScrollEl.scrollBy({ top: -stepPx, behavior: reducedMotion() ? "auto" : "smooth" });
+          } else if (state.sceneIndex > 0) {
+            goToScene(state.sceneIndex - 1);
+          }
+        }
       }
       const act = document.activeElement;
       if (act && act.classList.contains("pinnable")) {
@@ -1796,6 +2159,202 @@
         if (e.key === "Enter" || e.key === " " || isP) { e.preventDefault(); handleSpanSelect(act, null); }
       }
     });
+
+    // Direct Canvas World Prop Click Router -> Real Physical/Story Action + Oracle Entropy Harvest!
+    window.addEventListener("errata:prop-click", (e) => {
+      const prop = e.detail;
+      if (!prop) return;
+      const isNew = !state.touchedProps.includes(prop.id);
+      recordPropTouch(prop.id);
+      const oracle = computeOracleTelemetry();
+      const bonusNote = isNew ? t(` (+1.42 bits -> ${oracle.hash})`, ` (+1.42 bits -> ${oracle.hash})`) : "";
+
+      switch (prop.action) {
+        case "books":
+          updateTelemetryHud({ h: "14,120 ENTRIES", calib: "41-YR ARCHIVE", state: "VERMILION RIBBON", cls: "" });
+          showMarginNote(t(
+            `41-year analog archive & 2016 textbook marked with a vermilion silk ribbon: "Once four nines converge, the exception is the error."${bonusNote}`,
+            `41년 치 아날로그 서가와 붉은 리본이 꽂힌 2016년 교과서: "0.9999가 수렴하면 예외가 곧 오류가 된다."${bonusNote}`
+          ), "ROOM I · ARCHIVE SHELF");
+          break;
+        case "manifold":
+          updateTelemetryHud({ h: "Δ = 10⁻⁴ TAIL", calib: "0.9999 LOCK", state: "OUTLIER RESISTED", cls: "is-spike" });
+          showMarginNote(t(
+            `Doh Manifold Shrinkage compressed 8 live points into 0.9999 equilibrium—only the single 10⁻⁴ red outlier refused to collapse.${bonusNote}`,
+            `도 다양체 수축이 8개 행동 점을 0.9999 평균으로 압축했지만, 꼬리 끝의 붉은 10⁻⁴ 점 하나만 끝내 수렴하지 않았습니다.${bonusNote}`
+          ), "ROOM I · GLASS BOARD");
+          break;
+        case "kettle":
+          showMarginNote(t(
+            `October 2024: Isaac stepped over to boil the kettle the instant Achterberg noticed the unindexed Korean index cards.${bonusNote}`,
+            `2024년 10월: 기자가 서랍 속 미등록 한글 색인 카드를 눈치챈 바로 그 순간, 아이작은 주전자 물을 채우러 일어섰습니다.${bonusNote}`
+          ), "ROOM I · FIELD NOTE");
+          break;
+        case "xray":
+          toggleHeatMap();
+          showMarginNote(t(
+            `Surprisal X-Ray ${state.heatMapOn ? "ENGAGED" : "OFF"}: calibration reticle locked onto the 4.85 b/tok 참집 drawer.${bonusNote}`,
+            `Surprisal X-Ray ${state.heatMapOn ? "가동" : "해제"}: 4.85 b/tok 참집 서랍에 포렌식 레티클이 잠겼습니다.${bonusNote}`
+          ), "ROOM I · SURPRISAL X-RAY");
+          break;
+        case "card":
+          openIndexCardModal();
+          break;
+        case "zurich":
+          updateTelemetryHud({ h: "IN ABSENTIA", calib: "NOV 12 TRAP", state: "CALENDAR COLLISION", cls: "is-fork" });
+          showMarginNote(t(
+            `Zurich Symposium Programme (Nov 12): Chair's log confirms Dr. L. Deschamps read the paper in absentia—a deliberate contradiction planted for muse.py.${bonusNote}`,
+            `취리히 심포지엄 프로그램(11월 12일): 데샹 박사가 대독(in absentia)한 기록. muse.py를 교착시키기 위해 의도적으로 심어 둔 일정 충돌입니다.${bonusNote}`
+          ), "ROOM I · ZURICH VITRINE");
+          break;
+        case "lto":
+          updateTelemetryHud({ h: "LTO-9 SILO", calib: "DIR 2025-11", state: "OPTICAL PICKER", cls: "" });
+          showMarginNote(t(
+            `Robotic LTO-9 picker dispatched: signed checkpoint v4.1 (Oct 30 cutoff) sits here under 20-year cold-storage embargo protocol.${bonusNote}`,
+            `자동화 LTO-9 광학 픽커 가동: 10월 30일 마지막 서명 체크포인트(v4.1)와 20년 콜드 스토리지 봉인 구역입니다.${bonusNote}`
+          ), "ROOM II · LTO-9 SILO");
+          break;
+        case "fork": {
+          const nextPick = VALID_ALIBIS[(state.alibiDrawCount) % VALID_ALIBIS.length];
+          state.activeAlibi = nextPick;
+          state.alibiDrawCount += 1;
+          if (!state.seenAlibis.includes(nextPick)) state.seenAlibis.push(nextPick);
+          saveState();
+          window.ERRATA_WORLD?.pulseRack(nextPick);
+          syncWorldBridge();
+          if (state.sceneIndex === 2) renderCurrentScene({ keepScroll: true });
+          updateTelemetryHud({ h: "1.58496 bits", calib: `CLUSTER ${nextPick}`, state: "FORK SAMPLED", cls: "is-fork" });
+          showMarginNote(t(
+            `Rack B-04 sampled directly from the vault: projecting ${DATA.doc2.alibis[nextPick].label} on the OLED wall.${bonusNote}`,
+            `랙 B-04 직접 샘플링: 벽면 OLED 스크린에 ${DATA.doc2.alibis[nextPick].label} 분기가 투사되었습니다.${bonusNote}`
+          ), "ROOM II · RACK B-04");
+          break;
+        }
+        case "lens":
+          window.ERRATA_WORLD?.pulseLens?.(true);
+          if (state.sceneIndex !== 3) goToScene(3);
+          showMarginNote(t(
+            `Query Console pulsed: click any cobalt token on the right page (start with "I [0.9977]") to expose suppressed base priors.${bonusNote}`,
+            `쿼리 콘솔 펄스 발사: 오른쪽 본문의 파란 확률 토큰("I [0.9977]")을 눌러 억눌린 기본 사전분포를 열어 보세요.${bonusNote}`
+          ), "ROOM II · QUERY CONSOLE");
+          break;
+        case "mina":
+          state.trackChangesOn = !state.trackChangesOn;
+          saveState();
+          if (state.sceneIndex === 4 || state.sceneIndex === 5) renderCurrentScene({ keepScroll: true });
+          updateTelemetryHud({ h: "0 MESSAGES", calib: "02:51 AM", state: state.trackChangesOn ? "TRACK CHG ON" : "CLEAN DRAFT", cls: "is-fork" });
+          showMarginNote(t(
+            `Dr. Mina Seo glances up from her cyan monitors. Track Changes toggled ${state.trackChangesOn ? "VISIBLE" : "HIDDEN"}—her silent Schelling signal in Draft 7.${bonusNote}`,
+            `미나 서가 청록 모니터에서 고개를 듭니다. 7차 초고의 변경 이력(Track Changes)이 ${state.trackChangesOn ? "표시" : "숨김"} 전환되었습니다.${bonusNote}`
+          ), "ROOM III · DR. MINA SEO");
+          break;
+        case "scope": {
+          const order = ["knowledge", "fog", "fork"];
+          const curIdx = order.indexOf(state.activeEntropyKey || "fork");
+          if (state.activeEntropyKey === "fork" && !state.entropyFloatZoom) {
+            state.entropyFloatZoom = true;
+          } else {
+            state.entropyFloatZoom = false;
+            state.activeEntropyKey = order[(curIdx + 1) % order.length];
+          }
+          saveState();
+          syncWorldBridge();
+          if (state.sceneIndex === 4) renderCurrentScene({ keepScroll: true });
+          const modeLabel = state.entropyFloatZoom ? "FLOAT64 +0.00010 ZOOM" : state.activeEntropyKey.toUpperCase();
+          updateTelemetryHud({
+            h: state.entropyFloatZoom ? "Δ = +0.00010" : state.activeEntropyKey === "fog" ? "4.62 bits" : state.activeEntropyKey === "knowledge" ? "0.04 bits" : "1.58496 bits",
+            calib: modeLabel,
+            state: "WALL SCOPE",
+            cls: state.entropyFloatZoom ? "is-spike" : "is-fork",
+          });
+          showMarginNote(t(
+            `OLED Wall Scope morphed to ${modeLabel}.${bonusNote}`,
+            `벽면 160입자 OLED 스코프가 ${modeLabel} 모드로 전환되었습니다.${bonusNote}`
+          ), "ROOM III · WALL SCOPE");
+          break;
+        }
+        case "cabinet":
+          if (isExhibitDUnlocked()) {
+            showMarginNote(t(
+              `Top drawer crimson LED active: Exhibit D (Isaac's 01:30 email: "Footnote 14 is active.") is unsealed in Scene 07.${bonusNote}`,
+              `상단 서랍 붉은 LED 활성화: 증빙 D(아이작의 01:30 이메일 "각주 14번이 작동 중이다")가 장면 07에서 열려 있습니다.${bonusNote}`
+            ), "ROOM III · EVIDENCE VAULT");
+          } else {
+            AUDIO.playErrorTap();
+            showMarginNote(t(
+              `Biometric evidence vault locked on Exhibit D: stamp Erratum #5 (02:51 SSH contradiction) in Scene 07 to unseal.${bonusNote}`,
+              `증빙 D 서랍이 잠겨 있습니다: 장면 07에서 정오표 #5(02:51 SSH 모순)를 날인하면 붉은 등과 함께 해제됩니다.${bonusNote}`
+            ), "ROOM III · VAULT LOCKED");
+          }
+          break;
+        case "seal":
+          if (isDoc4FullUnlocked()) {
+            if (state.sceneIndex < 7) goToScene(7);
+          } else {
+            AUDIO.playErrorTap();
+            showMarginNote(t(
+              `Hydraulic bulkhead sealed (${state.filedPins.length}/4 errata verified). Stamp contradictions across Scenes 03–07 or open Menu -> Skip.${bonusNote}`,
+              `유압 격벽 밀봉됨 (${state.filedPins.length}/4 정오표 확인). 장면 03~07에서 정오표 4건을 날인하면 열립니다.${bonusNote}`
+            ), "BULKHEAD SEALED");
+          }
+          break;
+        case "oracle":
+          updateTelemetryHud({ h: `${oracle.bits} bits`, calib: oracle.hash, state: "ORACLE HASHED", cls: "is-inverted" });
+          showMarginNote(t(
+            `External Entropy Oracle Witness: ${oracle.hash} · ${oracle.bits} bits harvested from ${oracle.propCount} probed room objects & ${state.filedPins.length} filed errata.`,
+            `외부 엔트로피 오라클 증명: ${oracle.hash} · 탐색한 오브젝트 ${oracle.propCount}개와 정오표 ${state.filedPins.length}건에서 총 ${oracle.bits} bits 수확됨.`
+          ), "ROOM IV · ORACLE WITNESS");
+          break;
+        case "sill":
+          updateTelemetryHud({ h: "5.61 b/tok", calib: "6 CEDAR 2B", state: "ZERO TELEMETRY", cls: "is-inverted" });
+          showMarginNote(t(
+            `Six sharpened 2B cedar pencils sorted by length beside two blank notebooks: zero network trace, 5.61 bits/token biological surprisal.${bonusNote}`,
+            `길이순으로 놓인 2B 삼나무 연필 6자루와 백지 노트 2권: 디지털 흔적 0, 모델 기준 5.61 bits/token의 생물학적 예측 불가능성.${bonusNote}`
+          ), "ROOM IV · EAST WING SILL");
+          break;
+        case "sheet10":
+          state.strikeCompleted = true; saveState();
+          window.ERRATA_WORLD?.setStrikeProgress?.(1);
+          if (state.sceneIndex !== 9 && isDoc4FullUnlocked()) goToScene(9);
+          updateTelemetryHud({ h: "H₂(0.51) = 0.9997 b", calib: "INVERSE 0.9999", state: "MAX ENTROPY", cls: "is-inverted" });
+          showMarginNote(t(
+            `Sheet 10 ("I am [not] him."): graphite strike drives OCR to 0.51 — binary Shannon entropy H₂(0.51) = 0.9997 bits.${bonusNote}`,
+            `시트 10 ("I am [not] him."): 두 번째 손의 연필 취소선이 OCR 신뢰도를 0.51로 떨어뜨려 H₂(0.51) = 0.9997 bits를 만듭니다.${bonusNote}`
+          ), "ROOM IV · SHEET 10");
+          break;
+        case "countersign":
+          goToScene(10);
+          break;
+      }
+      if (state.sceneIndex === 8) renderCurrentScene({ keepScroll: true });
+    });
+
+    // Live Scroll-to-Cinema Beat Director + Gentle Scroll-End Scene Advance
+    let scrollRaf = 0;
+    bookScrollEl.addEventListener("scroll", () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        syncScrollCinema({ instant: false });
+      });
+    }, { passive: true });
+
+    bookScrollEl.addEventListener("wheel", (e) => {
+      if (!state.coverDismissed || folioOpen || drawerOpen || colophonModal.open || cardModal.open || !lensPopoverEl.hidden) return;
+      if (e.deltaY > 18 && state.sceneIndex < SCENES.length - 1 && isBookAtBottom(12)) {
+        // Only trigger natural advance after reader has paused at bottom for >= 450ms (prevents accidental skips!)
+        if (reachedBottomAt > 0 && performance.now() - reachedBottomAt >= 450) {
+          scrollEndCharge += e.deltaY;
+          if (scrollEndCharge >= 90) {
+            scrollEndCharge = 0;
+            reachedBottomAt = 0;
+            goToScene(state.sceneIndex + 1);
+          }
+        }
+      } else if (e.deltaY < 0) {
+        scrollEndCharge = 0;
+      }
+    }, { passive: true });
   }
 
   bindAll();
