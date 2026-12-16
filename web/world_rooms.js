@@ -1,13 +1,11 @@
 // @ts-check
 // world_rooms.js — Four-Zone Living Montreal Winter World (2560 x 360)
-// Setting: December 2026, Montreal (-9°C).
-//   Zone I   (0..640):     SLIAS 4F Office — overheated enclosed glass cage, snow outside
-//   Zone II  (640..1280):  Rue Saint-Laurent — WIDE OPEN -9°C exterior (Jean-Talon pears,
-//                          Pharmacie emerald cross, bus depot shelter, SLIAS street kiosk)
-//   Zone III (1280..1920): Résidence Saint-Viateur — warm care corridor, snowy glass
-//                          courtyard, clinical voice scope, Mina Seo & Director Tremblay
-//   Zone IV  (1920..2560): Room 4E sunlit sill opening OUT onto a snowy Montreal duplex
-//                          porch & exterior stairs under pale winter dawn sky (참집)
+// Master-Painter Pixel Renewal (Edward Hopper × Waneella × Norco × The Last Night):
+//   - Full Oklab-mixed palette across warm sodium, emerald neon, cobalt kiosk & dawn sunrise
+//   - 4 deep parallax planes (Sky w/ horizon glow + BG2 Mount Royal & Montreal Skyline +
+//     BG1 Plateau brick triplexes w/ spiral stairs + Play Plane + Near Foreground framing)
+//   - Architectural floor planes (zero wavy mud blobs), high-craft bespoke furniture sprites,
+//     courtyard birch garden, radiator mittens, kitchen kettle silhouette & iron scrollwork
 // 100% procedural xikhar/pixelcore WebGL2 · 100% Windows ANGLE D3D11 FXC-safe.
 
 import {
@@ -16,7 +14,7 @@ import {
   shapeRect, shapeEllipse, shapePoly, shapeOp,
   formFlat, formPlane, formRound, formRelief, formBevel, formRidged,
   patternOf, paintSurface, bakeOcclusion,
-  createSprite, stampSprite, propOutline, propRim, weatherStains, weatherRuns, bandedCylinder,
+  createSprite, stampSprite, propOutline, propRim, bandedCylinder,
   ditherBands, createStepper,
   hash2,
 } from './engine/pixelcore.js';
@@ -61,44 +59,64 @@ export const INTERACTABLES = [
 ];
 
 /* --------------------------------------------------------------------------
-   MONTREAL WINTER PALETTE (Twilight Indigo, Brick, Snow, Sodium Amber, Dawn)
+   MASTER-PAINTER MONTREAL PALETTE (Rich Hue-Shifted Shadows & Warm Highlights)
    -------------------------------------------------------------------------- */
 export const RAMPS = {
-  SKY_NIGHT: rampFrom([0x060b16, 0x0d182b, 0x172944, 0x254064, 0x3b5f86, 0x6288ae], 6),
-  SKY_DAWN:  rampFrom([0x3c526a, 0x668098, 0x94acb8, 0xc4d4de, 0xe6ecef, 0xf7f8f6], 6),
-  WALNUT:    rampFrom([0x140e0b, 0x291c15, 0x463022, 0x6a4934, 0x926a4e, 0xbc9372], 6),
-  BRICK:     rampFrom([0x1f0e0c, 0x3e1c17, 0x642e25, 0x8a4236, 0xb05d4e, 0xd08070], 6),
-  PLASTER:   rampFrom([0x1d2026, 0x333842, 0x505866, 0x767f8c, 0xa2aab6, 0xd0d6de], 6),
-  CONCRETE:  rampFrom([0x0e1218, 0x1a212c, 0x2c3645, 0x455366, 0x67788e, 0x90a2b8], 6),
-  STEEL:     rampFrom([0x0a0e14, 0x151d28, 0x263242, 0x3f5064, 0x647a92, 0x94acc4], 6),
-  SLATE:     rampFrom([0x131a21, 0x232f3a, 0x384856, 0x54697a, 0x7a92a4, 0xa8becd], 6),
-  CREAM:     rampFrom([0x403d36, 0x68645a, 0x949084, 0xc2bdb0, 0xe4e0d5, 0xf7f4ec], 6),
-  PAPER:     rampFrom([0x5c554a, 0x8e8576, 0xc0b7a6, 0xe4ddd0, 0xfbf8f0], 5),
-  SNOW:      rampFrom([0x607286, 0x869cb0, 0xb2c6d8, 0xdbe7f2, 0xf6fafd], 5),
-  BRASS:     rampFrom([0x38220a, 0x724814, 0xb27824, 0xe8b248, 0xffe48c], 5),
-  COBALT:    rampFrom([0x081a30, 0x123a64, 0x1e66a0, 0x44a2e4, 0x96dcff], 5),
-  TEAL:      rampFrom([0x082228, 0x124852, 0x207c88, 0x48bac4, 0x9cf0f4], 5),
-  VERMILION: rampFrom([0x2e0808, 0x681410, 0xaa241a, 0xe64c3a, 0xff9484], 5),
-  OXBLOOD:   rampFrom([0x1b0b0d, 0x3b161a, 0x62242a, 0x8c3a40, 0xb85e64], 5),
-  EMERALD:   rampFrom([0x08211b, 0x144a3c, 0x247c62, 0x44b892, 0x8cf0cc], 5),
-  ORANGE:    rampFrom([0x401a0c, 0x7a3416, 0xb85224, 0xe27a3e, 0xfab078], 5),
-  BOOK_BLUE: rampFrom([0x142032, 0x273f5e, 0x40648c, 0x6a94bc], 4),
-  BOOK_SAGE: rampFrom([0x16241f, 0x2c453c, 0x486b5e, 0x729989], 4),
-  SKIN:      rampFrom([0x361e14, 0x724634, 0xb47c5e, 0xdca888, 0xf6d6ba], 5),
-  COAT:      rampFrom([0x0d111a, 0x1c2534, 0x324056, 0x52647e, 0x7c90aa], 5),
-  TROUSER:   rampFrom([0x0a0d12, 0x171d26, 0x28303e, 0x404c5e], 4),
-  HAIR:      rampFrom([0x0c0a0e, 0x1e181e, 0x382c32, 0x58464c], 4),
-  SCARF:     rampFrom([0x380c0a, 0x781a14, 0xbc3022, 0xec5e4a, 0xffa494], 5),
+  SKY_NIGHT: rampFrom([0x050914, 0x0b1528, 0x142542, 0x223a5e, 0x385880, 0x5d82a8], 6),
+  SKY_GLOW:  rampFrom([0x161d34, 0x282b48, 0x423b58, 0x624d66, 0x866876], 5),
+  SKY_DAWN:  rampFrom([0x3b4e68, 0x647d96, 0x94acb8, 0xc9d2d8, 0xeed8cc, 0xfbf2e8], 6),
+  WALNUT:    rampFrom([0x120b08, 0x281912, 0x472d1f, 0x6d4731, 0x966a4c, 0xc29674], 6),
+  BRICK:     rampFrom([0x1d0c0c, 0x3e1a18, 0x682c24, 0x8e4234, 0xb45e4a, 0xd4836e], 6),
+  PLASTER:   rampFrom([0x1a1e26, 0x303642, 0x4e5766, 0x747e8e, 0xa2acb8, 0xd2d8e0], 6),
+  CONCRETE:  rampFrom([0x0d121a, 0x1a222e, 0x2d3848, 0x48566a, 0x6a7c92, 0x95a8be], 6),
+  STEEL:     rampFrom([0x090d14, 0x141d28, 0x253244, 0x3e5168, 0x647c96, 0x98b2ca], 6),
+  SLATE:     rampFrom([0x121922, 0x222f3c, 0x37495a, 0x546a7e, 0x7c95aa, 0xacc2d4], 6),
+  CREAM:     rampFrom([0x3b3630, 0x645e54, 0x928b7e, 0xc2bab0, 0xe6e0d4, 0xf9f5ec], 6),
+  PAPER:     rampFrom([0x5a5248, 0x8e8474, 0xc2b8a6, 0xe6dfd2, 0xfcf9f2], 5),
+  SNOW:      rampFrom([0x566a82, 0x7e96b0, 0xadc4da, 0xd9e7f4, 0xf7fbff], 5),
+  BRASS:     rampFrom([0x382008, 0x744612, 0xb47622, 0xebb448, 0xffe894], 5),
+  COBALT:    rampFrom([0x071830, 0x103866, 0x1e68a6, 0x46a6ec, 0x9ce2ff], 5),
+  TEAL:      rampFrom([0x072028, 0x104652, 0x1e7c8a, 0x46bec8, 0x9ef4f8], 5),
+  VERMILION: rampFrom([0x2d0708, 0x6a1310, 0xae241a, 0xe84d3a, 0xff9888], 5),
+  OXBLOOD:   rampFrom([0x1b090d, 0x3e151a, 0x66222a, 0x903a40, 0xbc6066], 5),
+  EMERALD:   rampFrom([0x061f1a, 0x10483a, 0x1e7e64, 0x40be96, 0x92f6d2], 5),
+  ORANGE:    rampFrom([0x3e180b, 0x7c3415, 0xbc5222, 0xe67c3e, 0xfcb47c], 5),
+  BOOK_BLUE: rampFrom([0x131f34, 0x263f62, 0x406690, 0x6e98c2], 4),
+  BOOK_SAGE: rampFrom([0x15251f, 0x2a463c, 0x466d5e, 0x749e8c], 4),
+  SKIN:      rampFrom([0x381e14, 0x744634, 0xb67e60, 0xdeaa8a, 0xf8dac0], 5),
+  COAT:      rampFrom([0x0b1019, 0x1b2434, 0x314058, 0x526580, 0x7e94ae], 5),
+  TROUSER:   rampFrom([0x090c12, 0x161c26, 0x283140, 0x424e62], 4),
+  HAIR:      rampFrom([0x0c090e, 0x1e171e, 0x382b32, 0x5a464e], 4),
+  SCARF:     rampFrom([0x3a0a0a, 0x7c1814, 0xc22e20, 0xf05e4a, 0xffa898], 5),
 };
 
 const ALL_RAMPS = Object.values(RAMPS);
 const STEP_TONE = createStepper(ALL_RAMPS);
 
 export function registerArchivePalette() {
-  const fill = [0.11, 0.13, 0.18];
-  const warmLit = mixRamps([RAMPS.WALNUT, RAMPS.BRICK, RAMPS.CREAM], [hexToLinear(0xffbe68)], { fill, steps: 4 });
-  const coolLit = mixRamps([RAMPS.CONCRETE, RAMPS.STEEL, RAMPS.SNOW], [hexToLinear(0x52b8f0)], { fill, steps: 4 });
-  const pal = buildPalette({ ramps: [...ALL_RAMPS, ...warmLit, ...coolLit], grey: 6 });
+  const fill = [0.10, 0.12, 0.17];
+  // Complete mixed ramps for ALL lit surfaces so every lamp pool is silky-smooth with ZERO blotches!
+  const warmLit = mixRamps(
+    [RAMPS.PLASTER, RAMPS.WALNUT, RAMPS.BRICK, RAMPS.CREAM, RAMPS.CONCRETE, RAMPS.SLATE],
+    [hexToLinear(0xffba62)],
+    { fill, steps: 3 }
+  );
+  const coolLit = mixRamps(
+    [RAMPS.PLASTER, RAMPS.CONCRETE, RAMPS.STEEL, RAMPS.SNOW, RAMPS.BRICK],
+    [hexToLinear(0x52b6f4)],
+    { fill, steps: 3 }
+  );
+  const neonLit = mixRamps(
+    [RAMPS.BRICK, RAMPS.CONCRETE, RAMPS.STEEL],
+    [hexToLinear(0x42da9c)],
+    { fill, steps: 3 }
+  );
+  const dawnLit = mixRamps(
+    [RAMPS.CREAM, RAMPS.SNOW, RAMPS.BRICK],
+    [hexToLinear(0xffd2aa)],
+    { fill, steps: 3 }
+  );
+  const pal = buildPalette({ ramps: [...ALL_RAMPS, ...warmLit, ...coolLit, ...neonLit, ...dawnLit], grey: 6 });
   registerPalette('errata', pal);
   return pal;
 }
@@ -113,7 +131,7 @@ export function buildWorldGrid() {
       lines.push('#'.repeat(cols));
     } else if (r <= 3) {
       // Solid roof tiles ONLY over indoor zones (Zone I 0..79, Zone III 160..239, Room 4E 240..284)
-      // so foreground weather snow falls exclusively outdoors in Zone II street & Zone IV porch!
+      // so foreground snow falls strictly outdoors in Zone II street & Zone IV duplex porch!
       let row = '';
       for (let c = 0; c < cols; c++) {
         const indoor = (c < 80) || (c >= 160 && c < 285);
@@ -130,47 +148,53 @@ export function buildWorldGrid() {
 export function createArchiveStack() {
   return layerStack({
     planes: [
-      { name: 'bg1', z: 0.68, parallax: 0.56, haze: 0.24, detail: 0.82 },
-      { name: 'bg2', z: 0.86, parallax: 0.24, haze: 0.52, detail: 0.52 },
+      { name: 'bg1', z: 0.68, parallax: 0.56, haze: 0.22, detail: 0.86 },
+      { name: 'bg2', z: 0.86, parallax: 0.24, haze: 0.48, detail: 0.58 },
     ],
     near: 1,
     sky: true,
-    haze: { color: 0x142238, to: 0.56 },
+    haze: { color: 0x122038, to: 0.52 },
   });
 }
 
 /* --------------------------------------------------------------------------
-   ARCHITECTURAL & MONTREAL NEIGHBORHOOD HELPERS
+   MASTER-PAINTER ARCHITECTURAL & BESPOKE PROP SPRITE HELPERS
    -------------------------------------------------------------------------- */
 function paintBookRow(pb, x0, yTop, shelfW, shelfH, seed, ribbonIdx = -1) {
   let cx = x0;
   let i = 0;
-  const bookRamps = [RAMPS.WALNUT, RAMPS.BOOK_BLUE, RAMPS.BOOK_SAGE, RAMPS.SLATE, RAMPS.PLASTER, RAMPS.OXBLOOD];
+  const bookRamps = [RAMPS.WALNUT, RAMPS.BOOK_BLUE, RAMPS.BOOK_SAGE, RAMPS.SLATE, RAMPS.PLASTER, RAMPS.OXBLOOD, RAMPS.CREAM];
   while (cx < x0 + shelfW - 6) {
-    if (i > 2 && i % 8 === 5 && cx + 22 < x0 + shelfW) {
+    // Occasional horizontal stack of folio journals or brass bookend gap
+    if (i > 1 && i % 9 === 5 && cx + 24 < x0 + shelfW) {
       for (let k = 0; k < 3; k++) {
         const rr = bookRamps[(i + k) % bookRamps.length];
         const sy = yTop + shelfH - 4 - k * 4;
-        paintSurface(pb, shapeRect(cx + k, sy, 20 - k * 2, 4), formBevel(shapeRect(cx + k, sy, 20 - k * 2, 4), { width: 1 }), { ramp: rr, body: 2, occ: 0 }, { z: Z.PROP - 0.002 });
+        paintSurface(pb, shapeRect(cx + k, sy, 21 - k * 2, 4), formBevel(shapeRect(cx + k, sy, 21 - k * 2, 4), { width: 1 }), { ramp: rr, body: 2, occ: 0 }, { z: Z.PROP - 0.002 });
+        paintSurface(pb, shapeRect(cx + k + 2, sy + 1, 16 - k * 2, 1), formFlat(), { ramp: RAMPS.PAPER, body: 3, occ: 0 }, { z: Z.PROP - 0.003 });
       }
-      cx += 23;
+      cx += 25;
       i++;
       continue;
     }
     const bw = 4 + Math.floor(hash2(cx, yTop, seed + i * 7) * 5);
-    const bh = Math.max(12, shelfH - 2 - Math.floor(hash2(cx, yTop + 3, seed + i * 11) * 7));
+    const bh = Math.max(13, shelfH - 2 - Math.floor(hash2(cx, yTop + 3, seed + i * 11) * 8));
     if (cx + bw > x0 + shelfW) break;
     const isRibbonBook = i === ribbonIdx;
     const ramp = isRibbonBook ? RAMPS.VERMILION : bookRamps[Math.floor(hash2(cx, i, seed + 19) * bookRamps.length)];
     const body = isRibbonBook ? 2 : 1 + Math.floor(hash2(i, yTop, seed + 31) * 2);
     const by = yTop + (shelfH - bh);
     paintSurface(pb, shapeRect(cx, by, bw, bh), formRound({ of: 'cylinder', box: [cx, by, bw, bh] }), { ramp, body: Math.min(ramp.length - 2, body), occ: 0 }, { z: Z.PROP });
-    if (bw >= 5 && (isRibbonBook || hash2(cx, i, seed + 71) > 0.56)) {
+    // Gold-stamped spine bands & title label patches
+    if (bw >= 4 && (isRibbonBook || hash2(cx, i, seed + 71) > 0.48)) {
       paintSurface(pb, shapeRect(cx + 1, by + 3, bw - 2, 1), formFlat(), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.004 });
+      if (bh > 18 && hash2(cx, i, seed + 83) > 0.5) {
+        paintSurface(pb, shapeRect(cx + 1, by + bh - 5, bw - 2, 2), formFlat(), { ramp: RAMPS.PAPER, body: 3, occ: 0 }, { z: Z.PROP - 0.004 });
+      }
     }
     if (isRibbonBook) {
-      paintSurface(pb, shapeRect(cx + 1, yTop + shelfH - 1, 2, 22), formFlat(), { ramp: RAMPS.VERMILION, body: 3, emis: 52, occ: 0 }, { z: Z.PROP - 0.014 });
-      paintSurface(pb, shapePoly([[cx + 1, yTop + shelfH + 21], [cx + 3, yTop + shelfH + 21], [cx + 2, yTop + shelfH + 25]]), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 58, occ: 0 }, { z: Z.PROP - 0.014 });
+      paintSurface(pb, shapeRect(cx + 1, yTop + shelfH - 1, 2, 24), formFlat(), { ramp: RAMPS.VERMILION, body: 3, emis: 58, occ: 0 }, { z: Z.PROP - 0.015 });
+      paintSurface(pb, shapePoly([[cx + 1, yTop + shelfH + 23], [cx + 3, yTop + shelfH + 23], [cx + 2, yTop + shelfH + 28]]), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 66, occ: 0 }, { z: Z.PROP - 0.015 });
     }
     cx += bw + 1;
     i++;
@@ -178,157 +202,297 @@ function paintBookRow(pb, x0, yTop, shelfW, shelfH, seed, ribbonIdx = -1) {
 }
 
 function paintCurtainWallWindow(pb, x, y, w, h, frameRamp, mullionsX, transomsY, opts = {}) {
-  const bar = 5;
-  paintSurface(pb, shapeRect(x - 3, y - 3, w + 6, 5), formPlane({ pitch: -40 }), { ramp: frameRamp, body: 2, light: { gloss: 0.45 }, occ: OCC_CAST }, { z: Z.PROP - 0.01 });
+  const bar = 6;
+  // Architectural carved lintel header & outer jamb relief
+  paintSurface(pb, shapeRect(x - 5, y - 5, w + 10, 7), formBevel(shapeRect(x - 5, y - 5, w + 10, 7), { width: 2 }), { ramp: frameRamp, body: 2, light: { gloss: 0.42 }, occ: OCC_CAST }, { z: Z.PROP - 0.012 });
   paintSurface(pb, shapeRect(x, y, w, bar), formBevel(shapeRect(x, y, w, bar), { width: 1 }), { ramp: frameRamp, body: 2, occ: 0 }, { z: Z.PROP });
-  paintSurface(pb, shapeRect(x - 4, y + h - bar, w + 8, bar + 3), formPlane({ pitch: 60 }), { ramp: opts.sillRamp || frameRamp, body: 3, light: { gloss: 0.35 }, occ: 0 }, { z: Z.PROP - 0.01 });
+  // Deep chamfered interior windowsill
+  paintSurface(pb, shapeRect(x - 6, y + h - bar, w + 12, bar + 4), formPlane({ pitch: 62 }), { ramp: opts.sillRamp || frameRamp, body: 3, light: { gloss: 0.35 }, occ: 0 }, { z: Z.PROP - 0.012 });
+  paintSurface(pb, shapeRect(x - 4, y + h + 3, w + 8, 3), formFlat(), { ramp: frameRamp, body: 1, occ: 0 }, { z: Z.PROP });
   paintSurface(pb, shapeRect(x, y, bar, h), formBevel(shapeRect(x, y, bar, h), { width: 1 }), { ramp: frameRamp, body: 2, occ: 0 }, { z: Z.PROP });
   paintSurface(pb, shapeRect(x + w - bar, y, bar, h), formBevel(shapeRect(x + w - bar, y, bar, h), { width: 1 }), { ramp: frameRamp, body: 2, occ: 0 }, { z: Z.PROP });
 
   for (let i = 1; i < mullionsX; i++) {
     const mx = Math.round(x + (w * i) / mullionsX);
-    paintSurface(pb, shapeRect(mx - 2, y + bar, 3, h - bar * 2), formFlat(), { ramp: frameRamp, body: 1, occ: 0 }, { z: Z.PROP });
+    paintSurface(pb, shapeRect(mx - 2, y + bar, 4, h - bar * 2), formBevel(shapeRect(mx - 2, y + bar, 4, h - bar * 2), { width: 1 }), { ramp: frameRamp, body: 2, occ: 0 }, { z: Z.PROP });
   }
   for (let j = 1; j < transomsY; j++) {
     const my = Math.round(y + (h * j) / transomsY);
-    paintSurface(pb, shapeRect(x + bar, my - 1, w - bar * 2, 2), formFlat(), { ramp: frameRamp, body: 1, occ: 0 }, { z: Z.PROP });
+    paintSurface(pb, shapeRect(x + bar, my - 2, w - bar * 2, 3), formBevel(shapeRect(x + bar, my - 2, w - bar * 2, 3), { width: 1 }), { ramp: frameRamp, body: 2, occ: 0 }, { z: Z.PROP });
   }
   if (opts.blindsH) {
+    // Detailed horizontal Venetian blind slats + hanging pull cord & acorn tassel!
     for (let by = y + bar + 2; by < y + bar + opts.blindsH; by += 4) {
-      paintSurface(pb, shapeRect(x + bar, by, w - bar * 2, 2), formPlane({ pitch: 30 }), { ramp: frameRamp, body: 2, occ: 0 }, { z: Z.PROP - 0.008 });
+      paintSurface(pb, shapeRect(x + bar + 1, by, w - bar * 2 - 2, 2), formPlane({ pitch: 35 }), { ramp: RAMPS.PLASTER, body: 3, occ: 0 }, { z: Z.PROP - 0.008 });
     }
+    paintSurface(pb, shapeRect(x + w - bar - 10, y + bar + opts.blindsH, 1, 36), formFlat(), { ramp: RAMPS.CREAM, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
+    paintSurface(pb, shapeRect(x + w - bar - 11, y + bar + opts.blindsH + 36, 3, 4), formFlat(), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
   }
   if (opts.frost) {
+    // Organic snow-frost drifts nestled into the lower glass corner of every pane
     for (let i = 0; i < mullionsX; i++) {
-      const px = Math.round(x + bar + (i * (w - bar * 2)) / mullionsX);
-      const pw = Math.round((w - bar * 2) / mullionsX) - 3;
-      paintSurface(pb, shapeRect(px, y + h - bar - 4, pw, 3), formFlat(), { ramp: RAMPS.SNOW, body: 4, emis: 14, occ: 0 }, { z: Z.PROP + 0.005 });
+      const px = Math.round(x + bar + (i * (w - bar * 2)) / mullionsX) + 1;
+      const pw = Math.round((w - bar * 2) / mullionsX) - 5;
+      paintSurface(pb, shapePoly([[px, y + h - bar], [px, y + h - bar - 7], [px + 10, y + h - bar - 3], [px + pw - 8, y + h - bar - 3], [px + pw, y + h - bar - 6], [px + pw, y + h - bar]]), formFlat(), { ramp: RAMPS.SNOW, body: 4, emis: 16, occ: 0 }, { z: Z.PROP + 0.004 });
     }
   }
 }
 
 function paintZoneThreshold(pb, x, wallRamp, trimRamp, sealed = false) {
-  paintSurface(pb, shapeRect(x - 14, 0, 28, 146), formBevel(shapeRect(x - 14, 0, 28, 146), { width: 3 }), {
+  paintSurface(pb, shapeRect(x - 16, 0, 32, 146), formBevel(shapeRect(x - 16, 0, 32, 146), { width: 3 }), {
     ramp: wallRamp, body: 2, pattern: patternOf('panels', { cell: 24, seed: x }), occ: OCC_CAST,
   }, { z: Z.PROP - 0.02 });
-  paintSurface(pb, shapeRect(x - 18, 140, 36, 10), formPlane({ pitch: -40 }), { ramp: trimRamp, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.03 });
-  paintSurface(pb, shapeRect(x - 12, 148, 24, 2), formFlat(), { ramp: sealed ? RAMPS.VERMILION : RAMPS.BRASS, body: 4, emis: 88, occ: 0 }, { z: Z.PROP - 0.032 });
-  paintSurface(pb, shapeRect(x - 12, 150, 4, FLOOR_Y - 150), formBevel(shapeRect(x - 12, 150, 4, FLOOR_Y - 150), { width: 1 }), { ramp: trimRamp, body: 2, occ: 0 }, { z: Z.PROP });
-  paintSurface(pb, shapeRect(x + 8, 150, 4, FLOOR_Y - 150), formBevel(shapeRect(x + 8, 150, 4, FLOOR_Y - 150), { width: 1 }), { ramp: trimRamp, body: 2, occ: 0 }, { z: Z.PROP });
+  paintSurface(pb, shapeRect(x - 20, 140, 40, 10), formPlane({ pitch: -40 }), { ramp: trimRamp, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.03 });
+  paintSurface(pb, shapeRect(x - 13, 148, 26, 2), formFlat(), { ramp: sealed ? RAMPS.VERMILION : RAMPS.BRASS, body: 4, emis: 92, occ: 0 }, { z: Z.PROP - 0.032 });
+  paintSurface(pb, shapeRect(x - 13, 150, 5, FLOOR_Y - 150), formBevel(shapeRect(x - 13, 150, 5, FLOOR_Y - 150), { width: 1 }), { ramp: trimRamp, body: 2, occ: 0 }, { z: Z.PROP });
+  paintSurface(pb, shapeRect(x + 8, 150, 5, FLOOR_Y - 150), formBevel(shapeRect(x + 8, 150, 5, FLOOR_Y - 150), { width: 1 }), { ramp: trimRamp, body: 2, occ: 0 }, { z: Z.PROP });
   if (sealed) {
-    // Residence Secure-Unit Magnetic Lock Header (Room 4E threshold)
-    paintSurface(pb, shapeRect(x - 18, 118, 36, 18), formBevel(shapeRect(x - 18, 118, 36, 18), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.033 });
-    paintSurface(pb, shapeRect(x - 12, 121, 24, 4), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 26, occ: 0 }, { z: Z.PROP - 0.034 });
+    // Institutional East-Wing Secure-Unit Magnetic Lock Header & Badge Reader
+    paintSurface(pb, shapeRect(x - 20, 114, 40, 22), formBevel(shapeRect(x - 20, 114, 40, 22), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.033 });
+    paintSurface(pb, shapeRect(x - 14, 118, 28, 5), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 26, occ: 0 }, { z: Z.PROP - 0.034 });
+    // Wall-mounted keycard proximity reader to left of jamb
+    paintSurface(pb, shapeRect(x - 24, 212, 8, 14), formBevel(shapeRect(x - 24, 212, 8, 14), { width: 1 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.025 });
+    paintSurface(pb, shapeRect(x - 22, 215, 4, 2), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 120, occ: 0 }, { z: Z.PROP - 0.028 });
   }
 }
 
-function paintStreetLamp(pb, x, topY = 74) {
-  // Tall cast-iron Montreal sodium streetlamp silhouetted against night sky
-  paintSurface(pb, shapeRect(x - 4, FLOOR_Y - 18, 9, 18), formBevel(shapeRect(x - 4, FLOOR_Y - 18, 9, 18), { width: 1 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.008 });
-  paintSurface(pb, shapeRect(x - 2, topY + 8, 4, FLOOR_Y - topY - 26), formRound({ of: 'cylinder', box: [x - 2, topY + 8, 4, FLOOR_Y - topY - 26] }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.006 });
-  // Curved goose-neck bracket arm & amber sodium lantern
-  paintSurface(pb, shapeRect(x - 2, topY + 4, 24, 3), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.008 });
-  paintSurface(pb, shapeRect(x + 14, topY + 7, 14, 5), formBevel(shapeRect(x + 14, topY + 7, 14, 5), { width: 1 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
-  paintSurface(pb, shapeRect(x + 16, topY + 12, 10, 4), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 155, occ: 0 }, { z: Z.PROP - 0.014 });
+function paintOrnateMontrealStreetLamp(pb, x, topY = 62) {
+  // Fluted cast-iron base pedestal + decorative rings + scroll-iron goose-neck arm + hexagonal lantern!
+  paintSurface(pb, shapeRect(x - 6, FLOOR_Y - 10, 13, 10), formBevel(shapeRect(x - 6, FLOOR_Y - 10, 13, 10), { width: 2 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.008 });
+  paintSurface(pb, shapeRect(x - 4, FLOOR_Y - 26, 9, 16), formRound({ of: 'cylinder', box: [x - 4, FLOOR_Y - 26, 9, 16] }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.008 });
+  paintSurface(pb, shapeRect(x - 5, FLOOR_Y - 28, 11, 3), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP - 0.009 });
+  paintSurface(pb, shapeRect(x - 2, topY + 12, 5, FLOOR_Y - topY - 40), formRound({ of: 'cylinder', box: [x - 2, topY + 12, 5, FLOOR_Y - topY - 40] }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.006 });
+  // Mid-pole collar ring & small Montreal street banner bracket
+  paintSurface(pb, shapeRect(x - 4, topY + 56, 9, 3), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP - 0.008 });
+  // Graceful curved wrought-iron arm + filigree scroll strut
+  paintSurface(pb, shapePoly([[x - 1, topY + 14], [x + 6, topY + 4], [x + 25, topY + 4], [x + 25, topY + 8], [x + 8, topY + 8], [x + 2, topY + 16]]), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.009 });
+  paintSurface(pb, shapePoly([[x + 2, topY + 28], [x + 15, topY + 8], [x + 17, topY + 9], [x + 3, topY + 32]]), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.008 });
+  // Snow cap on lantern hood + beveled hood + luminous multi-pane sodium glass!
+  paintSurface(pb, shapeRect(x + 14, topY + 6, 18, 3), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.012 });
+  paintSurface(pb, shapePoly([[x + 13, topY + 12], [x + 18, topY + 8], [x + 28, topY + 8], [x + 33, topY + 12]]), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.011 });
+  paintSurface(pb, shapeRect(x + 16, topY + 12, 14, 9), formRound({ of: 'dome', box: [x + 16, topY + 12, 14, 9] }), { ramp: RAMPS.BRASS, body: 4, emis: 165, occ: 0 }, { z: Z.PROP - 0.014 });
+  paintSurface(pb, shapeRect(x + 20, topY + 21, 6, 2), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.012 });
 }
 
-function buildModernistDeskLampSprite() {
-  const s = createSprite(36, 44, { z: Z.PROP - 0.02 });
-  s.rect(4, 38, 16, 4, RAMPS.STEEL[2]);
-  s.rect(6, 36, 12, 2, RAMPS.STEEL[3]);
-  s.put(12, 37, RAMPS.BRASS[4]);
-  for (let i = 0; i < 24; i++) {
-    s.rect(10 - Math.round(i * 0.12), 36 - i, 2, 2, RAMPS.STEEL[3]);
-    s.put(11 - Math.round(i * 0.12), 36 - i, RAMPS.STEEL[4]);
+function paintWinterTree(pb, tx, baseY, height, z, seed, isBirch = false) {
+  const trunkRamp = isBirch ? RAMPS.PAPER : RAMPS.STEEL;
+  const trunkBody = isBirch ? 3 : 0;
+  const topY = baseY - height;
+  // Tapered organic trunk
+  paintSurface(pb, shapePoly([[tx - 4, baseY], [tx + 5, baseY], [tx + 3, topY + 24], [tx - 1, topY + 24]]), formRound({ of: 'cylinder', box: [tx - 4, topY + 24, 9, height - 24] }), { ramp: trunkRamp, body: trunkBody, occ: 0 }, { z });
+  if (isBirch) {
+    // Iconic horizontal dark papery bark lenticels on Montreal white birch!
+    for (let by = baseY - 14; by > topY + 28; by -= 9) {
+      const side = hash2(tx, by, seed) > 0.5 ? -1 : 1;
+      paintSurface(pb, shapeRect(tx + side, by, 3, 1), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: z - 0.002 });
+    }
   }
-  s.rect(6, 10, 26, 4, RAMPS.STEEL[2]);
-  s.rect(7, 9, 24, 2, RAMPS.STEEL[4]);
-  s.brush({ z: Z.PROP - 0.025, emis: 128 });
-  s.rect(9, 14, 21, 2, RAMPS.BRASS[4]);
-  s.brush({ z: Z.PROP - 0.02, emis: 0 });
+  // Multi-forked primary & secondary limbs with snow nestled along top surfaces!
+  const branches = [
+    [0, 38, -28, 66], [1, 32, 30, 62], [-1, 52, -20, 82], [2, 48, 22, 78],
+    [-14, 52, -32, 74], [16, 48, 34, 70], [0, 66, -12, 94], [1, 64, 15, 90],
+  ];
+  for (const [x0, y0, x1, y1] of branches) {
+    const sy0 = baseY - Math.round(height * (y0 / 100));
+    const sy1 = baseY - Math.round(height * (y1 / 100));
+    const sx0 = tx + x0, sx1 = tx + x1;
+    const thick = Math.abs(x1 - x0) > 22 ? 3 : 2;
+    paintSurface(pb, shapePoly([[sx0, sy0], [sx1, sy1], [sx1, sy1 + thick], [sx0, sy0 + thick + 1]]), formFlat(), { ramp: trunkRamp, body: trunkBody, occ: 0 }, { z: z - 0.001 });
+    // Snow resting on upper side of limb
+    const mx = Math.round((sx0 + sx1) * 0.5);
+    const my = Math.round((sy0 + sy1) * 0.5);
+    paintSurface(pb, shapeRect(Math.min(sx0, sx1) + 4, Math.min(sy0, sy1) + 1, Math.max(8, Math.abs(sx1 - sx0) - 6), 2), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: z - 0.003 });
+    paintSurface(pb, shapeRect(mx - 3, my - 1, 8, 2), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: z - 0.003 });
+  }
+}
+
+/* ---- Bespoke High-Craft Pixel Prop Sprites (Prop Rim + Shadow Outline) ---- */
+function buildBankerDeskLampSprite() {
+  // Classic academic brass & emerald-glass banker's lamp (Edward Hopper centerpiece!)
+  const s = createSprite(38, 44, { z: Z.PROP - 0.022 });
+  // Weighted stepped brass base
+  s.rect(6, 39, 18, 4, RAMPS.BRASS[1]);
+  s.rect(8, 37, 14, 2, RAMPS.BRASS[3]);
+  s.rect(10, 35, 10, 2, RAMPS.BRASS[4]);
+  // Curved brass stem
+  for (let i = 0; i < 23; i++) {
+    const ox = Math.round(Math.sin(i * 0.11) * 2);
+    s.rect(13 - ox, 35 - i, 3, 2, RAMPS.BRASS[2]);
+    s.put(14 - ox, 35 - i, RAMPS.BRASS[4]);
+  }
+  // Iconic curved emerald cased-glass shade + brass end-caps!
+  s.rect(6, 10, 26, 7, RAMPS.EMERALD[2]);
+  s.rect(8, 8, 22, 4, RAMPS.EMERALD[3]);
+  s.rect(10, 9, 18, 2, RAMPS.EMERALD[4]);
+  s.rect(5, 11, 2, 6, RAMPS.BRASS[3]);
+  s.rect(31, 11, 2, 6, RAMPS.BRASS[3]);
+  // Hanging brass pull-chain
+  s.rect(16, 17, 1, 9, RAMPS.BRASS[3]);
+  s.rect(15, 26, 3, 2, RAMPS.BRASS[4]);
+  // Glowing warm tungsten underside
+  s.brush({ z: Z.PROP - 0.026, emis: 145 });
+  s.rect(9, 17, 20, 2, RAMPS.BRASS[4]);
+  s.brush({ z: Z.PROP - 0.022, emis: 0 });
   propOutline(s, 0x090b10, { sides: 'shadow', lightX: 0, lightY: -1 });
   return s;
 }
 
+function buildGooseneckKettleSprite() {
+  // Brushed-steel electric gooseneck kettle + amber boil LED + wooden coaster + 2 mismatched mugs!
+  const s = createSprite(50, 34, { z: Z.PROP - 0.015 });
+  // Heating base + amber power glow
+  s.rect(6, 29, 22, 4, RAMPS.STEEL[1]);
+  s.rect(8, 28, 18, 2, RAMPS.STEEL[3]);
+  s.brush({ z: Z.PROP - 0.018, emis: 138 });
+  s.rect(22, 30, 4, 2, RAMPS.ORANGE[4]);
+  s.brush({ z: Z.PROP - 0.015, emis: 0 });
+  // Tapered brushed-steel cylinder body with bright specular highlight band
+  bandedCylinder(s, 9, 10, 16, 18, RAMPS.STEEL, { vertical: true, body: 3, lightX: -1 });
+  s.rect(11, 8, 12, 3, RAMPS.STEEL[2]);
+  s.rect(15, 6, 4, 3, RAMPS.WALNUT[2]); // walnut lid knob
+  // S-curved gooseneck pour spout on left
+  s.rect(5, 22, 4, 3, RAMPS.STEEL[3]);
+  s.rect(3, 16, 3, 7, RAMPS.STEEL[4]);
+  s.rect(1, 12, 4, 5, RAMPS.STEEL[3]);
+  // Angled dark matte handle on right
+  s.rect(25, 12, 4, 3, RAMPS.COAT[0]);
+  s.rect(27, 14, 3, 11, RAMPS.COAT[1]);
+  s.rect(25, 23, 3, 3, RAMPS.COAT[0]);
+  // MUG 1: Warm ivory porcelain mug (Isaac's)
+  s.rect(32, 22, 8, 10, RAMPS.PAPER[3]);
+  s.rect(33, 22, 3, 9, RAMPS.PAPER[4]);
+  s.rect(39, 24, 2, 5, RAMPS.PAPER[2]);
+  // MUG 2: Chipped blue stoneware mug (Hana's — visible pale chip on rim!)
+  s.rect(42, 23, 7, 9, RAMPS.BOOK_BLUE[2]);
+  s.rect(43, 23, 2, 8, RAMPS.BOOK_BLUE[3]);
+  s.put(44, 23, RAMPS.PAPER[4]); // chipped ceramic rim!
+  propOutline(s, 0x080a10, { sides: 'shadow', lightX: -1, lightY: -1 });
+  return s;
+}
+
 function buildModernistLoungeChairSprite() {
-  const s = createSprite(56, 66, { z: Z.PROP - 0.01 });
-  s.rect(10, 61, 36, 3, RAMPS.STEEL[3]);
-  s.rect(25, 48, 6, 14, RAMPS.STEEL[2]);
-  s.rect(10, 10, 34, 38, RAMPS.WALNUT[2]);
-  s.rect(12, 8, 30, 4, RAMPS.WALNUT[3]);
-  s.rect(13, 13, 28, 24, RAMPS.COAT[2]);
-  for (let ry = 18; ry <= 32; ry += 6) s.rect(14, ry, 26, 2, RAMPS.COAT[0]);
-  s.rect(8, 36, 38, 12, RAMPS.COAT[2]);
-  s.rect(10, 35, 34, 3, RAMPS.COAT[3]);
-  s.rect(5, 28, 6, 16, RAMPS.STEEL[3]);
-  s.rect(43, 28, 6, 16, RAMPS.STEEL[3]);
+  // Sculpted walnut-shell & tufted dark leather Eames-inspired academic lounge chair
+  const s = createSprite(58, 68, { z: Z.PROP - 0.01 });
+  // Chrome 5-star pedestal base
+  s.rect(8, 62, 40, 3, RAMPS.STEEL[3]);
+  s.rect(12, 60, 32, 2, RAMPS.STEEL[4]);
+  s.rect(26, 48, 6, 13, RAMPS.STEEL[2]);
+  s.rect(27, 48, 2, 12, RAMPS.STEEL[4]);
+  // Bentwood walnut shell
+  s.rect(10, 9, 36, 40, RAMPS.WALNUT[2]);
+  s.rect(12, 7, 32, 4, RAMPS.WALNUT[4]);
+  // Tufted charcoal leather backrest cushions with stitched buttons
+  s.rect(13, 12, 30, 26, RAMPS.COAT[1]);
+  s.rect(15, 13, 26, 10, RAMPS.COAT[2]);
+  s.rect(15, 25, 26, 11, RAMPS.COAT[2]);
+  for (const bx of [21, 34]) {
+    s.rect(bx, 17, 2, 2, RAMPS.COAT[0]);
+    s.rect(bx, 29, 2, 2, RAMPS.COAT[0]);
+  }
+  // Plush angled seat cushion & padded leather armrests
+  s.rect(7, 37, 42, 12, RAMPS.COAT[2]);
+  s.rect(9, 36, 38, 3, RAMPS.COAT[3]);
+  s.rect(4, 28, 7, 16, RAMPS.WALNUT[3]);
+  s.rect(5, 27, 5, 4, RAMPS.COAT[3]);
+  s.rect(45, 28, 7, 16, RAMPS.WALNUT[3]);
+  s.rect(46, 27, 5, 4, RAMPS.COAT[3]);
   propOutline(s, 0x090c12, { sides: 'shadow', lightX: -1, lightY: -1 });
   propRim(s, STEP_TONE, { lightX: -1, lightY: -1, steps: 1, shade: 1 });
   return s;
 }
 
 function buildMinimalistCoatStandSprite() {
-  const s = createSprite(38, 126, { z: Z.PROP - 0.015 });
-  s.rect(8, 120, 22, 4, RAMPS.STEEL[2]);
-  bandedCylinder(s, 17, 10, 4, 110, RAMPS.STEEL, { vertical: true, body: 2, lightX: -1 });
-  s.rect(9, 18, 20, 2, RAMPS.STEEL[4]);
-  s.rect(6, 20, 18, 58, RAMPS.COAT[1]);
-  s.rect(8, 19, 14, 54, RAMPS.COAT[2]);
-  s.rect(12, 23, 3, 50, RAMPS.COAT[0]);
-  s.rect(24, 56, 3, 64, RAMPS.STEEL[1]);
-  s.rect(24, 52, 6, 3, RAMPS.STEEL[3]);
+  // Turned walnut & brass Montreal winter coat tree with draped wool coat & wet umbrella
+  const s = createSprite(42, 128, { z: Z.PROP - 0.015 });
+  s.rect(7, 121, 26, 4, RAMPS.WALNUT[1]);
+  s.rect(10, 118, 20, 3, RAMPS.BRASS[2]);
+  bandedCylinder(s, 18, 10, 4, 110, RAMPS.WALNUT, { vertical: true, body: 2, lightX: -1 });
+  // Brass hat hooks at top
+  s.rect(9, 16, 22, 2, RAMPS.BRASS[3]);
+  s.rect(8, 13, 3, 4, RAMPS.BRASS[4]);
+  s.rect(29, 13, 3, 4, RAMPS.BRASS[4]);
+  // Draped charcoal winter overcoat with lapel & folds
+  s.rect(6, 20, 18, 60, RAMPS.COAT[1]);
+  s.rect(8, 19, 14, 56, RAMPS.COAT[2]);
+  s.rect(12, 24, 3, 52, RAMPS.COAT[0]);
+  s.rect(18, 22, 3, 50, RAMPS.COAT[3]);
+  // Wet black umbrella with curved walnut handle resting in brass stand
+  s.rect(26, 56, 4, 64, RAMPS.STEEL[1]);
+  s.rect(27, 56, 1, 62, RAMPS.STEEL[3]);
+  s.rect(26, 51, 7, 4, RAMPS.WALNUT[3]);
+  s.rect(31, 53, 2, 4, RAMPS.WALNUT[2]);
   propOutline(s, 0x080a10, { sides: 'shadow', lightX: -1, lightY: -1 });
   return s;
 }
 
 function buildPlasticChairSprite() {
-  // Iconic burnt-orange molded plastic chair where Isaac slept sixteen nights beside Hana
-  const s = createSprite(48, 72, { z: Z.PROP - 0.01 });
-  s.rect(8, 44, 2, 27, RAMPS.STEEL[4]);
-  s.rect(38, 44, 2, 27, RAMPS.STEEL[3]);
-  s.rect(10, 56, 28, 2, RAMPS.STEEL[2]);
-  s.rect(5, 36, 38, 10, RAMPS.ORANGE[2]);
-  s.rect(7, 35, 34, 4, RAMPS.ORANGE[3]);
-  s.rect(32, 6, 11, 34, RAMPS.ORANGE[2]);
-  s.rect(33, 4, 9, 28, RAMPS.ORANGE[3]);
-  s.rect(35, 8, 3, 24, RAMPS.ORANGE[4]);
+  // Iconic burnt-orange molded fiberglass/plastic chair where Isaac slept 16 nights
+  const s = createSprite(50, 74, { z: Z.PROP - 0.01 });
+  // Chrome tubular legs with slight splay
+  s.rect(8, 44, 2, 28, RAMPS.STEEL[4]);
+  s.rect(40, 44, 2, 28, RAMPS.STEEL[3]);
+  s.rect(10, 56, 30, 2, RAMPS.STEEL[2]);
+  s.rect(7, 70, 4, 2, RAMPS.COAT[0]);
+  s.rect(39, 70, 4, 2, RAMPS.COAT[0]);
+  // Sculpted curved burnt-orange shell
+  s.rect(5, 36, 40, 11, RAMPS.ORANGE[2]);
+  s.rect(7, 35, 36, 4, RAMPS.ORANGE[3]);
+  s.rect(10, 35, 24, 2, RAMPS.ORANGE[4]);
+  s.rect(33, 5, 11, 35, RAMPS.ORANGE[2]);
+  s.rect(34, 4, 9, 28, RAMPS.ORANGE[3]);
+  s.rect(36, 7, 3, 24, RAMPS.ORANGE[4]);
   propOutline(s, 0x1e1410, { sides: 'shadow', lightX: -1, lightY: -1 });
   return s;
 }
 
 /* --------------------------------------------------------------------------
-   BAKE THE 2560 x 360 FOUR-ZONE LIVING MONTREAL WINTER WORLD
+   BAKE THE 2560 x 360 FOUR-ZONE MASTER-PAINTER MONTREAL WINTER WORLD
    -------------------------------------------------------------------------- */
 export function bakeArchiveWorld(grid, stack, seed = 19) {
   setFrame(VIEW_W, VIEW_H);
 
   const stages = [
-    /* ---- STAGE 1: SEAMLESS DEEP MONTREAL DECEMBER NIGHT SKY ---- */
+    /* ---- STAGE 1: LUMINOUS MONTREAL DECEMBER TWILIGHT SKY + LAYERED CLOUDS ---- */
     {
       name: 'sky',
       paint(ctx) {
         const P = ctx.layers.sky;
         const w = P.w, h = P.h;
-        ditherBands(P, 0, 0, w, h, RAMPS.SKY_NIGHT, { seam: 18, kind: 'bayer4' });
-        // Faint winter stars across upper night sky
-        for (let i = 0; i < 34; i++) {
+        // Deep indigo midnight zenith transitioning smoothly to warm rose-slate Montreal city glow
+        ditherBands(P, 0, 0, w, Math.round(h * 0.62), RAMPS.SKY_NIGHT, { seam: 16, kind: 'bayer4' });
+        ditherBands(P, 0, Math.round(h * 0.56), w, h - Math.round(h * 0.56), RAMPS.SKY_GLOW, { seam: 18, kind: 'bayer4' });
+
+        // Delicate winter constellations across upper third
+        for (let i = 0; i < 42; i++) {
           const sx = Math.floor(hash2(i, 5, seed) * w);
-          const sy = 6 + Math.floor(hash2(i, 17, seed) * 96);
-          P.brush({ z: 1.0, occ: 0, emis: i % 3 === 0 ? 58 : 34 });
+          const sy = 5 + Math.floor(hash2(i, 17, seed) * 88);
+          P.brush({ z: 1.0, occ: 0, emis: i % 4 === 0 ? 72 : 38 });
           P.put(sx, sy, RAMPS.SNOW[i % 2 ? 4 : 3]);
+          if (i % 9 === 0 && sx + 1 < w) P.put(sx + 1, sy, RAMPS.SKY_NIGHT[5]);
         }
-        // Subtle stratified winter snow-cloud bands (soft horizontal haze, never harsh ovals)
-        for (let i = 0; i < 6; i++) {
-          const cy = 22 + i * 24;
-          const cx = Math.floor(hash2(i, 29, seed) * (w - 140));
-          const cw = 120 + (i % 3) * 56;
-          paintSurface(P, shapeRect(cx, cy, cw, 5), formFlat(), { ramp: RAMPS.SKY_NIGHT, body: 2, occ: 0 }, { z: 1.0 });
-          paintSurface(P, shapeRect(cx + 18, cy - 3, cw - 36, 3), formFlat(), { ramp: RAMPS.SKY_NIGHT, body: 3, occ: 0 }, { z: 1.0 });
+
+        // Sculpted flat-bottomed stratified winter stratocumulus cloud banks (NO geometric football ovals!)
+        for (let i = 0; i < 7; i++) {
+          const cx = Math.floor(hash2(i, 29, seed) * (w - 180)) + 20;
+          const baseY = 38 + (i % 4) * 24;
+          const cw = 92 + Math.floor(hash2(i, 41, seed) * 96);
+          const puff = (x, y, pw, ph, body, ramp = RAMPS.SKY_NIGHT) => {
+            paintSurface(P, shapeRect(x, y - ph, pw, ph), formFlat(), { ramp, body, occ: 0 }, { z: 1.0 });
+          };
+          // Layered flat-bottomed stepped pixel-art cloud silhouette
+          puff(cx, baseY, cw, 5, 2);
+          puff(cx + 12, baseY - 4, Math.round(cw * 0.72), 5, 2);
+          puff(cx + 24, baseY - 8, Math.round(cw * 0.42), 5, 3);
+          puff(cx + Math.round(cw * 0.56), baseY - 6, Math.round(cw * 0.28), 4, 3);
+          // Faint warm Montreal horizon glow kissing the flat cloud undersides
+          if (baseY > 74) {
+            puff(cx + 8, baseY + 1, Math.round(cw * 0.78), 2, 2, RAMPS.SKY_GLOW);
+          }
         }
       },
     },
 
-    /* ---- STAGE 2: BG2 — MOUNT ROYAL, LIT CROSS & MONTREAL SKYLINE ---- */
+    /* ---- STAGE 2: BG2 — MOUNT ROYAL, ICONIC CROSS & MONTREAL DOWNTOWN SKYLINE ---- */
     {
       name: 'bg2_skyline',
       paint(ctx) {
@@ -337,51 +501,82 @@ export function bakeArchiveWorld(grid, stack, seed = 19) {
         const z = stack.planes[1].z;
         const det = stack.planes[1].detail;
 
-        // Distant Mount Royal silhouette & glowing cross beacon
-        const ridge = shapePoly([
-          [0, h], [0, 184], [w * 0.14, 152], [w * 0.30, 162], [w * 0.45, 128],
-          [w * 0.62, 148], [w * 0.80, 138], [w, 158], [w, h],
+        // Rolling forested Mount Royal ridge (far shoulder + foreground snow-dusted slope!)
+        const farRidge = shapePoly([
+          [0, h], [0, 176], [w * 0.12, 148], [w * 0.28, 156], [w * 0.45, 118],
+          [w * 0.60, 140], [w * 0.78, 130], [w, 152], [w, h],
         ]);
-        paintSurface(P, ridge, formFlat(), { ramp: RAMPS.CONCRETE, body: 1, detail: det, occ: 0 }, { z });
-        const crossX = Math.round(w * 0.45);
-        paintSurface(P, shapeRect(crossX - 1, 108, 2, 22), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 86, occ: 0 }, { z: z - 0.004 });
-        paintSurface(P, shapeRect(crossX - 5, 113, 10, 2), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 86, occ: 0 }, { z: z - 0.004 });
+        paintSurface(P, farRidge, formFlat(), { ramp: RAMPS.CONCRETE, body: 1, detail: det, occ: 0 }, { z });
+        // Snow-dusted wooded crest highlight
+        const nearRidge = shapePoly([
+          [0, h], [0, 198], [w * 0.16, 174], [w * 0.34, 178], [w * 0.47, 142],
+          [w * 0.64, 166], [w * 0.84, 158], [w, 174], [w, h],
+        ]);
+        paintSurface(P, nearRidge, formFlat(), { ramp: RAMPS.STEEL, body: 1, detail: det, occ: 0 }, { z: z - 0.003 });
 
-        // Montreal downtown & Plateau distant roofline silhouettes
-        let bx = 6;
+        // Iconic illuminated steel-lattice Mount Royal Cross at summit!
+        const crossX = Math.round(w * 0.45);
+        paintSurface(P, shapeRect(crossX - 2, 92, 4, 28), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: z - 0.005 });
+        paintSurface(P, shapeRect(crossX - 8, 99, 16, 4), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: z - 0.005 });
+        paintSurface(P, shapeRect(crossX - 1, 93, 2, 26), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 112, occ: 0 }, { z: z - 0.006 });
+        paintSurface(P, shapeRect(crossX - 7, 100, 14, 2), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 112, occ: 0 }, { z: z - 0.006 });
+
+        // St. Joseph's Oratory distant dome silhouette on Mount Royal western shoulder
+        const oraX = Math.round(w * 0.16);
+        paintSurface(P, shapeEllipse(oraX, 146, 11, 13), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: z - 0.006 });
+        paintSurface(P, shapeRect(oraX - 14, 146, 28, 22), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: z - 0.006 });
+        paintSurface(P, shapeRect(oraX - 1, 130, 2, 5), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 68, occ: 0 }, { z: z - 0.007 });
+
+        // Recognizable Montreal Downtown High-Rise Skyline (Place Ville Marie, 1000 de La Gauchetière, stepped towers!)
+        const landmarks = [
+          { x: Math.round(w * 0.25), w: 38, h: 128, spire: 'pvm' },
+          { x: Math.round(w * 0.56), w: 42, h: 138, spire: 'copper' },
+          { x: Math.round(w * 0.74), w: 34, h: 112, spire: 'radio' },
+        ];
+        let bx = 8;
         let idx = 0;
-        while (bx < w - 18) {
-          const bw = 26 + Math.floor(hash2(bx, 3, seed) * 30);
-          const bh = 72 + Math.floor(hash2(bx, 9, seed) * 92);
-          const topY = Math.round(h - 30 - bh);
-          const isNightSide = bx < w * 0.70;
-          paintSurface(P, shapeRect(bx, topY, bw, bh + 30), formPlane({ yaw: idx % 2 ? 10 : -10 }), {
+        while (bx < w - 16) {
+          const lm = landmarks.find((l) => Math.abs(l.x - bx) < 28);
+          const bw = lm ? lm.w : 24 + Math.floor(hash2(bx, 3, seed) * 28);
+          const bh = lm ? lm.h : 66 + Math.floor(hash2(bx, 9, seed) * 86);
+          const topY = Math.round(h - 24 - bh);
+          paintSurface(P, shapeRect(bx, topY, bw, bh + 24), formPlane({ yaw: idx % 2 ? 12 : -12 }), {
             ramp: RAMPS.STEEL, body: 1, pattern: patternOf('panels', { cell: 12, seed: seed + idx }), detail: det, occ: 0,
           }, { z: z - 0.01 });
-          if (idx % 4 === 1) {
+          // Stepped penthouse crown / copper pyramid (1000 de La Gauchetière) / PVM beacon
+          if (lm?.spire === 'copper') {
+            paintSurface(P, shapePoly([[bx + 2, topY], [bx + (bw >> 1), topY - 22], [bx + bw - 2, topY]]), formFlat(), { ramp: RAMPS.BOOK_SAGE, body: 2, occ: 0 }, { z: z - 0.012 });
+            paintSurface(P, shapeRect(bx + (bw >> 1), topY - 32, 2, 12), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: z - 0.012 });
+            paintSurface(P, shapeRect(bx + (bw >> 1) - 1, topY - 34, 3, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 128, occ: 0 }, { z: z - 0.014 });
+          } else if (lm?.spire === 'pvm') {
+            paintSurface(P, shapeRect(bx + 6, topY - 6, bw - 12, 6), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: z - 0.012 });
+            paintSurface(P, shapeRect(bx + (bw >> 1) - 2, topY - 10, 4, 4), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 138, occ: 0 }, { z: z - 0.014 });
+          } else if (idx % 3 === 1) {
             const sx = bx + (bw >> 1);
-            paintSurface(P, shapeRect(sx, topY - 18, 1, 18), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: z - 0.012 });
-            paintSurface(P, shapeRect(sx - 1, topY - 20, 3, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 120, occ: 0 }, { z: z - 0.014 });
+            paintSurface(P, shapeRect(sx, topY - 16, 1, 16), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: z - 0.012 });
+            paintSurface(P, shapeRect(sx - 1, topY - 18, 3, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 118, occ: 0 }, { z: z - 0.014 });
           }
-          if (isNightSide) {
-            for (let wy = topY + 14; wy < h - 60; wy += 12) {
-              const roll = hash2(bx, wy, seed + 19);
-              if (roll > 0.62) {
-                const warm = roll > 0.74;
-                const bandW = Math.max(6, Math.floor((bw - 10) * 0.55));
-                paintSurface(P, shapeRect(bx + 5, wy, bandW, 3), formFlat(), {
-                  ramp: warm ? RAMPS.BRASS : RAMPS.COBALT, body: 3, emis: warm ? 72 : 52, occ: 0,
+          // Warm & cool late-night office window clusters
+          for (let wy = topY + 12; wy < h - 54; wy += 9) {
+            const roll = hash2(bx, wy, seed + 19);
+            if (roll > 0.56) {
+              const warm = roll > 0.68;
+              const offX = 4 + Math.floor(hash2(wy, bx, seed + 5) * Math.max(2, bw - 16));
+              const bandW = Math.min(bw - offX - 3, 6 + Math.floor(hash2(bx, wy, seed + 7) * 12));
+              if (bandW >= 4) {
+                paintSurface(P, shapeRect(bx + offX, wy, bandW, 3), formFlat(), {
+                  ramp: warm ? RAMPS.BRASS : RAMPS.COBALT, body: 3, emis: warm ? 74 : 54, occ: 0,
                 }, { z: z - 0.015 });
               }
             }
           }
-          bx += bw + 8;
+          bx += bw + 6;
           idx++;
         }
       },
     },
 
-    /* ---- STAGE 3: BG1 — MONTREAL BRICK TRIPLEXES, SNOWY BALCONIES & MAPLES ---- */
+    /* ---- STAGE 3: BG1 — PLATEAU MONTREAL BRICK TRIPLEXES, SPIRAL STAIRS & WINTER MAPLES ---- */
     {
       name: 'bg1_midground',
       paint(ctx) {
@@ -390,198 +585,269 @@ export function bakeArchiveWorld(grid, stack, seed = 19) {
         const z = stack.planes[0].z;
         const det = stack.planes[0].detail;
 
-        // Classic Montreal Plateau / Mile End brick triplex row across the city!
-        for (let bx = 8; bx < w; bx += 118) {
-          const bw = 86 + Math.floor(hash2(bx, 12, seed) * 20);
-          const topY = 148 + Math.floor(hash2(bx, 22, seed) * 28);
-          const useBrick = ((bx / 118) | 0) % 2 === 0;
+        // Authentic Montreal Plateau / Mile End brick & greystone triplexes with cornices & exterior stairs!
+        let idx = 0;
+        for (let bx = 4; bx < w; bx += 112) {
+          const bw = 88 + Math.floor(hash2(bx, 12, seed) * 20);
+          const topY = 136 + Math.floor(hash2(bx, 22, seed) * 30);
+          const useBrick = idx % 3 !== 1;
+          const ramp = useBrick ? RAMPS.BRICK : RAMPS.CONCRETE;
           paintSurface(P, shapeRect(bx, topY, bw, h - topY), formFlat(), {
-            ramp: useBrick ? RAMPS.BRICK : RAMPS.CONCRETE, body: 1, pattern: patternOf('panels', { cell: 16, seed: bx }), detail: det, occ: 0,
+            ramp, body: 1, pattern: patternOf('courses', { cell: 12, seed: bx }), detail: det, occ: 0,
           }, { z });
-          // Snow-capped Montreal flat roof cornice
-          paintSurface(P, shapeRect(bx - 3, topY - 4, bw + 6, 5), formPlane({ pitch: 55 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: z - 0.005 });
-          // Glowing residential apartment windows & wrought-iron balconies
-          for (let ly = topY + 18; ly < h - 42; ly += 32) {
-            for (let wx = bx + 10; wx < bx + bw - 18; wx += 24) {
-              const lit = hash2(wx, ly, seed + 31) > 0.38;
-              paintSurface(P, shapeRect(wx, ly, 12, 18), formFlat(), {
-                ramp: lit ? RAMPS.BRASS : RAMPS.STEEL, body: lit ? 3 : 0, emis: lit ? 68 : 0, occ: 0,
-              }, { z: z - 0.006 });
-              paintSurface(P, shapeRect(wx + 5, ly, 2, 18), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.007 });
-            }
-            // Iron balcony rail + snow line
-            paintSurface(P, shapeRect(bx + 6, ly + 17, bw - 12, 3), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.008 });
-            paintSurface(P, shapeRect(bx + 6, ly + 16, bw - 12, 1), formFlat(), { ramp: RAMPS.SNOW, body: 3, occ: 0 }, { z: z - 0.009 });
+          // Ornate overhanging Montreal cornice + dentil molding + snow ledge & icicles
+          paintSurface(P, shapeRect(bx - 4, topY - 5, bw + 8, 7), formBevel(shapeRect(bx - 4, topY - 5, bw + 8, 7), { width: 1 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: z - 0.004 });
+          paintSurface(P, shapeRect(bx - 4, topY - 8, bw + 8, 4), formPlane({ pitch: 55 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: z - 0.006 });
+          for (let dx = bx; dx < bx + bw - 4; dx += 8) {
+            paintSurface(P, shapeRect(dx, topY + 2, 4, 3), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: z - 0.005 });
           }
+
+          // Glowing lived-in residential apartment windows + limestone lintels + iron balconies!
+          for (let ly = topY + 18; ly < h - 44; ly += 36) {
+            for (let wx = bx + 10; wx < bx + bw - 18; wx += 24) {
+              const rWin = hash2(wx, ly, seed + 31);
+              const lit = rWin > 0.34;
+              // Carved limestone lintel & snow-topped sill
+              paintSurface(P, shapeRect(wx - 2, ly - 3, 16, 3), formFlat(), { ramp: RAMPS.PLASTER, body: 2, occ: 0 }, { z: z - 0.006 });
+              paintSurface(P, shapeRect(wx, ly, 12, 20), formFlat(), {
+                ramp: lit ? (rWin > 0.82 ? RAMPS.TEAL : RAMPS.BRASS) : RAMPS.STEEL,
+                body: lit ? 3 : 0, emis: lit ? 72 : 0, occ: 0,
+              }, { z: z - 0.006 });
+              // Drawn curtains or interior pendant glow silhouette inside lit windows!
+              if (lit) {
+                paintSurface(P, shapeRect(wx, ly, 3, 18), formFlat(), { ramp: RAMPS.OXBLOOD, body: 1, occ: 0 }, { z: z - 0.007 });
+                paintSurface(P, shapeRect(wx + 9, ly, 3, 18), formFlat(), { ramp: RAMPS.OXBLOOD, body: 1, occ: 0 }, { z: z - 0.007 });
+              }
+              paintSurface(P, shapeRect(wx + 5, ly, 2, 20), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.008 });
+              paintSurface(P, shapeRect(wx, ly + 9, 12, 2), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.008 });
+            }
+            // Wrought-iron balcony railing + snow strip
+            paintSurface(P, shapeRect(bx + 6, ly + 19, bw - 12, 4), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.009 });
+            paintSurface(P, shapeRect(bx + 6, ly + 18, bw - 12, 2), formFlat(), { ramp: RAMPS.SNOW, body: 3, occ: 0 }, { z: z - 0.01 });
+          }
+
+          // Iconic curved Montreal exterior wrought-iron staircase running down every 2nd triplex!
+          if (idx % 2 === 0) {
+            const stX = bx + bw - 18;
+            for (let sy = topY + 40; sy < h - 22; sy += 10) {
+              const off = Math.round(Math.sin((sy - topY) * 0.07) * 6);
+              paintSurface(P, shapeRect(stX + off, sy, 14, 2), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.011 });
+              paintSurface(P, shapeRect(stX + off + 12, sy - 8, 2, 10), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: z - 0.011 });
+            }
+          }
+          idx++;
         }
-        // Bare winter Montreal maples & courtyard birches dusted with snow
-        for (let tx = 98; tx < w; tx += 144) {
-          paintSurface(P, shapeRect(tx, 146, 5, h - 146), formRound({ of: 'cylinder', box: [tx, 146, 5, h - 146] }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.01 });
-          paintSurface(P, shapePoly([[tx + 2, 182], [tx - 24, 152], [tx - 21, 150], [tx + 3, 178]]), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.01 });
-          paintSurface(P, shapePoly([[tx + 3, 166], [tx + 28, 134], [tx + 30, 137], [tx + 4, 170]]), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: z - 0.01 });
-          paintSurface(P, shapeRect(tx - 22, 150, 12, 2), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: z - 0.011 });
-          paintSurface(P, shapeRect(tx + 14, 136, 14, 2), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: z - 0.011 });
+
+        // Organic multi-forked winter Montreal maples dusted with snow
+        for (let tx = 96; tx < w; tx += 156) {
+          paintWinterTree(P, tx, h - 10, 148 + (tx % 28), z - 0.013, seed + tx, false);
         }
       },
     },
 
-    /* ---- STAGE 4: PLAY PLANE — 4 CONTRASTING MONTREAL ZONES ---- */
+    /* ---- STAGE 4: PLAY PLANE — 4 MASTER-CRAFTED ARCHITECTURAL MONTREAL ZONES ---- */
     {
       name: 'rooms_shell',
       paint(ctx) {
         const P = ctx.layers.surface;
 
         // ================================================================
-        // ZONE I (x = 0..640): SLIAS 4F Office — Enclosed Warm Glass Cage
+        // ZONE I (x = 0..640): SLIAS 4F Office — Edward Hopper Academic Nocturne
         // ================================================================
+        // Coffered ceiling with recessed steel beams & brass linear cove
         paintSurface(P, shapeRect(0, 0, 640, 30), formPlane({ pitch: -50 }), {
           ramp: RAMPS.STEEL, body: 1, pattern: patternOf('panels', { cell: 48, seed: 3 }), occ: 255,
         }, { z: Z.SURFACE });
+        for (const bx of [80, 224, 344, 536]) {
+          paintSurface(P, shapeRect(bx, 0, 10, 32), formBevel(shapeRect(bx, 0, 10, 32), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.01 });
+        }
         const r1WinCut = shapeRect(354, 42, 176, 194);
         const r1Wall = shapeOp(shapeRect(0, 30, 640, FLOOR_Y - 30), r1WinCut, 'sub');
         paintSurface(P, r1Wall, formFlat(), {
-          ramp: RAMPS.PLASTER, body: 2, pattern: patternOf('panels', { cell: 42, seed: 11 }), wear: 0.06, occ: 0,
+          ramp: RAMPS.PLASTER, body: 2, pattern: patternOf('panels', { cell: 48, seed: 11 }), wear: 0.02, occ: 0,
         }, { z: Z.WALL });
+        // Exposed vertical copper radiator pipes along far-left architectural column!
+        paintSurface(P, shapeRect(8, 30, 3, FLOOR_Y - 30), formRound({ of: 'cylinder', box: [8, 30, 3, FLOOR_Y - 30] }), { ramp: RAMPS.BRASS, body: 2, light: { gloss: 0.65 }, occ: 0 }, { z: Z.WALL - 0.016 });
+        paintSurface(P, shapeRect(14, 30, 2, FLOOR_Y - 30), formRound({ of: 'cylinder', box: [14, 30, 2, FLOOR_Y - 30] }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.WALL - 0.015 });
+        // Recessed brass picture rail & warm walnut wainscoting with architectural panels
         paintSurface(P, shapeRect(18, 30, 604, 4), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.WALL - 0.012 });
-        paintSurface(P, shapeRect(24, 34, 310, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 105, occ: 0 }, { z: Z.WALL - 0.015 });
-        paintSurface(P, shapeRect(0, 236, 640, FLOOR_Y - 236), formRidged(formFlat(), { along: 'v', period: 6, profile: 'round', depth: 2 }), {
+        paintSurface(P, shapeRect(24, 34, 310, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 96, occ: 0 }, { z: Z.WALL - 0.015 });
+        paintSurface(P, shapeRect(0, 236, 640, FLOOR_Y - 236), formRidged(formFlat(), { along: 'v', period: 8, profile: 'round', depth: 2 }), {
           ramp: RAMPS.WALNUT, body: 2, occ: 0,
         }, { z: Z.WALL - 0.01 });
-        paintSurface(P, shapeRect(0, 234, 640, 3), formPlane({ pitch: 58 }), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.WALL - 0.012 });
-        paintSurface(P, shapeRect(0, FLOOR_Y, 640, WORLD_H - FLOOR_Y), formRelief({ shape: shapeRect(0, FLOOR_Y, 640, WORLD_H - FLOOR_Y), round: 4, bumps: [[0.02, 16]], seed: 13 }), {
-          ramp: RAMPS.WALNUT, body: 2, pattern: patternOf('boards', { cell: 12, along: 'u', seed: 13 }), light: { gloss: 0.42 }, occ: 255,
+        paintSurface(P, shapeRect(0, 233, 640, 4), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.WALL - 0.013 });
+        paintSurface(P, shapeRect(0, 297, 640, 7), formBevel(shapeRect(0, 297, 640, 7), { width: 1 }), { ramp: RAMPS.WALNUT, body: 1, occ: 0 }, { z: Z.WALL - 0.014 });
+        // CLEAN ARCHITECTURAL HARDWOOD FLOOR (formPlane — ZERO wavy mud blobs!)
+        paintSurface(P, shapeRect(0, FLOOR_Y, 640, WORLD_H - FLOOR_Y), formPlane({ pitch: 66 }), {
+          ramp: RAMPS.WALNUT, body: 2, pattern: patternOf('boards', { cell: 10, along: 'u', seed: 13 }), light: { gloss: 0.44 }, occ: 255,
         }, { z: Z.SURFACE });
-        paintSurface(P, shapeRect(0, FLOOR_Y, 640, 5), formPlane({ pitch: 64 }), {
-          ramp: RAMPS.WALNUT, body: 3, light: { gloss: 0.5, receive: 0.72 }, occ: 255,
+        paintSurface(P, shapeRect(0, FLOOR_Y, 640, 4), formPlane({ pitch: 72 }), {
+          ramp: RAMPS.WALNUT, body: 3, light: { gloss: 0.52, receive: 0.72 }, occ: 255,
         }, { z: Z.SURFACE, ztest: false });
-        paintSurface(P, shapeRect(238, FLOOR_Y + 4, 280, 16), formFlat(), {
-          ramp: RAMPS.SLATE, body: 1, pattern: patternOf('tiles', { cell: 12, seed: 15 }), occ: 0,
+        // Woven academic wool rug beneath desk & tea console with subtle oxblood border
+        paintSurface(P, shapeRect(234, FLOOR_Y + 5, 292, 20), formPlane({ pitch: 68 }), {
+          ramp: RAMPS.OXBLOOD, body: 1, pattern: patternOf('weave', { cell: 6, seed: 15 }), occ: 0,
         }, { z: Z.SURFACE - 0.005 });
+        paintSurface(P, shapeRect(240, FLOOR_Y + 8, 280, 14), formPlane({ pitch: 68 }), {
+          ramp: RAMPS.SLATE, body: 1, pattern: patternOf('weave', { cell: 6, seed: 16 }), occ: 0,
+        }, { z: Z.SURFACE - 0.007 });
         paintCurtainWallWindow(P, 350, 38, 184, 202, RAMPS.STEEL, 3, 2, { blindsH: 22, frost: true });
 
         // ================================================================
-        // ZONE II (x = 640..1280): RUE SAINT-LAURENT — WIDE OPEN -9°C EXTERIOR!!
-        // NO ceiling, NO enclosed back wall! Wide twilight Montreal sky above
-        // storefronts, snowdrifts along the curb, and wet reflective black asphalt!
+        // ZONE II (x = 640..1280): RUE SAINT-LAURENT — OPEN -9°C MONTREAL NIGHT!
+        // Carved granite curbstone, cobblestone gutter, salted snowbanks & mirror asphalt!
         // ================================================================
-        // Salted winter concrete sidewalk curb + wet reflective black street asphalt
-        paintSurface(P, shapeRect(640, FLOOR_Y, 640, 16), formRelief({ shape: shapeRect(640, FLOOR_Y, 640, 16), round: 2, bumps: [[0.016, 12]], seed: 24 }), {
-          ramp: RAMPS.CONCRETE, body: 2, pattern: patternOf('panels', { cell: 32, seed: 24 }), light: { gloss: 0.62, reflect: 0.52 }, occ: 255,
+        paintSurface(P, shapeRect(640, FLOOR_Y, 640, 14), formPlane({ pitch: 66 }), {
+          ramp: RAMPS.CONCRETE, body: 2, pattern: patternOf('panels', { cell: 28, seed: 24 }), light: { gloss: 0.58, reflect: 0.46 }, occ: 255,
         }, { z: Z.SURFACE });
-        paintSurface(P, shapeRect(640, FLOOR_Y + 14, 640, 3), formPlane({ pitch: 58 }), {
-          ramp: RAMPS.SNOW, body: 3, occ: 255,
+        // Carved granite sidewalk curb blocks + salted snow ridge
+        paintSurface(P, shapeRect(640, FLOOR_Y + 13, 640, 4), formBevel(shapeRect(640, FLOOR_Y + 13, 640, 4), { width: 1 }), {
+          ramp: RAMPS.SNOW, body: 3, pattern: patternOf('courses', { cell: 24, seed: 25 }), occ: 255,
         }, { z: Z.SURFACE - 0.004 });
-        // Wet salted Montreal winter road reflecting amber streetlamps & emerald pharmacy cross!
-        paintSurface(P, shapeRect(640, FLOOR_Y + 17, 640, WORLD_H - (FLOOR_Y + 17)), formRelief({ shape: shapeRect(640, FLOOR_Y + 17, 640, WORLD_H - (FLOOR_Y + 17)), round: 3, bumps: [[0.02, 16]], seed: 26 }), {
-          ramp: RAMPS.STEEL, body: 0, pattern: patternOf('panels', { cell: 24, seed: 26 }), light: { gloss: 0.78, reflect: 0.72 }, occ: 255,
+        // Deep dark reflective salted Montreal winter asphalt mirroring neon & sodium lamps!
+        paintSurface(P, shapeRect(640, FLOOR_Y + 17, 640, WORLD_H - (FLOOR_Y + 17)), formPlane({ pitch: 72 }), {
+          ramp: RAMPS.STEEL, body: 0, pattern: patternOf('grain', { cell: 18, seed: 26 }), light: { gloss: 0.84, reflect: 0.78 }, occ: 255,
         }, { z: Z.SURFACE });
-        // Snowbanks piled gently at street edges
-        for (const [sx, sw] of [[650, 44], [818, 36], [976, 38], [1114, 34], [1246, 32]]) {
-          paintSurface(P, shapeEllipse(sx + (sw >> 1), FLOOR_Y, sw >> 1, 7), formRound({ of: 'dome', box: [sx, FLOOR_Y - 7, sw, 14] }), {
-            ramp: RAMPS.SNOW, body: 3, occ: 0,
+        // Crisp salted street crosswalk / tram-track reflections subtly etched in asphalt
+        for (let tx = 656; tx < 1260; tx += 36) {
+          paintSurface(P, shapeRect(tx, FLOOR_Y + 26, 20, 2), formFlat(), { ramp: RAMPS.CONCRETE, body: 2, occ: 0 }, { z: Z.SURFACE - 0.005 });
+        }
+        // Sculpted snowbanks nestled along building bases & curb corners
+        for (const [sx, sw, sh] of [[650, 48, 8], [812, 42, 7], [974, 40, 7], [1110, 38, 7], [1244, 34, 8]]) {
+          paintSurface(P, shapeEllipse(sx + (sw >> 1), FLOOR_Y, sw >> 1, sh), formRound({ of: 'dome', box: [sx, FLOOR_Y - sh, sw, sh * 2] }), {
+            ramp: RAMPS.SNOW, body: 4, occ: 0,
           }, { z: Z.PROP - 0.006 });
         }
 
         // ================================================================
-        // ZONE III (x = 1280..1920): RÉSIDENCE SAINT-VIATEUR
-        // Warm care-residence corridor with a HUGE glass wall onto snowy courtyard!
+        // ZONE III (x = 1280..1920): RÉSIDENCE SAINT-VIATEUR — COURTYARD & CORRIDOR
+        // Warm care-residence corridor overlooking a snow-blanketed birch courtyard!
         // ================================================================
         paintSurface(P, shapeRect(1280, 0, 640, 30), formPlane({ pitch: -50 }), {
           ramp: RAMPS.SLATE, body: 2, pattern: patternOf('panels', { cell: 48, seed: 30 }), occ: 255,
         }, { z: Z.SURFACE });
-        // Wide UNOBSTRUCTED snowy courtyard glass window (x = 1484..1686, y = 42..234)!
+        // Wide UNOBSTRUCTED snowy courtyard window (x = 1484..1686, y = 42..234)!
         const r3CourtyardCut = shapeRect(1484, 42, 202, 192);
         const r3Wall = shapeOp(shapeRect(1280, 30, 640, FLOOR_Y - 30), r3CourtyardCut, 'sub');
         paintSurface(P, r3Wall, formFlat(), {
-          ramp: RAMPS.CREAM, body: 2, pattern: patternOf('panels', { cell: 38, seed: 31 }), wear: 0.08, occ: 0,
+          ramp: RAMPS.CREAM, body: 2, pattern: patternOf('panels', { cell: 44, seed: 31 }), wear: 0.02, occ: 0,
         }, { z: Z.WALL });
-        // Warm oak institutional chair rail & protective lower paneling
+        // SNOWY COURTYARD GARDEN SEEN THROUGH GLASS (z slightly behind wall: white Montreal birch + garden bench!)
+        paintWinterTree(P, 1588, 236, 152, Z.WALL + 0.025, seed + 303, true);
+        // Snow-capped cedar courtyard bench visible outside glass
+        paintSurface(P, shapeRect(1506, 212, 46, 5), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.WALL + 0.02 });
+        paintSurface(P, shapeRect(1506, 209, 46, 3), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.WALL + 0.018 });
+        paintSurface(P, shapeRect(1512, 217, 3, 18), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.WALL + 0.02 });
+        paintSurface(P, shapeRect(1544, 217, 3, 18), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.WALL + 0.02 });
+
+        // Warm honey-oak institutional paneling + continuous polished brass corridor handrail!
         paintSurface(P, shapeRect(1280, 236, 640, FLOOR_Y - 236), formRidged(formFlat(), { along: 'v', period: 10, profile: 'round', depth: 2 }), {
           ramp: RAMPS.WALNUT, body: 2, occ: 0,
         }, { z: Z.WALL - 0.01 });
-        paintSurface(P, shapeRect(1280, 234, 640, 4), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.WALL - 0.012 });
-        // Warm overhead residence corridor linear fixtures
+        paintSurface(P, shapeRect(1280, 233, 640, 4), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.WALL - 0.012 });
+        paintSurface(P, shapeRect(1288, 224, 186, 3), formRound({ of: 'cylinder', box: [1288, 224, 186, 3] }), { ramp: RAMPS.BRASS, body: 3, light: { gloss: 0.72 }, occ: 0 }, { z: Z.WALL - 0.015 });
+        paintSurface(P, shapeRect(1696, 224, 200, 3), formRound({ of: 'cylinder', box: [1696, 224, 200, 3] }), { ramp: RAMPS.BRASS, body: 3, light: { gloss: 0.72 }, occ: 0 }, { z: Z.WALL - 0.015 });
+        // Warm overhead recessed fixtures + glowing frosted wall sconces flanking the courtyard window!
         for (const fx of [1380, 1790]) {
-          paintSurface(P, shapeRect(fx - 42, 34, 84, 4), formBevel(shapeRect(fx - 42, 34, 84, 4), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.005 });
-          paintSurface(P, shapeRect(fx - 38, 38, 76, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 108, occ: 0 }, { z: Z.PROP - 0.01 });
+          paintSurface(P, shapeRect(fx - 44, 32, 88, 5), formBevel(shapeRect(fx - 44, 32, 88, 5), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.005 });
+          paintSurface(P, shapeRect(fx - 38, 37, 76, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 106, occ: 0 }, { z: Z.PROP - 0.01 });
         }
-        // Polished warm institutional linoleum corridor floor
-        paintSurface(P, shapeRect(1280, FLOOR_Y, 640, WORLD_H - FLOOR_Y), formRelief({ shape: shapeRect(1280, FLOOR_Y, 640, WORLD_H - FLOOR_Y), round: 4, bumps: [[0.016, 14]], seed: 33 }), {
-          ramp: RAMPS.PLASTER, body: 2, pattern: patternOf('tiles', { cell: 20, seed: 33 }), light: { gloss: 0.44 }, occ: 255,
+        for (const sx of [1462, 1700]) {
+          paintSurface(P, shapeRect(sx - 4, 148, 8, 18), formRound({ of: 'cylinder', box: [sx - 4, 148, 8, 18] }), { ramp: RAMPS.CREAM, body: 4, emis: 118, occ: 0 }, { z: Z.PROP - 0.012 });
+          paintSurface(P, shapeRect(sx - 5, 165, 10, 3), formFlat(), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.013 });
+        }
+        // CLEAN POLISHED TERRAZZO CORRIDOR FLOOR (formPlane — zero mud blobs!)
+        paintSurface(P, shapeRect(1280, FLOOR_Y, 640, WORLD_H - FLOOR_Y), formPlane({ pitch: 68 }), {
+          ramp: RAMPS.PLASTER, body: 2, pattern: patternOf('tiles', { cell: 18, seed: 33 }), light: { gloss: 0.48 }, occ: 255,
         }, { z: Z.SURFACE });
-        paintSurface(P, shapeRect(1280, FLOOR_Y, 640, 5), formPlane({ pitch: 62 }), {
-          ramp: RAMPS.CREAM, body: 3, light: { gloss: 0.48 }, occ: 255,
+        paintSurface(P, shapeRect(1280, FLOOR_Y, 640, 4), formPlane({ pitch: 72 }), {
+          ramp: RAMPS.CREAM, body: 3, light: { gloss: 0.52 }, occ: 255,
         }, { z: Z.SURFACE, ztest: false });
         paintCurtainWallWindow(P, 1480, 38, 210, 200, RAMPS.WALNUT, 3, 2, { frost: true, sillRamp: RAMPS.CREAM });
 
         // ================================================================
-        // ZONE IV (x = 1920..2560): ROOM 4E SUNLIT CORNER -> OPEN SNOWY DUPLEX PORCH!
-        // Left half (1920..2276): Warm daylight Room 4E (corkboard, radiator, sunlit sill)
-        // Right half (2276..2560): WIDE OPEN MONTREAL DAWN SKY, brick duplex facade,
-        // warm glowing kitchen window with steaming kettle, snowy wooden porch & steps!
+        // ZONE IV (x = 1920..2560): ROOM 4E SUNRISE -> SNOWY MONTREAL DUPLEX PORCH!
         // ================================================================
-        // Ceiling slab ONLY over interior Room 4E (1920..2276)
+        // Interior Room 4E ceiling & sun-washed plaster wall (1920..2276)
         paintSurface(P, shapeRect(1920, 0, 356, 30), formPlane({ pitch: -50 }), {
           ramp: RAMPS.CREAM, body: 2, pattern: patternOf('panels', { cell: 42, seed: 40 }), occ: 255,
         }, { z: Z.SURFACE });
         const r4WinCut = shapeRect(2084, 44, 152, 174);
         const r4Wall = shapeOp(shapeRect(1920, 30, 356, FLOOR_Y - 30), r4WinCut, 'sub');
         paintSurface(P, r4Wall, formFlat(), {
-          ramp: RAMPS.CREAM, body: 3, pattern: patternOf('panels', { cell: 42, seed: 41 }), wear: 0.04, occ: 0,
+          ramp: RAMPS.CREAM, body: 3, pattern: patternOf('panels', { cell: 48, seed: 41 }), wear: 0.02, occ: 0,
         }, { z: Z.WALL });
-        paintSurface(P, shapeRect(1920, 286, 356, 18), formFlat(), { ramp: RAMPS.PLASTER, body: 4, occ: 0 }, { z: Z.WALL - 0.01 });
+        // Classic white crown molding & tall Montreal baseboard
+        paintSurface(P, shapeRect(1920, 30, 356, 5), formPlane({ pitch: -35 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.WALL - 0.01 });
+        paintSurface(P, shapeRect(1920, 286, 356, 18), formBevel(shapeRect(1920, 286, 356, 18), { width: 1 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.WALL - 0.01 });
         paintCurtainWallWindow(P, 2080, 40, 160, 182, RAMPS.WALNUT, 3, 2, { frost: true, sillRamp: RAMPS.CREAM });
-        // Interior pale hardwood floor (1920..2276)
-        paintSurface(P, shapeRect(1920, FLOOR_Y, 356, WORLD_H - FLOOR_Y), formRelief({ shape: shapeRect(1920, FLOOR_Y, 356, WORLD_H - FLOOR_Y), round: 4, bumps: [[0.016, 14]], seed: 43 }), {
-          ramp: RAMPS.WALNUT, body: 3, pattern: patternOf('boards', { cell: 12, along: 'u', seed: 43 }), light: { gloss: 0.34 }, occ: 255,
+        // Clean pale white-oak floorboards in Room 4E
+        paintSurface(P, shapeRect(1920, FLOOR_Y, 356, WORLD_H - FLOOR_Y), formPlane({ pitch: 68 }), {
+          ramp: RAMPS.WALNUT, body: 3, pattern: patternOf('boards', { cell: 11, along: 'u', seed: 43 }), light: { gloss: 0.36 }, occ: 255,
         }, { z: Z.SURFACE });
 
-        // Exterior Montreal Duplex Cutaway Wall & Storm Door Threshold at x = 2276!
+        // Exterior Montreal Duplex Cutaway Brick Wall & Propped Storm Screen Door at x = 2276!
         paintSurface(P, shapeRect(2272, 18, 12, 134), formBevel(shapeRect(2272, 18, 12, 134), { width: 2 }), {
-          ramp: RAMPS.BRICK, body: 2, occ: OCC_CAST,
+          ramp: RAMPS.BRICK, body: 2, pattern: patternOf('courses', { cell: 10, seed: 46 }), occ: OCC_CAST,
         }, { z: Z.PROP - 0.015 });
-        // Wooden porch roof overhang jutting slightly over door (2276..2346) capped with fresh snow!
-        paintSurface(P, shapePoly([[2274, 118], [2348, 130], [2348, 138], [2274, 130]]), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapePoly([[2274, 114], [2348, 126], [2348, 131], [2274, 119]]), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
-        // Glowing yellow porch bulb beneath overhang
-        paintSurface(P, shapeRect(2306, 136, 6, 7), formRound({ of: 'dome', box: [2306, 136, 6, 7] }), { ramp: RAMPS.BRASS, body: 4, emis: 155, occ: 0 }, { z: Z.PROP - 0.018 });
-        // Half-open wooden screen door framing threshold
-        paintSurface(P, shapeRect(2276, 150, 10, FLOOR_Y - 150), formBevel(shapeRect(2276, 150, 10, FLOOR_Y - 150), { width: 1 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
+        // Sloped wooden porch overhang roof capped in fresh snow + delicate icicles!
+        paintSurface(P, shapePoly([[2274, 118], [2348, 130], [2348, 139], [2274, 130]]), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapePoly([[2274, 113], [2350, 126], [2350, 131], [2274, 119]]), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
+        for (const ix of [2294, 2314, 2334, 2344]) {
+          paintSurface(P, shapeRect(ix, 134, 2, 5 + (ix % 4)), formFlat(), { ramp: RAMPS.SNOW, body: 4, emis: 22, occ: 0 }, { z: Z.PROP - 0.015 });
+        }
+        // Glowing brass porch lantern globe beneath overhang
+        paintSurface(P, shapeRect(2305, 135, 8, 9), formRound({ of: 'dome', box: [2305, 135, 8, 9] }), { ramp: RAMPS.BRASS, body: 4, emis: 162, occ: 0 }, { z: Z.PROP - 0.018 });
+        // Propped-open wooden screen door framing the porch exit
+        paintSurface(P, shapeRect(2276, 150, 12, FLOOR_Y - 150), formBevel(shapeRect(2276, 150, 12, FLOOR_Y - 150), { width: 1 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(2279, 158, 6, 72), formFlat(), { ramp: RAMPS.SLATE, body: 2, pattern: patternOf('weave', { cell: 4, seed: 47 }), occ: 0 }, { z: Z.PROP - 0.004 });
 
-        // Snowy Exterior Montreal Brick Duplex Wing (2284..2456, y = 120..304) with OPEN DAWN SKY ABOVE!
-        paintSurface(P, shapeRect(2284, 124, 168, FLOOR_Y - 124), formFlat(), {
-          ramp: RAMPS.BRICK, body: 2, pattern: patternOf('panels', { cell: 18, seed: 47 }), wear: 0.14, occ: 0,
+        // Snowy Exterior Montreal Red-Brick Duplex Wall (2284..2456, y = 122..304) with OPEN DAWN SKY ABOVE!
+        paintSurface(P, shapeRect(2284, 122, 168, FLOOR_Y - 122), formFlat(), {
+          ramp: RAMPS.BRICK, body: 2, pattern: patternOf('courses', { cell: 10, seed: 47 }), wear: 0.10, occ: 0,
         }, { z: Z.WALL });
-        // Thick snow ledge along brick roof cornice (y = 118..126)
-        paintSurface(P, shapeRect(2282, 118, 174, 8), formPlane({ pitch: 55 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.WALL - 0.01 });
-        // WARM GLOWING AMBER KITCHEN WINDOW (x = 2324..2416, y = 148..216) — steaming kettle silhouette inside!
-        paintSurface(P, shapeRect(2320, 144, 100, 76), formBevel(shapeRect(2320, 144, 100, 76), { width: 3 }), { ramp: RAMPS.CREAM, body: 4, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(2326, 150, 88, 64), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 118, occ: 0 }, { z: Z.PROP - 0.005 });
-        paintSurface(P, shapeRect(2326, 150, 88, 22), formFlat(), { ramp: RAMPS.ORANGE, body: 3, emis: 86, occ: 0 }, { z: Z.PROP - 0.006 });
-        // Window wooden sash crossbars + snow on outer sill
-        paintSurface(P, shapeRect(2368, 150, 4, 64), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(2326, 180, 88, 4), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(2318, 217, 104, 5), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.015 });
-        // Dark kettle silhouette on kitchen sill inside warm glowing window!
-        paintSurface(P, shapeRect(2344, 198, 14, 14), formRound({ of: 'cylinder', box: [2344, 198, 14, 14] }), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
-        paintSurface(P, shapePoly([[2344, 208], [2338, 200], [2341, 200], [2344, 205]]), formFlat(), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
-        paintSurface(P, shapeRect(2361, 204, 6, 8), formFlat(), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
+        // Carved grey Montreal limestone roof cornice + thick curved snow drift
+        paintSurface(P, shapeRect(2282, 120, 174, 5), formBevel(shapeRect(2282, 120, 174, 5), { width: 1 }), { ramp: RAMPS.PLASTER, body: 3, occ: 0 }, { z: Z.WALL - 0.008 });
+        paintSurface(P, shapeRect(2282, 114, 174, 7), formPlane({ pitch: 55 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.WALL - 0.01 });
 
-        // Iconic Montreal Exterior Wooden Porch Deck, Iron Balustrade & Snowy Steps (2276..2560)!
-        paintSurface(P, shapeRect(2276, FLOOR_Y, 284, WORLD_H - FLOOR_Y), formRelief({ shape: shapeRect(2276, FLOOR_Y, 284, WORLD_H - FLOOR_Y), round: 4, bumps: [[0.02, 12]], seed: 49 }), {
-          ramp: RAMPS.SNOW, body: 3, pattern: patternOf('boards', { cell: 14, along: 'u', seed: 49 }), light: { gloss: 0.32 }, occ: 255,
+        // WARM GLOWING AMBER KITCHEN WINDOW (x = 2320..2420, y = 144..220) — limestone lintel, curtains & steaming kettle silhouette!
+        paintSurface(P, shapeRect(2316, 138, 108, 7), formBevel(shapeRect(2316, 138, 108, 7), { width: 1 }), { ramp: RAMPS.PLASTER, body: 3, occ: 0 }, { z: Z.PROP - 0.002 });
+        paintSurface(P, shapeRect(2320, 145, 100, 75), formBevel(shapeRect(2320, 145, 100, 75), { width: 3 }), { ramp: RAMPS.CREAM, body: 4, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(2326, 151, 88, 63), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 122, occ: 0 }, { z: Z.PROP - 0.005 });
+        paintSurface(P, shapeRect(2326, 151, 88, 22), formFlat(), { ramp: RAMPS.ORANGE, body: 3, emis: 86, occ: 0 }, { z: Z.PROP - 0.006 });
+        // Warm drawn kitchen curtain edges inside glass
+        paintSurface(P, shapePoly([[2326, 151], [2342, 151], [2334, 214], [2326, 214]]), formFlat(), { ramp: RAMPS.OXBLOOD, body: 2, emis: 22, occ: 0 }, { z: Z.PROP - 0.008 });
+        paintSurface(P, shapePoly([[2398, 151], [2414, 151], [2414, 214], [2406, 214]]), formFlat(), { ramp: RAMPS.OXBLOOD, body: 2, emis: 22, occ: 0 }, { z: Z.PROP - 0.008 });
+        // Crisp wooden window mullions + snow ledge on outer sill
+        paintSurface(P, shapeRect(2368, 151, 4, 63), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(2326, 181, 88, 4), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(2316, 218, 108, 6), formPlane({ pitch: 58 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.015 });
+        // Unmistakable steaming gooseneck kettle + TWO mugs silhouetted inside the glowing kitchen window!
+        paintSurface(P, shapeRect(2344, 198, 14, 15), formRound({ of: 'cylinder', box: [2344, 198, 14, 15] }), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
+        paintSurface(P, shapePoly([[2344, 209], [2337, 200], [2340, 200], [2344, 205]]), formFlat(), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
+        paintSurface(P, shapeRect(2360, 204, 6, 9), formFlat(), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
+        paintSurface(P, shapeRect(2376, 205, 6, 8), formFlat(), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP - 0.009 });
+
+        // Snowy Wooden Montreal Duplex Porch Deck + Ornate Wrought-Iron Scrollwork Balustrade!
+        paintSurface(P, shapeRect(2276, FLOOR_Y, 284, WORLD_H - FLOOR_Y), formPlane({ pitch: 66 }), {
+          ramp: RAMPS.SNOW, body: 3, pattern: patternOf('boards', { cell: 12, along: 'u', seed: 49 }), light: { gloss: 0.34 }, occ: 255,
         }, { z: Z.SURFACE });
-        paintSurface(P, shapeRect(2276, FLOOR_Y, 284, 5), formPlane({ pitch: 64 }), {
+        paintSurface(P, shapeRect(2276, FLOOR_Y, 284, 5), formPlane({ pitch: 72 }), {
           ramp: RAMPS.SNOW, body: 4, occ: 255,
         }, { z: Z.SURFACE, ztest: false });
-        // Wrought-iron Montreal porch balustrade running along far edge (x = 2448..2554)
-        paintSurface(P, shapeRect(2448, 260, 108, 4), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.004 });
-        paintSurface(P, shapeRect(2448, 258, 108, 2), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.005 });
+        // Ornate wrought-iron porch balustrade with scrollwork loops & snow-capped rail (x = 2448..2556)
+        paintSurface(P, shapeRect(2448, 258, 108, 4), formBevel(shapeRect(2448, 258, 108, 4), { width: 1 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.004 });
+        paintSurface(P, shapeRect(2448, 256, 108, 2), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.005 });
+        paintSurface(P, shapeRect(2448, 296, 108, 4), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.004 });
         for (let rx = 2452; rx <= 2552; rx += 10) {
-          paintSurface(P, shapeRect(rx, 264, 2, 40), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.004 });
+          paintSurface(P, shapeRect(rx, 262, 2, 36), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.004 });
+          if (rx % 20 === 12) {
+            // Classic Montreal wrought-iron S-scroll ornament between pickets
+            paintSurface(P, shapeEllipse(rx + 5, 274, 3, 4), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.004 });
+          }
         }
 
-        // Architectural thresholds ONLY between indoor/outdoor transitions (clean, never blocking streets!)
+        // Architectural Zone Thresholds
         paintZoneThreshold(P, 638, RAMPS.CONCRETE, RAMPS.STEEL, false);
         paintZoneThreshold(P, 1280, RAMPS.BRICK, RAMPS.WALNUT, false);
         paintZoneThreshold(P, 1920, RAMPS.STEEL, RAMPS.STEEL, true);
@@ -595,199 +861,245 @@ export function bakeArchiveWorld(grid, stack, seed = 19) {
         const P = ctx.layers.surface;
 
         // ================================================================
-        // ZONE I PROPS (SLIAS 4F Office — The Kettle, The Doorway, The Drawer)
+        // ZONE I PROPS (SLIAS 4F Office — The Doorway, The Kettle, The Drawer)
         // ================================================================
-        // 0) Open Office Doorway on far left (x = 20..68, y = 138..304) with warm hallway light
+        // 0) Open Office Doorway with warm frosted transom glass & brass kickplate!
+        paintSurface(P, shapeRect(18, 118, 52, 20), formBevel(shapeRect(18, 118, 52, 20), { width: 2 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP + 0.02 });
+        paintSurface(P, shapeRect(23, 122, 42, 12), formFlat(), { ramp: RAMPS.BRASS, body: 3, emis: 72, occ: 0 }, { z: Z.PROP + 0.015 });
         paintSurface(P, shapeRect(20, 138, 48, 166), formBevel(shapeRect(20, 138, 48, 166), { width: 3 }), { ramp: RAMPS.WALNUT, body: 1, occ: 0 }, { z: Z.PROP + 0.02 });
-        paintSurface(P, shapeRect(25, 144, 38, 160), formFlat(), { ramp: RAMPS.BRASS, body: 2, emis: 46, occ: 0 }, { z: Z.PROP + 0.015 });
+        paintSurface(P, shapeRect(25, 144, 38, 160), formFlat(), { ramp: RAMPS.BRASS, body: 2, emis: 48, occ: 0 }, { z: Z.PROP + 0.015 });
         paintSurface(P, shapeRect(56, 224, 5, 3), formFlat(), { ramp: RAMPS.BRASS, body: 4, occ: 0 }, { z: Z.PROP - 0.005 });
 
-        // 1) Suspended Pendant above desk
+        // 1) Suspended Linear Brass Pendant above desk
         paintSurface(P, shapeRect(298, 30, 1, 42), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(378, 30, 1, 42), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(290, 72, 96, 5), formBevel(shapeRect(290, 72, 96, 5), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(294, 77, 88, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 124, occ: 0 }, { z: Z.PROP - 0.015 });
+        paintSurface(P, shapeRect(294, 77, 88, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 122, occ: 0 }, { z: Z.PROP - 0.015 });
 
-        // 2) Walnut Archive Shelving (x = 82..216, y = 48..304)
-        paintSurface(P, shapeRect(82, 48, 134, 256), formBevel(shapeRect(82, 48, 134, 256), { width: 3 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP + 0.02 });
+        // 2) Floor-to-Ceiling Walnut Library Archive + Sliding Brass Ladder Rail!
+        paintSurface(P, shapeRect(82, 46, 134, 258), formBevel(shapeRect(82, 46, 134, 258), { width: 3 }), { ramp: RAMPS.WALNUT, body: 1, occ: 0 }, { z: Z.PROP + 0.02 });
+        paintSurface(P, shapeRect(79, 43, 140, 5), formPlane({ pitch: -40 }), { ramp: RAMPS.WALNUT, body: 3, occ: OCC_CAST }, { z: Z.PROP - 0.004 });
+        // Brass rolling ladder bar across upper third
+        paintSurface(P, shapeRect(80, 94, 138, 2), formRound({ of: 'cylinder', box: [80, 94, 138, 2] }), { ramp: RAMPS.BRASS, body: 4, light: { gloss: 0.8 }, occ: 0 }, { z: Z.PROP - 0.012 });
         const shelfYs = [58, 98, 138, 178, 218, 258];
         shelfYs.forEach((sy, idx) => {
           paintSurface(P, shapeRect(88, sy, 122, 34), formFlat(), { ramp: RAMPS.WALNUT, body: 0, occ: 0 }, { z: Z.PROP + 0.015 });
-          paintSurface(P, shapeRect(90, sy, 118, 1), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 70, occ: 0 }, { z: Z.PROP + 0.01 });
+          paintSurface(P, shapeRect(90, sy, 118, 1), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 58, occ: 0 }, { z: Z.PROP + 0.01 });
           paintBookRow(P, 91, sy + 2, 116, 32, 200 + idx * 17, idx === 2 ? 9 : -1);
           paintSurface(P, shapeRect(86, sy + 34, 126, 4), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
         });
 
-        // 3) Framed Statistical Distribution Chart on Wall (x = 228..336, y = 86..154)
+        // 3) Framed Normal-Distribution Statistical Chart with subtle grid & 0.0001 tail!
         paintSurface(P, shapeRect(228, 86, 108, 68), formBevel(shapeRect(228, 86, 108, 68), { width: 2 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(232, 90, 100, 60), formFlat(), { ramp: RAMPS.SLATE, body: 1, emis: 16, occ: 0 }, { z: Z.PROP - 0.005 });
-        for (let cx = 0; cx < 48; cx++) {
-          const tt = (cx - 24) / 11;
-          const cy = Math.round(136 - Math.exp(-tt * tt * 0.5) * 30);
-          P.brush({ z: Z.PROP - 0.01, occ: 0, emis: 92 });
-          P.put(242 + cx, cy, cx > 38 ? RAMPS.VERMILION[4] : RAMPS.TEAL[4]);
+        paintSurface(P, shapeRect(232, 90, 100, 60), formFlat(), { ramp: RAMPS.SLATE, body: 0, emis: 12, occ: 0 }, { z: Z.PROP - 0.005 });
+        for (let gx = 246; gx <= 318; gx += 18) {
+          paintSurface(P, shapeRect(gx, 96, 1, 44), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.007 });
         }
-        paintSurface(P, shapeRect(240, 138, 54, 1), formFlat(), { ramp: RAMPS.TEAL, body: 3, emis: 55, occ: 0 }, { z: Z.PROP - 0.009 });
+        for (let cx = 0; cx < 56; cx++) {
+          const tt = (cx - 28) / 12;
+          const cy = Math.round(138 - Math.exp(-tt * tt * 0.5) * 34);
+          P.brush({ z: Z.PROP - 0.01, occ: 0, emis: 92 });
+          P.put(242 + cx, cy, cx > 44 ? RAMPS.VERMILION[4] : RAMPS.TEAL[4]);
+          P.put(242 + cx, cy + 1, cx > 44 ? RAMPS.VERMILION[3] : RAMPS.TEAL[3]);
+        }
+        paintSurface(P, shapeRect(238, 140, 88, 1), formFlat(), { ramp: RAMPS.TEAL, body: 3, emis: 52, occ: 0 }, { z: Z.PROP - 0.009 });
 
-        // 4) Tea Console + Electric Kettle + TWO Ceramic Mugs (x = 242..294, y = 262..304)
-        paintSurface(P, shapeRect(242, 262, 52, 5), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(246, 267, 3, 37), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(287, 267, 3, 37), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(253, 259, 20, 3), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.008 });
-        paintSurface(P, shapeRect(267, 260, 4, 1), formFlat(), { ramp: RAMPS.ORANGE, body: 4, emis: 120, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(256, 241, 15, 18), formRound({ of: 'cylinder', box: [256, 241, 15, 18] }), { ramp: RAMPS.STEEL, body: 4, light: { gloss: 0.78 }, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapePoly([[256, 253], [249, 243], [252, 243], [256, 249]]), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(271, 244, 4, 11), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
-        // Two mismatched mugs beside the kettle (Isaac's + Hana's!)
-        paintSurface(P, shapeRect(277, 254, 7, 8), formRound({ of: 'cylinder', box: [277, 254, 7, 8] }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(286, 255, 6, 7), formRound({ of: 'cylinder', box: [286, 255, 6, 7] }), { ramp: RAMPS.BOOK_BLUE, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
+        // 4) Walnut Tea Console + Bespoke Sculpted Gooseneck Kettle + Two Mismatched Mugs + Barley Tea Tin!
+        paintSurface(P, shapeRect(240, 262, 56, 5), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(244, 286, 48, 3), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(244, 267, 3, 37), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(289, 267, 3, 37), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        // Korean barley tea canister resting on lower shelf
+        paintSurface(P, shapeRect(256, 275, 11, 11), formRound({ of: 'cylinder', box: [256, 275, 11, 11] }), { ramp: RAMPS.BOOK_SAGE, body: 3, occ: 0 }, { z: Z.PROP - 0.006 });
+        stampSprite(ctx, buildGooseneckKettleSprite(), { x: 268, y: 264, layer: 'surface', z: Z.PROP - 0.015 });
 
-        // 5) Walnut Desk, Obituary Draft & Ajar Upper Drawer (참집 stack)
+        // 5) Walnut Partner's Desk, Green Banker's Lamp, Obituary Draft & Ajar Upper Drawer (참집 stack)
         paintSurface(P, shapeRect(302, 252, 154, 6), formPlane({ pitch: 60 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
         paintSurface(P, shapeRect(344, 251, 66, 3), formFlat(), { ramp: RAMPS.SLATE, body: 1, occ: 0 }, { z: Z.PROP - 0.014 });
         paintSurface(P, shapeRect(308, 258, 6, 46), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(408, 258, 42, 46), formBevel(shapeRect(408, 258, 42, 46), { width: 2 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(412, 263, 34, 14), formBevel(shapeRect(412, 263, 34, 14), { width: 2 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.014 });
-        paintSurface(P, shapeRect(416, 259, 18, 5), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 20, occ: 0 }, { z: Z.PROP - 0.018 });
-        paintSurface(P, shapeRect(424, 259, 2, 5), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.02 });
+        // Ajar upper drawer with brass pull & protruding rubber-banded rag cards (참집!)
+        paintSurface(P, shapeRect(411, 263, 36, 14), formBevel(shapeRect(411, 263, 36, 14), { width: 2 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.014 });
+        paintSurface(P, shapeRect(425, 269, 8, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, occ: 0 }, { z: Z.PROP - 0.016 });
+        paintSurface(P, shapeRect(415, 258, 20, 6), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 22, occ: 0 }, { z: Z.PROP - 0.018 });
+        paintSurface(P, shapeRect(424, 258, 2, 6), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.02 });
+        // Obituary manuscript + red fountain pen
         paintSurface(P, shapeRect(352, 246, 48, 6), formPlane({ pitch: 60 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.018 });
         paintSurface(P, shapeRect(386, 248, 6, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 3, emis: 24, occ: 0 }, { z: Z.PROP - 0.022 });
-        stampSprite(ctx, buildModernistDeskLampSprite(), { x: 320, y: 254, layer: 'surface', z: Z.PROP - 0.02 });
+        stampSprite(ctx, buildBankerDeskLampSprite(), { x: 322, y: 254, layer: 'surface', z: Z.PROP - 0.022 });
         stampSprite(ctx, buildModernistLoungeChairSprite(), { x: 488, y: FLOOR_Y + 2, layer: 'surface', z: Z.PROP - 0.01 });
         stampSprite(ctx, buildMinimalistCoatStandSprite(), { x: 544, y: FLOOR_Y + 2, layer: 'surface', z: Z.PROP - 0.012 });
 
-        // 6) Zurich Symposium Programme Vitrine (x = 562..608, y = 104..172)
+        // 6) Zurich Symposium Glass Vitrine (x = 562..608, y = 104..172)
         paintSurface(P, shapeRect(562, 104, 46, 68), formBevel(shapeRect(562, 104, 46, 68), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(566, 108, 38, 60), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 16, occ: 0 }, { z: Z.PROP - 0.005 });
-        paintSurface(P, shapeRect(571, 116, 28, 4), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(571, 126, 24, 2), formFlat(), { ramp: RAMPS.SLATE, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(571, 134, 18, 2), formFlat(), { ramp: RAMPS.SLATE, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(571, 152, 16, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 2, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(571, 115, 28, 5), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(571, 125, 24, 2), formFlat(), { ramp: RAMPS.SLATE, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(571, 132, 18, 2), formFlat(), { ramp: RAMPS.SLATE, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(571, 140, 22, 2), formFlat(), { ramp: RAMPS.SLATE, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(571, 153, 18, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 2, occ: 0 }, { z: Z.PROP - 0.01 });
 
         // ================================================================
-        // ZONE II LANDMARKS — OPEN -9°C MONTREAL WINTER STREET (x = 640..1280)
+        // ZONE II LANDMARKS — MASTER-PAINTER RUE SAINT-LAURENT (−9°C)
         // ================================================================
-        // Streetlamps towering into open twilight sky
-        paintStreetLamp(P, 672, 66);
-        paintStreetLamp(P, 996, 66);
+        paintOrnateMontrealStreetLamp(P, 670, 58);
+        paintOrnateMontrealStreetLamp(P, 996, 58);
 
-        // 1) JEAN-TALON MARKET WINTER FRUIT STALL (x = 682..804, y = 174..304)
-        // Timber awning poles
-        paintSurface(P, shapeRect(688, 198, 4, 106), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(794, 198, 4, 106), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
-        // Striped oxblood & cream canvas market awning topped with snow!
+        // 1) JEAN-TALON WINTER FRUIT STALL (x = 682..804)
+        paintSurface(P, shapeRect(686, 198, 5, 106), formBevel(shapeRect(686, 198, 5, 106), { width: 1 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(794, 198, 5, 106), formBevel(shapeRect(794, 198, 5, 106), { width: 1 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
+        // Pitched striped oxblood & cream canvas awning with scalloped valance, snowdrift & icicles!
         for (let i = 0; i < 8; i++) {
-          paintSurface(P, shapeRect(682 + i * 15, 178, 15, 22), formPlane({ pitch: 38 }), {
-            ramp: i % 2 ? RAMPS.OXBLOOD : RAMPS.CREAM, body: 3, occ: OCC_CAST,
+          const ax = 682 + i * 15;
+          paintSurface(P, shapeRect(ax, 176, 15, 22), formPlane({ pitch: 38 }), {
+            ramp: i % 2 ? RAMPS.OXBLOOD : RAMPS.CREAM, body: 3, pattern: patternOf('weave', { cell: 6, seed: 200 + i }), occ: OCC_CAST,
           }, { z: Z.PROP - 0.01 });
+          paintSurface(P, shapeEllipse(ax + 7, 198, 7, 4), formFlat(), { ramp: i % 2 ? RAMPS.OXBLOOD : RAMPS.CREAM, body: 2, occ: 0 }, { z: Z.PROP - 0.011 });
         }
-        paintSurface(P, shapeRect(682, 173, 120, 6), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
-        // Warm hanging market bulb under awning
-        paintSurface(P, shapeRect(741, 200, 2, 12), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(739, 212, 6, 6), formRound({ of: 'dome', box: [739, 212, 6, 6] }), { ramp: RAMPS.BRASS, body: 4, emis: 155, occ: 0 }, { z: Z.PROP - 0.014 });
-        // Wooden trestle counter + crates of Rougemont Bartlett pears + split brown paper bag!
+        paintSurface(P, shapeRect(681, 170, 122, 7), formPlane({ pitch: 52 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
+        // Warm glowing Edison café string bulbs under market eaves!
+        for (const bx of [702, 722, 742, 762, 782]) {
+          paintSurface(P, shapeRect(bx, 202, 3, 4), formRound({ of: 'dome', box: [bx, 202, 3, 4] }), { ramp: RAMPS.BRASS, body: 4, emis: 158, occ: 0 }, { z: Z.PROP - 0.015 });
+        }
+        // Hanging vintage brass produce scale
+        paintSurface(P, shapeRect(776, 202, 1, 18), formFlat(), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(770, 220, 13, 3), formFlat(), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.013 });
+        // Weathered timber counter + overflowing slatted crates of Rougemont Bartlett pears & apples!
         paintSurface(P, shapeRect(692, 258, 102, 46), formBevel(shapeRect(692, 258, 102, 46), { width: 2 }), {
-          ramp: RAMPS.WALNUT, body: 2, pattern: patternOf('boards', { cell: 10, along: 'u', seed: 202 }), occ: 0,
+          ramp: RAMPS.WALNUT, body: 2, pattern: patternOf('boards', { cell: 9, along: 'u', seed: 202 }), occ: 0,
         }, { z: Z.PROP });
-        for (let k = 0; k < 8; k++) {
-          paintSurface(P, shapeEllipse(704 + k * 9, 253, 4, 5), formRound({ of: 'dome', box: [700 + k * 9, 248, 8, 10] }), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(690, 255, 106, 5), formPlane({ pitch: 60 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.008 });
+        // Tilted pear crates brimming with golden pears + crimson apples
+        for (let k = 0; k < 6; k++) {
+          paintSurface(P, shapeEllipse(702 + k * 8, 251, 4, 5), formRound({ of: 'dome', box: [698 + k * 8, 246, 8, 10] }), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.012 });
         }
-        // Small wooden sign + damp paper bag
-        paintSurface(P, shapeRect(778, 242, 14, 16), formFlat(), { ramp: RAMPS.WALNUT, body: 4, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(710, 232, 34, 14), formBevel(shapeRect(710, 232, 34, 14), { width: 1 }), { ramp: RAMPS.SLATE, body: 0, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(714, 237, 26, 2), formFlat(), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
+        for (let k = 0; k < 4; k++) {
+          paintSurface(P, shapeEllipse(754 + k * 7, 252, 4, 4), formRound({ of: 'dome', box: [750 + k * 7, 248, 8, 8] }), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.012 });
+        }
+        // Split wet brown paper bag + slate chalkboard price sign
+        paintSurface(P, shapeRect(780, 240, 13, 16), formBevel(shapeRect(780, 240, 13, 16), { width: 1 }), { ramp: RAMPS.WALNUT, body: 4, occ: 0 }, { z: Z.PROP - 0.013 });
+        paintSurface(P, shapeRect(706, 226, 38, 16), formBevel(shapeRect(706, 226, 38, 16), { width: 1 }), { ramp: RAMPS.SLATE, body: 0, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(710, 231, 28, 2), formFlat(), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
+        paintSurface(P, shapeRect(710, 236, 20, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
 
-        // 2) PHARMACIE SAINT-LAURENT STOREFRONT (x = 846..968, y = 122..304)
-        // Warm Montreal red-brick facade stopping at y=122 so wide twilight sky opens above!
-        paintSurface(P, shapeRect(846, 122, 122, 182), formBevel(shapeRect(846, 122, 122, 182), { width: 2 }), {
-          ramp: RAMPS.BRICK, body: 2, pattern: patternOf('panels', { cell: 16, seed: 215 }), occ: 0,
+        // 2) PHARMACIE SAINT-LAURENT — AUTHENTIC MONTREAL LIMESTONE & BRICK APOTHECARY (x = 842..970)
+        paintSurface(P, shapeRect(842, 118, 128, 186), formBevel(shapeRect(842, 118, 128, 186), { width: 2 }), {
+          ramp: RAMPS.BRICK, body: 2, pattern: patternOf('courses', { cell: 10, seed: 215 }), wear: 0.08, occ: 0,
         }, { z: Z.WALL });
-        paintSurface(P, shapeRect(843, 117, 128, 6), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.WALL - 0.008 });
-        // Illuminated emerald pharmacy sign fascia + glowing green neon cross!
-        paintSurface(P, shapeRect(852, 134, 110, 18), formBevel(shapeRect(852, 134, 110, 18), { width: 1 }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(858, 140, 68, 5), formFlat(), { ramp: RAMPS.EMERALD, body: 4, emis: 132, occ: 0 }, { z: Z.PROP - 0.01 });
-        // Glowing emerald-green neon pharmacy cross hanging off right corner (x = 958, y = 148)
-        paintSurface(P, shapeRect(962, 146, 6, 22), formFlat(), { ramp: RAMPS.EMERALD, body: 4, emis: 155, occ: 0 }, { z: Z.PROP - 0.014 });
-        paintSurface(P, shapeRect(954, 154, 22, 6), formFlat(), { ramp: RAMPS.EMERALD, body: 4, emis: 155, occ: 0 }, { z: Z.PROP - 0.014 });
-        // Warm lit pharmacy display window & prescription counter silhouettes inside!
-        paintSurface(P, shapeRect(856, 166, 64, 96), formBevel(shapeRect(856, 166, 64, 96), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(860, 170, 56, 88), formFlat(), { ramp: RAMPS.EMERALD, body: 2, emis: 66, occ: 0 }, { z: Z.PROP - 0.006 });
-        paintSurface(P, shapeRect(864, 184, 48, 3), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 48, occ: 0 }, { z: Z.PROP - 0.008 });
-        paintSurface(P, shapeRect(864, 206, 48, 3), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 48, occ: 0 }, { z: Z.PROP - 0.008 });
-        // Pharmacy glass door (x = 926..960)
-        paintSurface(P, shapeRect(926, 174, 34, 130), formBevel(shapeRect(926, 174, 34, 130), { width: 2 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(931, 182, 24, 68), formFlat(), { ramp: RAMPS.BRASS, body: 3, emis: 62, occ: 0 }, { z: Z.PROP - 0.006 });
-        paintSurface(P, shapeRect(936, 226, 14, 7), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 112, occ: 0 }, { z: Z.PROP - 0.01 });
+        // Carved Montreal grey-limestone cornice + dentils + thick snow cap & icicles!
+        paintSurface(P, shapeRect(838, 114, 136, 7), formBevel(shapeRect(838, 114, 136, 7), { width: 2 }), { ramp: RAMPS.PLASTER, body: 3, occ: 0 }, { z: Z.WALL - 0.008 });
+        paintSurface(P, shapeRect(838, 108, 136, 6), formPlane({ pitch: 55 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.WALL - 0.01 });
+        for (let dx = 844; dx < 964; dx += 10) {
+          paintSurface(P, shapeRect(dx, 121, 5, 3), formFlat(), { ramp: RAMPS.PLASTER, body: 2, occ: 0 }, { z: Z.WALL - 0.008 });
+        }
+        // Backlit emerald apothecary fascia sign
+        paintSurface(P, shapeRect(848, 132, 116, 20), formBevel(shapeRect(848, 132, 116, 20), { width: 2 }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(854, 138, 76, 6), formFlat(), { ramp: RAMPS.EMERALD, body: 4, emis: 138, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(854, 146, 52, 2), formFlat(), { ramp: RAMPS.PAPER, body: 4, emis: 65, occ: 0 }, { z: Z.PROP - 0.01 });
+        // 3D beveled iron-bracketed emerald neon cross projecting from building corner!
+        paintSurface(P, shapeRect(952, 152, 12, 3), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(961, 144, 8, 26), formBevel(shapeRect(961, 144, 8, 26), { width: 1 }), { ramp: RAMPS.EMERALD, body: 4, emis: 162, occ: 0 }, { z: Z.PROP - 0.014 });
+        paintSurface(P, shapeRect(952, 153, 26, 8), formBevel(shapeRect(952, 153, 26, 8), { width: 1 }), { ramp: RAMPS.EMERALD, body: 4, emis: 162, occ: 0 }, { z: Z.PROP - 0.014 });
+        // Rich multi-pane apothecary window revealing lit interior shelves & amber medicine bottles!
+        paintSurface(P, shapeRect(852, 162, 68, 100), formBevel(shapeRect(852, 162, 68, 100), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(856, 166, 60, 92), formFlat(), { ramp: RAMPS.EMERALD, body: 1, emis: 54, occ: 0 }, { z: Z.PROP - 0.005 });
+        // Hanging glass pendant lamps & 3 shelves of amber/ivory apothecary bottles inside!
+        paintSurface(P, shapeRect(872, 170, 6, 5), formRound({ of: 'dome', box: [872, 170, 6, 5] }), { ramp: RAMPS.BRASS, body: 4, emis: 132, occ: 0 }, { z: Z.PROP - 0.008 });
+        paintSurface(P, shapeRect(896, 170, 6, 5), formRound({ of: 'dome', box: [896, 170, 6, 5] }), { ramp: RAMPS.BRASS, body: 4, emis: 132, occ: 0 }, { z: Z.PROP - 0.008 });
+        for (const sy of [194, 218, 240]) {
+          paintSurface(P, shapeRect(859, sy, 54, 2), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.007 });
+          for (let bx = 862; bx < 908; bx += 7) {
+            const bh = 6 + ((bx * 3 + sy) % 5);
+            paintSurface(P, shapeRect(bx, sy - bh, 4, bh), formFlat(), { ramp: (bx + sy) % 3 === 0 ? RAMPS.BRASS : RAMPS.PAPER, body: 4, emis: 48, occ: 0 }, { z: Z.PROP - 0.008 });
+          }
+        }
+        paintSurface(P, shapeRect(885, 166, 2, 92), formFlat(), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP - 0.01 });
+        // Carved stone bulkhead base below display window
+        paintSurface(P, shapeRect(852, 262, 68, 42), formBevel(shapeRect(852, 262, 68, 42), { width: 2 }), { ramp: RAMPS.PLASTER, body: 2, pattern: patternOf('panels', { cell: 16, seed: 217 }), occ: 0 }, { z: Z.PROP });
+        // Recessed warm apothecary doorway + glowing red OUVERT neon sign
+        paintSurface(P, shapeRect(926, 170, 36, 134), formBevel(shapeRect(926, 170, 36, 134), { width: 2 }), { ramp: RAMPS.STEEL, body: 1, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(931, 178, 26, 72), formFlat(), { ramp: RAMPS.BRASS, body: 3, emis: 72, occ: 0 }, { z: Z.PROP - 0.006 });
+        paintSurface(P, shapeRect(936, 224, 16, 7), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 122, occ: 0 }, { z: Z.PROP - 0.01 });
 
-        // 3) GARE D'AUTOCARS / STM GLASS BUS SHELTER & ILLUMINATED ROUTE BOARD (x = 984..1108, y = 148..304)
-        paintSurface(P, shapeRect(984, 148, 124, 8), formBevel(shapeRect(984, 148, 124, 8), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.01 });
-        paintSurface(P, shapeRect(984, 144, 124, 5), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
-        paintSurface(P, shapeRect(988, 156, 4, 148), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(1100, 156, 4, 148), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        // Translucent frosted glass back panel + illuminated departure/branch board (animated in main.js!)
-        paintSurface(P, shapeRect(994, 162, 104, 108), formFlat(), { ramp: RAMPS.SLATE, body: 1, emis: 18, occ: 0 }, { z: Z.PROP + 0.01 });
-        paintSurface(P, shapeRect(1002, 168, 88, 68), formBevel(shapeRect(1002, 168, 88, 68), { width: 2 }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.004 });
-        // Cold wooden transit bench
-        paintSurface(P, shapeRect(1004, 276, 82, 5), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.006 });
-        paintSurface(P, shapeRect(1012, 281, 4, 23), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(1076, 281, 4, 23), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        // 3) STM HEATED GLASS BUS SHELTER & ILLUMINATED DEPARTURE MATRIX (x = 982..1110)
+        paintSurface(P, shapePoly([[980, 152], [992, 144], [1104, 144], [1114, 152], [1114, 156], [980, 156]]), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: OCC_CAST }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(984, 140, 126, 6), formPlane({ pitch: 52 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.014 });
+        paintSurface(P, shapeRect(988, 156, 5, 148), formBevel(shapeRect(988, 156, 5, 148), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(1100, 156, 5, 148), formBevel(shapeRect(1100, 156, 5, 148), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        // Frosted glass back panels + recessed backlit departure screen housing
+        paintSurface(P, shapeRect(994, 162, 105, 110), formFlat(), { ramp: RAMPS.SLATE, body: 1, emis: 16, occ: 0 }, { z: Z.PROP + 0.01 });
+        paintSurface(P, shapeRect(1001, 167, 90, 70), formBevel(shapeRect(1001, 167, 90, 70), { width: 2 }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.004 });
+        // Slatted cedar transit bench + classic Montreal red fire hydrant at sidewalk edge!
+        paintSurface(P, shapeRect(1002, 276, 86, 5), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP - 0.006 });
+        paintSurface(P, shapeRect(1010, 281, 4, 23), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(1078, 281, 4, 23), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(1116, 280, 10, 24), formRound({ of: 'cylinder', box: [1116, 280, 10, 24] }), { ramp: RAMPS.VERMILION, body: 2, occ: 0 }, { z: Z.PROP - 0.008 });
+        paintSurface(P, shapeEllipse(1121, 279, 6, 3), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.01 });
 
-        // 4) SLIAS REMOTE PUBLIC ARCHIVE KIOSK / K-0.9999 QUERY BOOTH (x = 1138..1238, y = 148..304)
-        paintSurface(P, shapeRect(1138, 148, 100, 156), formBevel(shapeRect(1138, 148, 100, 156), { width: 3 }), {
-          ramp: RAMPS.STEEL, body: 1, pattern: patternOf('panels', { cell: 20, seed: 240 }), light: { gloss: 0.55 }, occ: 0,
+        // 4) SLIAS BRUTALIST REMOTE ARCHIVE KIOSK — K-0.9999 STREET TERMINAL (x = 1138..1238)
+        paintSurface(P, shapeRect(1138, 146, 100, 158), formBevel(shapeRect(1138, 146, 100, 158), { width: 3 }), {
+          ramp: RAMPS.STEEL, body: 1, pattern: patternOf('panels', { cell: 18, seed: 240 }), light: { gloss: 0.62 }, occ: 0,
         }, { z: Z.PROP });
-        paintSurface(P, shapeRect(1136, 143, 104, 6), formFlat(), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.012 });
-        // Vertical cobalt coolant/status light rails flanking the street terminal
-        paintSurface(P, shapeRect(1142, 156, 3, 140), formFlat(), { ramp: RAMPS.COBALT, body: 4, emis: 112, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(1231, 156, 3, 140), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 96, occ: 0 }, { z: Z.PROP - 0.012 });
-        // Illuminated cobalt K-0.9999 screen + angled keyboard shelf
-        paintSurface(P, shapeRect(1152, 168, 72, 54), formBevel(shapeRect(1152, 168, 72, 54), { width: 2 }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.008 });
-        paintSurface(P, shapeRect(1156, 172, 64, 46), formFlat(), { ramp: RAMPS.COBALT, body: 4, emis: 118, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(1154, 232, 68, 8), formPlane({ pitch: 52 }), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
-        // Pulsing vermilion unsigned v4.2 status lamp
-        paintSurface(P, shapeRect(1214, 158, 6, 5), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 148, occ: 0 }, { z: Z.PROP - 0.016 });
+        paintSurface(P, shapeRect(1134, 140, 108, 7), formPlane({ pitch: 52 }), { ramp: RAMPS.SNOW, body: 4, occ: 0 }, { z: Z.PROP - 0.012 });
+        // Vertical glowing cobalt & teal fiber-optic coolant bars
+        paintSurface(P, shapeRect(1142, 156, 3, 140), formFlat(), { ramp: RAMPS.COBALT, body: 4, emis: 120, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(1231, 156, 3, 140), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 102, occ: 0 }, { z: Z.PROP - 0.012 });
+        // Deep chamfered CRT display bezel + glowing cobalt terminal screen + backlit keyboard deck
+        paintSurface(P, shapeRect(1151, 167, 74, 56), formBevel(shapeRect(1151, 167, 74, 56), { width: 2 }), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.008 });
+        paintSurface(P, shapeRect(1156, 172, 64, 46), formFlat(), { ramp: RAMPS.COBALT, body: 4, emis: 122, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(1152, 231, 72, 9), formPlane({ pitch: 52 }), { ramp: RAMPS.STEEL, body: 3, light: { gloss: 0.55 }, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(1158, 234, 60, 3), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 75, occ: 0 }, { z: Z.PROP - 0.012 });
+        // Pulsing vermilion unsigned v4.2 warning lamp
+        paintSurface(P, shapeRect(1214, 157, 7, 5), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 152, occ: 0 }, { z: Z.PROP - 0.016 });
 
         // ================================================================
         // ZONE III PROPS (Résidence Saint-Viateur Corridor & Courtyard)
         // ================================================================
-        // 1) Residence Wall Notice Board behind Mina's table (x = 1306..1444, y = 78..164)
-        paintSurface(P, shapeRect(1306, 78, 138, 86), formBevel(shapeRect(1306, 78, 138, 86), { width: 2 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(1311, 83, 128, 76), formFlat(), { ramp: RAMPS.CREAM, body: 2, occ: 0 }, { z: Z.PROP - 0.005 });
+        // 1) Residence Community Notice Board behind Mina's table (x = 1306..1444)
+        paintSurface(P, shapeRect(1306, 76, 138, 88), formBevel(shapeRect(1306, 76, 138, 88), { width: 3 }), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(1311, 81, 128, 78), formFlat(), { ramp: RAMPS.WALNUT, body: 4, pattern: patternOf('grain', { cell: 10, seed: 310 }), occ: 0 }, { z: Z.PROP - 0.005 });
         const notices = [
-          [1318, 90, 26, 28, RAMPS.PAPER], [1354, 88, 28, 30, RAMPS.PAPER],
-          [1392, 92, 36, 26, RAMPS.CREAM], [1324, 124, 30, 26, RAMPS.PAPER],
-          [1368, 126, 26, 24, RAMPS.TEAL],  [1404, 124, 26, 28, RAMPS.PAPER],
+          [1318, 88, 26, 30, RAMPS.PAPER], [1354, 86, 28, 32, RAMPS.PAPER],
+          [1392, 90, 36, 26, RAMPS.CREAM], [1322, 124, 32, 28, RAMPS.PAPER],
+          [1366, 126, 28, 26, RAMPS.TEAL],  [1404, 124, 26, 28, RAMPS.PAPER],
         ];
         for (const [cx, cy, cw, ch, cr] of notices) {
           paintSurface(P, shapeRect(cx, cy, cw, ch), formFlat(), { ramp: cr, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
           paintSurface(P, shapeRect(cx + (cw >> 1) - 1, cy + 2, 3, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 70, occ: 0 }, { z: Z.PROP - 0.012 });
+          paintSurface(P, shapeRect(cx + 4, cy + 9, cw - 8, 1), formFlat(), { ramp: RAMPS.SLATE, body: 2, occ: 0 }, { z: Z.PROP - 0.011 });
+          paintSurface(P, shapeRect(cx + 4, cy + 13, cw - 12, 1), formFlat(), { ramp: RAMPS.SLATE, body: 2, occ: 0 }, { z: Z.PROP - 0.011 });
         }
 
-        // 2) Mina Seo's Visitor / Audit Table (x = 1326..1468, y = 252..304)
+        // 2) Mina Seo's Rolling Walnut Audit Table (x = 1326..1468, y = 252..304)
         paintSurface(P, shapeRect(1326, 252, 142, 6), formPlane({ pitch: 58 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
         paintSurface(P, shapeRect(1332, 258, 6, 46), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(1456, 258, 6, 46), formFlat(), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
-        // Mina's glowing cyan laptop + Draft 7 printout + coffee mug
-        paintSurface(P, shapeRect(1334, 222, 38, 24), formBevel(shapeRect(1334, 222, 38, 24), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.014 });
-        paintSurface(P, shapeRect(1337, 225, 32, 18), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 116, occ: 0 }, { z: Z.PROP - 0.018 });
-        paintSurface(P, shapeRect(1384, 246, 40, 6), formPlane({ pitch: 55 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.016 });
-        paintSurface(P, shapeRect(1390, 248, 24, 2), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.02 });
-        paintSurface(P, shapeRect(1432, 241, 10, 11), formRound({ of: 'cylinder', box: [1432, 241, 10, 11] }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.016 });
+        // Mina's glowing teal ultrabook + stacked manila binders + kraft-sleeved coffee cup
+        paintSurface(P, shapeRect(1334, 222, 38, 25), formBevel(shapeRect(1334, 222, 38, 25), { width: 1 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.014 });
+        paintSurface(P, shapeRect(1337, 225, 32, 19), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 120, occ: 0 }, { z: Z.PROP - 0.018 });
+        paintSurface(P, shapeRect(1334, 247, 46, 5), formPlane({ pitch: 55 }), { ramp: RAMPS.STEEL, body: 3, occ: 0 }, { z: Z.PROP - 0.015 });
+        paintSurface(P, shapeRect(1372, 245, 24, 7), formBevel(shapeRect(1372, 245, 24, 7), { width: 1 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.015 });
+        paintSurface(P, shapeRect(1376, 247, 16, 2), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.017 });
+        paintSurface(P, shapeRect(1432, 240, 10, 12), formRound({ of: 'cylinder', box: [1432, 240, 10, 12] }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.016 });
+        paintSurface(P, shapeRect(1432, 244, 10, 4), formFlat(), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.017 });
 
-        // 3) Clinical Voice & Semantic Scope Monitor cleanly mounted on right wall (x = 1706..1872, y = 62..166)
+        // 3) Precision Wall-Mounted Voice & Entropy Oscilloscope (x = 1706..1872, y = 62..166)
         paintSurface(P, shapeRect(1706, 62, 166, 104), formBevel(shapeRect(1706, 62, 166, 104), { width: 3 }), {
-          ramp: RAMPS.STEEL, body: 2, light: { gloss: 0.5 }, occ: 0,
+          ramp: RAMPS.STEEL, body: 2, light: { gloss: 0.56 }, occ: 0,
         }, { z: Z.PROP - 0.004 });
-        paintSurface(P, shapeRect(1712, 68, 154, 92), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.008 });
-        paintSurface(P, shapeRect(1720, 161, 20, 3), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 92, occ: 0 }, { z: Z.PROP - 0.012 });
-        paintSurface(P, shapeRect(1840, 161, 20, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 96, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(1712, 68, 154, 90), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.008 });
+        paintSurface(P, shapeRect(1718, 160, 22, 3), formFlat(), { ramp: RAMPS.TEAL, body: 4, emis: 98, occ: 0 }, { z: Z.PROP - 0.012 });
+        paintSurface(P, shapeRect(1840, 160, 22, 3), formFlat(), { ramp: RAMPS.VERMILION, body: 4, emis: 102, occ: 0 }, { z: Z.PROP - 0.012 });
+        for (const kx of [1768, 1784, 1800]) {
+          paintSurface(P, shapeRect(kx, 160, 4, 4), formRound({ of: 'dome', box: [kx, 160, 4, 4] }), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.012 });
+        }
 
-        // 4) Residence Visitor Log Podium & Locked Records Cabinet (x = 1754..1826, y = 186..304)
+        // 4) Residence Visitor Sign-in Podium & Brass-Trimmed Records Cabinet (x = 1754..1826)
         paintSurface(P, shapeRect(1754, 186, 72, 118), formBevel(shapeRect(1754, 186, 72, 118), { width: 3 }), {
           ramp: RAMPS.WALNUT, body: 2, occ: 0,
         }, { z: Z.PROP });
-        // Open visitor sign-in ledger resting on top (Dec 3 M. Seo!)
-        paintSurface(P, shapeRect(1764, 180, 50, 7), formPlane({ pitch: 52 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(1764, 179, 52, 8), formPlane({ pitch: 52 }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.01 });
+        paintSurface(P, shapeRect(1788, 179, 2, 8), formFlat(), { ramp: RAMPS.OXBLOOD, body: 2, occ: 0 }, { z: Z.PROP - 0.012 });
         for (let dy = 196; dy <= 274; dy += 26) {
           paintSurface(P, shapeRect(1762, dy, 56, 20), formBevel(shapeRect(1762, dy, 56, 20), { width: 2 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP - 0.005 });
           paintSurface(P, shapeRect(1780, dy + 4, 18, 4), formFlat(), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
@@ -795,52 +1107,54 @@ export function bakeArchiveWorld(grid, stack, seed = 19) {
         }
 
         // ================================================================
-        // ZONE IV PROPS (Room 4E Sunlit Corner + Snowy Montreal Duplex Porch)
+        // ZONE IV PROPS (Room 4E Dawn Corner + Snowy Montreal Duplex Porch)
         // ================================================================
         // 1) Hana's Dictionary Errata Corkboard (x = 1962..2062, y = 104..198)
-        paintSurface(P, shapeRect(1962, 104, 100, 94), formBevel(shapeRect(1962, 104, 100, 94), { width: 2 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
-        paintSurface(P, shapeRect(1967, 109, 90, 84), formFlat(), { ramp: RAMPS.WALNUT, body: 4, occ: 0 }, { z: Z.PROP - 0.005 });
+        paintSurface(P, shapeRect(1962, 104, 100, 94), formBevel(shapeRect(1962, 104, 100, 94), { width: 3 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP });
+        paintSurface(P, shapeRect(1968, 110, 88, 82), formFlat(), { ramp: RAMPS.WALNUT, body: 4, pattern: patternOf('grain', { cell: 10, seed: 410 }), occ: 0 }, { z: Z.PROP - 0.005 });
 
-        // 2) Cast-Iron Radiator under Room 4E Window (x = 2088..2236, y = 246..304)
+        // 2) Classic Ribbed Cast-Iron Montreal Steam Radiator + HANA'S FORGOTTEN GREY WOOL GLOVES DRAPED ON TOP!!
         paintSurface(
           P,
           shapeRect(2088, 246, 148, 54),
           formRidged(formFlat(), { along: 'v', period: 9, profile: 'round', depth: 3 }),
-          { ramp: RAMPS.CREAM, body: 3, light: { gloss: 0.35 }, occ: 0 },
+          { ramp: RAMPS.CREAM, body: 3, light: { gloss: 0.38 }, occ: 0 },
           { z: Z.PROP - 0.005 }
         );
         paintSurface(P, shapeRect(2080, 286, 8, 6), formFlat(), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
+        // Hana's grey wool winter gloves left behind on the radiator ("her gloves were still on the radiator")!
+        paintSurface(P, shapePoly([[2122, 244], [2138, 244], [2140, 255], [2124, 254]]), formBevel(shapeRect(2122, 244, 18, 11), { width: 1 }), { ramp: RAMPS.PLASTER, body: 3, occ: 0 }, { z: Z.PROP - 0.014 });
+        paintSurface(P, shapePoly([[2142, 245], [2157, 245], [2159, 256], [2144, 254]]), formBevel(shapeRect(2142, 245, 17, 11), { width: 1 }), { ramp: RAMPS.PLASTER, body: 2, occ: 0 }, { z: Z.PROP - 0.014 });
 
-        // 3) Deep Sunlit Sill — TWO UNMATCHED NOTEBOOKS + White Mug + Six 2B Cedar Pencils!
+        // 3) Deep Sunlit Sill — TWO UNMATCHED NOTEBOOKS + White Mug + Six Sharpened 2B Cedar Pencils!
         paintSurface(P, shapeRect(2074, 220, 174, 7), formPlane({ pitch: 60 }), { ramp: RAMPS.CREAM, body: 4, occ: 0 }, { z: Z.PROP - 0.01 });
         paintSurface(P, shapeRect(2086, 204, 13, 16), formRound({ of: 'cylinder', box: [2086, 204, 13, 16] }), { ramp: RAMPS.PAPER, body: 4, occ: 0 }, { z: Z.PROP - 0.015 });
-        // Hana's sage-green lexicographer notebook (definitions without headwords)
+        // Hana's sage-green lexicographer notebook
         paintSurface(P, shapeRect(2106, 211, 32, 9), formBevel(shapeRect(2106, 211, 32, 9), { width: 1 }), { ramp: RAMPS.BOOK_SAGE, body: 3, occ: 0 }, { z: Z.PROP - 0.015 });
-        // Isaac's navy notebook (headwords without definitions)
+        // Isaac's navy notebook with crimson bookmark
         paintSurface(P, shapeRect(2142, 212, 30, 8), formBevel(shapeRect(2142, 212, 30, 8), { width: 1 }), { ramp: RAMPS.BOOK_BLUE, body: 2, occ: 0 }, { z: Z.PROP - 0.016 });
         paintSurface(P, shapeRect(2154, 212, 3, 8), formFlat(), { ramp: RAMPS.VERMILION, body: 3, occ: 0 }, { z: Z.PROP - 0.02 });
-        // Six 2B cedar pencils shaved to 14-degree cones
+        // Six sharpened 2B yellow cedar pencils with brass ferrules & pink erasers
         for (let s = 0; s < 6; s++) {
           const sx = 2180 + s * 10;
-          const sh = 9 + s * 2;
-          paintSurface(P, shapeRect(sx, 220 - sh, 3, sh), formRound({ of: 'cylinder', box: [sx, 220 - sh, 3, sh] }), { ramp: RAMPS.BRASS, body: 2, occ: 0 }, { z: Z.PROP - 0.018 });
-          paintSurface(P, shapeRect(sx, 217, 3, 3), formFlat(), { ramp: RAMPS.OXBLOOD, body: 3, occ: 0 }, { z: Z.PROP - 0.019 });
+          const sh = 10 + s * 2;
+          paintSurface(P, shapeRect(sx, 220 - sh, 3, sh), formRound({ of: 'cylinder', box: [sx, 220 - sh, 3, sh] }), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.018 });
+          paintSurface(P, shapeRect(sx, 216, 3, 4), formFlat(), { ramp: RAMPS.OXBLOOD, body: 3, occ: 0 }, { z: Z.PROP - 0.019 });
           paintSurface(P, shapeRect(sx + 1, 220 - sh - 3, 1, 3), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z: Z.PROP - 0.021 });
         }
 
-        // 4) Iconic Burnt-Orange Plastic Chair beside Hana's bed/window
+        // 4) Iconic Burnt-Orange Mid-Century Plastic Chair
         stampSprite(ctx, buildPlasticChairSprite(), { x: 2224, y: FLOOR_Y + 2, layer: 'surface', z: Z.PROP - 0.01 });
 
-        // 5) Wooden Porch Table outside the warm kitchen window holding Sheet 10 (x = 2320..2414, y = 252..304)
+        // 5) Weathered Wooden Porch Table holding Sheet 10 & 2B Cedar Pencil (x = 2320..2414)
         paintSurface(P, shapeRect(2320, 252, 94, 6), formPlane({ pitch: 60 }), { ramp: RAMPS.WALNUT, body: 3, occ: 0 }, { z: Z.PROP - 0.01 });
         paintSurface(P, shapeRect(2326, 258, 5, 46), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(2403, 258, 5, 46), formFlat(), { ramp: RAMPS.WALNUT, body: 2, occ: 0 }, { z: Z.PROP });
-        // Sheet 10 facsimile paper + 2B cedar pencil resting beside it
         paintSurface(P, shapeRect(2342, 246, 48, 6), formPlane({ pitch: 60 }), { ramp: RAMPS.PAPER, body: 4, emis: 26, occ: 0 }, { z: Z.PROP - 0.018 });
         paintSurface(P, shapeRect(2354, 248, 22, 2), formFlat(), { ramp: RAMPS.VERMILION, body: 2, occ: 0 }, { z: Z.PROP - 0.022 });
         paintSurface(P, shapeRect(2394, 249, 14, 2), formFlat(), { ramp: RAMPS.BRASS, body: 3, occ: 0 }, { z: Z.PROP - 0.02 });
 
-        // 6) Brass SLIAS Dispatch Box / Countersignature Plinth at Porch Steps Edge (x = 2474..2530, y = 242..304)
+        // 6) Brass SLIAS Dispatch Plinth at Porch Steps Edge (x = 2474..2530)
         paintSurface(P, shapeRect(2474, 242, 56, 62), formBevel(shapeRect(2474, 242, 56, 62), { width: 3 }), { ramp: RAMPS.STEEL, body: 2, occ: 0 }, { z: Z.PROP });
         paintSurface(P, shapeRect(2478, 246, 48, 2), formFlat(), { ramp: RAMPS.BRASS, body: 4, emis: 75, occ: 0 }, { z: Z.PROP - 0.01 });
         paintSurface(P, shapeRect(2482, 236, 40, 7), formRound({ of: 'dome', box: [2482, 236, 40, 7] }), { ramp: RAMPS.OXBLOOD, body: 3, occ: 0 }, { z: Z.PROP - 0.012 });
@@ -853,21 +1167,40 @@ export function bakeArchiveWorld(grid, stack, seed = 19) {
     {
       name: 'occlusion',
       paint(ctx) {
-        bakeOcclusion(ctx.layers.surface, { radius: 6, strength: 0.48 });
+        bakeOcclusion(ctx.layers.surface, { radius: 7, strength: 0.52 });
       },
     },
 
-    /* ---- STAGE 7: SUBTLE FOREGROUND FRAMING (Never blocking open streets or porch!) ---- */
+    /* ---- STAGE 7: REFINED CINEMATIC NEAR-FOREGROUND FRAMING (z = 0.22, edge-only, never blocking!) ---- */
     {
       name: 'foreground_frame',
       paint(ctx) {
         const P = ctx.layers.fore;
-        const z = 0.12;
+        const z = 0.22;
         const w = P.w, h = P.h;
-        // Soft bottom edge rail only + light side framing at far ends
-        paintSurface(P, shapeRect(0, 0, 14, 52), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z });
-        paintSurface(P, shapeRect(w - 14, 0, 14, 52), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z });
-        paintSurface(P, shapeRect(0, h - 8, w, 8), formFlat(), { ramp: RAMPS.STEEL, body: 0, occ: 0 }, { z });
+
+        // Zone I far lower-left: soft indoor botanical fig foliage tucked low in corner
+        paintSurface(P, shapeEllipse(12, h - 14, 22, 22), formFlat(), { ramp: RAMPS.BOOK_SAGE, body: 0, occ: 0 }, { z });
+        paintSurface(P, shapeEllipse(24, h - 8, 16, 14), formFlat(), { ramp: RAMPS.BOOK_SAGE, body: 1, occ: 0 }, { z: z - 0.002 });
+
+        // Zone II Rue Saint-Laurent: Delicate sagging overhead Hydro power line ONLY across upper night sky!
+        const z2Start = Math.round(w * 0.26);
+        const z2End = Math.round(w * 0.54);
+        for (let cx = z2Start; cx < z2End; cx += 6) {
+          const u = (cx - z2Start) / Math.max(1, z2End - z2Start);
+          const cy = Math.round(12 + Math.sin(u * Math.PI) * 22);
+          paintSurface(P, shapeRect(cx, cy, 7, 1), formFlat(), { ramp: RAMPS.COAT, body: 0, occ: 0 }, { z });
+          if (cx % 28 === 0) paintSurface(P, shapeRect(cx + 1, cy - 1, 4, 1), formFlat(), { ramp: RAMPS.SNOW, body: 2, occ: 0 }, { z: z - 0.002 });
+        }
+
+        // Zone IV Dawn Porch: Subtle organic snow-laden maple twigs tucked strictly in upper-right corner!
+        const rEdge = w - 120;
+        paintSurface(P, shapePoly([[w, 8], [rEdge + 40, 26], [rEdge + 38, 30], [w, 16]]), formFlat(), { ramp: RAMPS.COAT, body: 0, occ: 0 }, { z });
+        paintSurface(P, shapePoly([[w, 6], [rEdge + 42, 23], [rEdge + 42, 26], [w, 9]]), formFlat(), { ramp: RAMPS.SNOW, body: 3, occ: 0 }, { z: z - 0.002 });
+        paintSurface(P, shapePoly([[rEdge + 72, 18], [rEdge + 46, 44], [rEdge + 44, 42], [rEdge + 69, 16]]), formFlat(), { ramp: RAMPS.COAT, body: 0, occ: 0 }, { z });
+        paintSurface(P, shapeRect(rEdge + 46, 41, 8, 2), formFlat(), { ramp: RAMPS.SNOW, body: 3, occ: 0 }, { z: z - 0.002 });
+        paintSurface(P, shapePoly([[rEdge + 92, 14], [rEdge + 78, 34], [rEdge + 76, 32], [rEdge + 89, 12]]), formFlat(), { ramp: RAMPS.COAT, body: 0, occ: 0 }, { z });
+        paintSurface(P, shapeRect(w - 14, h - 54, 14, 54), formBevel(shapeRect(w - 14, h - 54, 14, 54), { width: 2 }), { ramp: RAMPS.COAT, body: 0, occ: 0 }, { z });
       },
     },
   ];

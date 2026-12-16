@@ -14,7 +14,7 @@
 import {
   createApp, STEP, setFrame, withUrlEnv, Z, OCC_CAST,
   hexToLinear, createTilemap, createMoverWorld, createPlatformer,
-  createPilot, createVirtualInput, createCamera,
+  createPilot, createVirtualInput, createCamera, createBiped,
   createWind, createLife, createLamp, createCollider,
   createParticles, defineEmitters, bridgeLife, createPuffs,
   createSpan, createAmbience, createWeather,
@@ -41,21 +41,21 @@ const MAP = createTilemap(GRID, { inset: END });
 
 const ENV = withUrlEnv(STACK.apply({
   palette: 'errata',
-  sky: { top: hexToLinear(0x060b16), bottom: hexToLinear(0x405b7c) },
-  ambient: { near: [0.13, 0.15, 0.20], far: [0.22, 0.26, 0.34] },
+  sky: { top: hexToLinear(0x050914), bottom: hexToLinear(0x423b58) },
+  ambient: { near: [0.12, 0.14, 0.19], far: [0.22, 0.25, 0.33] },
   sun: {
     dir: [0.42, 0.90],
-    color: [0.80, 0.88, 1.0],
-    intensity: 0.64,
-    wrap: 0.80,
-    face: 0.54,
-    cast: { floor: 0.22, floorFar: 0.44, casterThrow: 0.50, casterDist: 28 },
+    color: [0.82, 0.89, 1.0],
+    intensity: 0.62,
+    wrap: 0.82,
+    face: 0.56,
+    cast: { floor: 0.22, floorFar: 0.44, casterThrow: 0.46, casterDist: 26 },
   },
-  gi: { sky: [0.06, 0.08, 0.14], skyBelow: 0.06, emissiveGain: 1.65 },
+  gi: { sky: [0.06, 0.08, 0.14], skyBelow: 0.06, emissiveGain: 1.72 },
   areas: [],
-  bloom: { threshold: 0.90, halo: 0 },
-  lights: { dither: 0.02, budget: 10 },
-  litClamp: 0.80,
+  bloom: { threshold: 0.86, intensity: 1.48, radius: 9, halo: 0.08, land: 0.85 },
+  lights: { dither: 0.02, wobble: 0, wobbleScale: 12, penumbra: 0.22, shadowMin: 0.34, budget: 10 },
+  litClamp: 0.84,
 }));
 
 /* --------------------------------------------------------------------------
@@ -166,7 +166,7 @@ function updateScopeParticles(t) {
 }
 
 /* --------------------------------------------------------------------------
-   4. CUSTOM 66px NOIR REVIEWER ACTOR (SLIAS-REV-02)
+   4. MASTER-CRAFTED ARTICULATED MONTREAL CAST (pixelcore createBiped Rigs!)
    -------------------------------------------------------------------------- */
 const WIND_OUT = new Float32Array(2);
 
@@ -187,7 +187,7 @@ const reviewerAnim = {
     this.strideDist = 0;
     for (let i = 0; i < 7; i++) {
       this.scarfX[i] = x - facing * i * 2.4;
-      this.scarfY[i] = y - 48 + i * 1.6;
+      this.scarfY[i] = y - 47 + i * 1.5;
     }
   },
   update(dt, anim, windSample) {
@@ -215,257 +215,290 @@ const reviewerAnim = {
     }
     const outdoors = (this.x > 640 && this.x < 1280) || this.x > 2276;
     for (let i = 1; i < 7; i++) {
-      const targetX = this.scarfX[i - 1] - f * (1.8 + Math.min(1.6, Math.abs(this.vx) * 0.012)) + gust * (outdoors ? 0.55 : 0.20);
-      const targetY = this.scarfY[i - 1] + (moving ? 0.9 : 1.7) + Math.sin(worldState.tickCount * 0.08 - i * 0.7) * (outdoors ? 0.8 : 0.4);
+      const targetX = this.scarfX[i - 1] - f * (1.8 + Math.min(1.6, Math.abs(this.vx) * 0.012)) + gust * (outdoors ? 0.58 : 0.18);
+      const targetY = this.scarfY[i - 1] + (moving ? 0.85 : 1.65) + Math.sin(worldState.tickCount * 0.08 - i * 0.7) * (outdoors ? 0.85 : 0.35);
       this.scarfX[i] += (targetX - this.scarfX[i]) * 0.38;
       this.scarfY[i] += (targetY - this.scarfY[i]) * 0.38;
       const dx = this.scarfX[i] - this.scarfX[i - 1];
       const dy = this.scarfY[i] - this.scarfY[i - 1];
       const d = Math.hypot(dx, dy);
-      if (d > 2.8) {
-        this.scarfX[i] = this.scarfX[i - 1] + (dx / d) * 2.8;
-        this.scarfY[i] = this.scarfY[i - 1] + (dy / d) * 2.8;
+      if (d > 2.7) {
+        this.scarfX[i] = this.scarfX[i - 1] + (dx / d) * 2.7;
+        this.scarfY[i] = this.scarfY[i - 1] + (dy / d) * 2.7;
       }
     }
   },
 };
 
+// 1) PROTAGONIST — Reviewer SLIAS-REV-02 (60px tailored trench coat, vermilion scarf, leather satchel)
+const reviewerRig = createBiped({
+  H: 60, head: 0.21, build: 0.96, hem: 0.21, belt: true, folds: 3,
+  skin: RAMPS.SKIN, top: RAMPS.COAT, legs: RAMPS.TROUSER, shoes: RAMPS.WALNUT,
+  hair: RAMPS.HAIR, hairLen: 0.06, brow: RAMPS.HAIR[0], face: true,
+  outline: 0x07090e, z: Z.HERO, name: 'hero',
+  parts: {
+    scarf:   { ramp: RAMPS.SCARF,  layer: 'front' },
+    satchel: { ramp: RAMPS.WALNUT, layer: 'front' },
+    brass:   { ramp: RAMPS.BRASS,  layer: 'front' },
+    dossier: { ramp: RAMPS.PAPER,  layer: 'front' },
+  },
+  add(fig, J, layer) {
+    if (layer !== 'front') return;
+    // Wrapped vermilion wool scarf snug at collar
+    fig.capsule(J.neckU - 3.5, J.neckV - 0.5, J.neckU + 4.2, J.neckV - 1.2, 2.3, 2.1, fig.part.scarf);
+    // Leather archival satchel at hip with diagonal strap & brass clasp
+    const bu = J.hipU - 5.2, bv = J.hipV - 1.5;
+    fig.line(J.shU[0] + 2, J.shV[0], bu + 1, bv + 3, 1.3, fig.part.satchel);
+    fig.poly([[bu - 4.5, bv + 3.5], [bu + 4.5, bv + 3.5], [bu + 4.8, bv - 5.2], [bu - 4.8, bv - 5.2]], fig.part.satchel);
+    fig.ellipse(bu, bv - 0.5, 1.4, 1.4, 0, fig.part.brass);
+    // Open cream dossier held in 'read' pose
+    if (worldState.desiredPose === 'read' && Math.abs(reviewerAnim.vx) <= 6 && reviewerAnim.poseBlend > 0.35) {
+      const hu = J.handU[0], hv = J.handV[0];
+      fig.poly([[hu - 1, hv + 4.5], [hu + 8.5, hv + 5.5], [hu + 8.5, hv - 2.2], [hu - 1, hv - 3]], fig.part.dossier);
+    }
+  },
+});
+
+// 2) HANA DOH — Quiet Grey Wool Coat Silhouette ("holding her own elbows" in the doorway / snowy street!)
+const hanaRig = createBiped({
+  H: 56, head: 0.21, build: 0.90, hem: 0.19, belt: false, folds: 3,
+  skin: RAMPS.SKIN, top: RAMPS.PLASTER, legs: RAMPS.TROUSER, shoes: RAMPS.STEEL,
+  hair: RAMPS.SLATE, hairLen: 0.15, brow: RAMPS.SLATE[0], face: true,
+  outline: 0x0b0e16, z: Z.PROP - 0.008, name: 'hana',
+});
+
+// 3) JEAN-TALON MARKET VENDOR — Olive wool chore jacket, cream market apron, oxblood winter toque
+const vendorRig = createBiped({
+  H: 58, head: 0.22, build: 1.06, hem: 0.38, folds: 2,
+  skin: RAMPS.SKIN, top: RAMPS.BOOK_SAGE, over: RAMPS.CREAM, overSpan: [0.68, 0.24],
+  legs: RAMPS.TROUSER, hair: RAMPS.OXBLOOD, hairLen: 0.02, brow: RAMPS.HAIR[0], face: true,
+  outline: 0x080a10, z: Z.PROP + 0.004, name: 'vendor',
+  parts: {
+    toque: { ramp: RAMPS.OXBLOOD, layer: 'head' },
+    glove: { ramp: RAMPS.COAT,    layer: 'front' },
+  },
+  add(fig, J, layer) {
+    if (layer === 'head') {
+      fig.capsule(J.headU - 5, J.headV + J.headR * 0.55, J.headU + 5, J.headV + J.headR * 0.55, 2.2, 2.2, fig.part.toque);
+      fig.ellipse(J.headU - 1, J.headV + J.headR * 1.15, 2.2, 2.2, 0, fig.part.toque);
+    }
+    if (layer === 'front') {
+      fig.ellipse(J.handU[0], J.handV[0], 2.1, 1.9, 0, fig.part.glove);
+      fig.ellipse(J.handU[1], J.handV[1], 2.0, 1.8, 0, fig.part.glove);
+    }
+  },
+});
+
+// 4) BUS SHELTER COMMUTER — Seated on cold transit bench in navy winter parka & pale wool scarf
+const commuterRig = createBiped({
+  H: 56, head: 0.21, build: 0.98, hem: 0.34, folds: 2,
+  skin: RAMPS.SKIN, top: RAMPS.BOOK_BLUE, over: RAMPS.PAPER, overSpan: [0.80, 0.68],
+  legs: RAMPS.TROUSER, shoes: RAMPS.STEEL, hair: RAMPS.HAIR, brow: RAMPS.HAIR[0], face: true,
+  outline: 0x07090e, z: Z.PROP - 0.012, name: 'commuter',
+});
+
+// 5) DR. MINA SEO — Seated naturally typing at her glowing ultrabook, tied bun, teal turtleneck
+const minaRig = createBiped({
+  H: 58, head: 0.21, build: 0.88, hem: 0.38, folds: 2,
+  skin: RAMPS.SKIN, top: RAMPS.SLATE, over: RAMPS.TEAL, overSpan: [0.78, 0.64],
+  legs: RAMPS.TROUSER, shoes: RAMPS.STEEL, hair: RAMPS.HAIR, hairLen: 0.08,
+  brow: RAMPS.HAIR[0], face: true,
+  outline: 0x080b10, z: Z.PROP - 0.022, name: 'mina',
+  parts: {
+    bun: { ramp: RAMPS.HAIR, layer: 'head' },
+  },
+  add(fig, J, layer) {
+    if (layer === 'head') {
+      fig.ellipse(J.headU - J.headR * 0.95, J.headV + 1.0, 3.2, 3.0, 0, fig.part.bun);
+    }
+  },
+});
+
+// 6) DIRECTOR SYLVIE TREMBLAY — Crisp cream wool blazer, slate turtleneck, silver bob & wooden clipboard
+const tremblayRig = createBiped({
+  H: 58, head: 0.21, build: 0.94, hem: 0.36, folds: 2,
+  skin: RAMPS.SKIN, top: RAMPS.CREAM, over: RAMPS.SLATE, overSpan: [0.76, 0.42],
+  legs: RAMPS.TROUSER, shoes: RAMPS.STEEL, hair: RAMPS.PLASTER, hairLen: 0.14,
+  brow: RAMPS.SLATE[1], face: true,
+  outline: 0x0a0d12, z: Z.PROP - 0.012, name: 'tremblay',
+  parts: {
+    board: { ramp: RAMPS.WALNUT, layer: 'front' },
+    sheet: { ramp: RAMPS.PAPER,  layer: 'front' },
+  },
+  add(fig, J, layer) {
+    if (layer !== 'front') return;
+    const hu = J.handU[0] + 2.5, hv = J.handV[0] + 1.5;
+    fig.poly([[hu - 2.5, hv + 5.5], [hu + 4.5, hv + 5.5], [hu + 4.5, hv - 4.5], [hu - 2.5, hv - 4.5]], fig.part.board);
+    fig.poly([[hu - 1.5, hv + 4.2], [hu + 3.5, hv + 4.2], [hu + 3.5, hv - 3.2], [hu - 1.5, hv - 3.2]], fig.part.sheet);
+  },
+});
+
 function drawNoirReviewer(r, t) {
   const b = r.batch;
-  const fx = r.fx;
   const x = Math.round(reviewerAnim.x);
   const y = Math.round(reviewerAnim.y);
   const f = reviewerAnim.facing;
   const speed = Math.abs(reviewerAnim.vx);
   const moving = speed > 6;
-  const moveK = Math.min(1, speed / 105);
-  const phase = (reviewerAnim.strideDist / 34) * Math.PI * 2;
   const pose = moving ? 'walk' : worldState.desiredPose;
   const pb = reviewerAnim.poseBlend;
 
-  const breath = Math.sin(t * 2.1) * 0.65;
-  const walkBob = moving ? Math.abs(Math.sin(phase)) * -2.2 * moveK : 0;
-  const leanFwd = (pose === 'inspect' ? 2.6 * pb : pose === 'read' ? 1.2 * pb : 0) + (moving ? 1.4 * moveK : 0);
-  const headTiltY = pose === 'lookup' ? -1.8 * pb : pose === 'read' ? 1.8 * pb : pose === 'inspect' ? 1.4 * pb : 0;
+  const p = reviewerRig.pose;
+  p.turn = f;
+  p.legs = moving ? 'walk' : 'stand';
+  p.stride = (reviewerAnim.strideDist / 34) % 1;
+  p.breath = Math.round(Math.sin(t * 2.1));
+  p.blink = (t % 4.1) > 3.96 ? 1 : 0;
+  p.lean = moving ? Math.min(0.16, speed / 700) : 0;
+  p.bow = pose === 'inspect' ? 0.14 * pb : pose === 'read' ? 0.08 * pb : 0;
+  p.nod = pose === 'lookup' ? -0.26 * pb : pose === 'read' ? 0.16 * pb : pose === 'inspect' ? 0.10 * pb : 0;
+  p.look = pose === 'lookup' ? 1 : 0;
+  if (pose === 'read' && !moving) {
+    p.hands[0] = 11 * pb; p.hands[1] = 35;
+    p.hands[2] = 9 * pb;  p.hands[3] = 36;
+  } else if (pose === 'inspect' && !moving) {
+    p.hands[0] = 13 * pb; p.hands[1] = 34;
+    p.hands[2] = NaN;     p.hands[3] = NaN;
+  } else {
+    p.hands[0] = NaN; p.hands[1] = NaN; p.hands[2] = NaN; p.hands[3] = NaN;
+  }
+  reviewerRig.build();
+  reviewerRig.draw(r, x, y);
 
-  fx.style({ blend: 'alpha', z: Z.HERO + 0.02 });
-  fx.ellipse(x, y - 1, 12, 3, 0x05070b, 0.52);
-
-  const strideA = moving ? Math.sin(phase) * 9.5 * moveK : 0;
-  const liftA = moving ? Math.max(0, -Math.cos(phase)) * 3.5 * moveK : 0;
-  const strideB = moving ? Math.sin(phase + Math.PI) * 9.5 * moveK : 0;
-  const liftB = moving ? Math.max(0, -Math.cos(phase + Math.PI)) * 3.5 * moveK : 0;
-
-  const hipX = x + f * leanFwd * 0.35;
-  const hipY = y - 24 + walkBob;
-  const torsoTopY = y - 48 + walkBob + breath;
-
-  // Far leg
-  b.style({ z: Z.HERO + 0.008, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  const farFootX = x - f * 3 + strideB * f;
-  const farFootY = y - 2 - liftB;
-  b.capsule(hipX - f * 2, hipY, farFootX, farFootY - 2, 3.0, 2.3, RAMPS.TROUSER[1]);
-  b.rect(farFootX - (f > 0 ? 2 : 5), farFootY - 2, 7, 3, RAMPS.WALNUT[0]);
-
-  // Far arm
-  const farArmSwing = moving ? -Math.sin(phase) * 7 * moveK : 0;
-  const farHandX = hipX + f * (pose === 'read' ? 9 * pb : pose === 'inspect' ? 10 * pb : 2 + farArmSwing);
-  const farHandY = torsoTopY + (pose === 'read' ? 13 : pose === 'inspect' ? 15 : 22);
-  b.style({ z: Z.HERO + 0.007, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  b.capsule(hipX + f * 3, torsoTopY + 5, farHandX, farHandY, 2.4, 2.0, RAMPS.COAT[1]);
-  b.circle(farHandX, farHandY, 2.0, RAMPS.SKIN[2]);
-
-  // Near leg
-  b.style({ z: Z.HERO + 0.004, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  const nearFootX = x + f * 2 + strideA * f;
-  const nearFootY = y - 2 - liftA;
-  b.capsule(hipX + f * 1, hipY, nearFootX, nearFootY - 2, 3.1, 2.4, RAMPS.TROUSER[2]);
-  b.rect(nearFootX - (f > 0 ? 2 : 6), nearFootY - 2, 8, 3, RAMPS.WALNUT[1]);
-
-  // Charcoal trench coat
-  const hemFlare = (moving ? -f * (3.5 + Math.sin(phase * 2) * 1.2) * moveK : -f * 1.2);
-  const coatTopX = x + f * leanFwd;
-  b.style({ z: Z.HERO, occ: 0, emis: 0, shade: 'bevel', outline: 0x07090e });
-  b.quad(hipX - 6, hipY - 3, hipX + 7, hipY - 3, hipX + 8 + hemFlare * 0.4, y - 10 + walkBob, hipX - 8 + hemFlare, y - 10 + walkBob, RAMPS.COAT[2]);
-  b.quad(coatTopX - 7, torsoTopY + 2, coatTopX + 7, torsoTopY + 2, hipX + 6, hipY + 1, hipX - 6, hipY + 1, RAMPS.COAT[2]);
-  b.style({ z: Z.HERO - 0.002, occ: 0, emis: 0, shade: 'flat', outline: null });
-  b.rect(coatTopX + (f > 0 ? 4 : -6), torsoTopY + 3, 2, 20, RAMPS.COAT[3]);
-  b.tri(coatTopX + f * 1, torsoTopY + 2, coatTopX + f * 5, torsoTopY + 2, coatTopX + f * 3, torsoTopY + 9, RAMPS.PAPER[3]);
-  b.rect(hipX - 6, hipY - 5, 13, 3, RAMPS.COAT[0]);
-  b.rect(hipX + f * 2 - 1, hipY - 5, 3, 3, RAMPS.BRASS[3]);
-
-  // Archival leather satchel
-  const bagX = hipX - f * 6;
-  const bagY = hipY + 1 + (moving ? Math.sin(phase * 2) * 1.0 : 0);
-  b.style({ z: Z.HERO - 0.003, occ: 0, emis: 0, shade: 'flat', outline: null });
-  b.line(coatTopX + f * 4, torsoTopY + 3, bagX, bagY, 1.5, RAMPS.WALNUT[1]);
-  b.style({ z: Z.HERO - 0.004, occ: 0, emis: 0, shade: 'bevel', outline: 0x07090e });
-  b.rect(bagX - 5, bagY, 10, 9, RAMPS.WALNUT[2]);
-  b.style({ z: Z.HERO - 0.005, occ: 0, emis: 0, shade: 'flat', outline: null });
-  b.rect(bagX - 1, bagY + 4, 2, 2, RAMPS.BRASS[4]);
-
-  // Vermilion wool scarf (wind-reactive outdoors!)
-  b.style({ z: Z.HERO - 0.006, occ: 0, emis: 12, shade: 'flat', outline: 0x1a0808 });
-  b.rect(coatTopX - 5, torsoTopY - 1, 10, 5, RAMPS.SCARF[2]);
-  b.style({ z: Z.HERO - 0.007, occ: 0, emis: 14, shade: 'flat', outline: null });
+  // Flowing wind-reactive vermilion wool scarf tail trailing from collar!
+  b.style({ z: Z.HERO - 0.008, occ: 0, emis: 12, shade: 'flat', outline: null });
   for (let i = 0; i < 6; i++) {
     const col = i < 2 ? RAMPS.SCARF[3] : i < 4 ? RAMPS.SCARF[2] : RAMPS.SCARF[1];
-    b.line(reviewerAnim.scarfX[i], reviewerAnim.scarfY[i], reviewerAnim.scarfX[i + 1], reviewerAnim.scarfY[i + 1], 3.0 - i * 0.28, col);
+    b.line(reviewerAnim.scarfX[i], reviewerAnim.scarfY[i], reviewerAnim.scarfX[i + 1], reviewerAnim.scarfY[i + 1], 2.8 - i * 0.26, col);
   }
-
-  // Head & spectacles
-  const headX = coatTopX + f * 1;
-  const headY = torsoTopY - 8 + headTiltY;
-  b.style({ z: Z.HERO - 0.005, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  b.rect(coatTopX - 2, torsoTopY - 4, 4, 5, RAMPS.SKIN[2]);
-  b.ellipse(headX, headY, 5.4, 6.2, 0, RAMPS.SKIN[3]);
-  b.style({ z: Z.HERO - 0.007, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  b.ellipse(headX - f * 1.0, headY - 3.2, 6.2, 4.4, f * -0.12, RAMPS.HAIR[1]);
-  b.rect(headX - (f > 0 ? 6 : 0), headY - 4, 6, 8, RAMPS.HAIR[1]);
-  b.style({ z: Z.HERO - 0.008, occ: 0, emis: 0, shade: 'flat', outline: null });
-  b.rect(headX - 3, headY - 6, 6, 2, RAMPS.HAIR[3]);
-  const blink = (t % 3.9) > 3.78;
-  const eyeX = headX + f * 3;
-  const eyeY = headY - 0.5 + (pose === 'lookup' ? -1 : pose === 'read' ? 1 : 0);
-  if (!blink) {
-    b.style({ z: Z.HERO - 0.009, occ: 0, emis: 35, shade: 'flat', outline: null });
-    b.rect(eyeX - 1, eyeY - 1, 3, 3, RAMPS.COBALT[4]);
-    b.style({ z: Z.HERO - 0.0095, occ: 0, emis: 0, shade: 'flat', outline: null });
-    b.rect(eyeX, eyeY, 1, 1, 0x0b0e14);
-  } else {
-    b.rect(eyeX - 1, eyeY + 1, 2, 1, RAMPS.SKIN[1]);
-  }
-
-  // Near arm + dossier notebook in 'read' pose
-  const nearArmSwing = moving ? Math.sin(phase) * 8 * moveK : 0;
-  let nearHandX = hipX + f * (-1 + nearArmSwing);
-  let nearHandY = torsoTopY + 23;
-  if (pose === 'read') { nearHandX = coatTopX + f * (9 * pb); nearHandY = torsoTopY + 14 - 2 * pb; }
-  else if (pose === 'inspect') { nearHandX = coatTopX + f * (12 * pb); nearHandY = torsoTopY + 16; }
-  else if (pose === 'lookup') { nearHandX = coatTopX + f * (3 * pb); nearHandY = torsoTopY + 18; }
-  b.style({ z: Z.HERO - 0.008, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  b.capsule(coatTopX - f * 2, torsoTopY + 5, nearHandX, nearHandY, 2.7, 2.1, RAMPS.COAT[3]);
-  b.circle(nearHandX, nearHandY, 2.1, RAMPS.SKIN[3]);
-  if (pose === 'read' && pb > 0.35) {
-    b.style({ z: Z.HERO - 0.01, occ: 0, emis: 24, shade: 'flat', outline: 0x161210 });
-    b.rect(nearHandX + (f > 0 ? -1 : -8), nearHandY - 5, 9, 7, RAMPS.PAPER[4]);
-    b.style({ z: Z.HERO - 0.011, occ: 0, emis: 0, shade: 'flat', outline: null });
-    b.rect(nearHandX + (f > 0 ? 1 : -6), nearHandY - 3, 5, 1, RAMPS.VERMILION[3]);
+  // Subtle cobalt spectacle glint at eye level
+  if (p.blink === 0) {
+    const gx = Math.round(x + f * (reviewerRig.J.headU + 3));
+    const gy = Math.round(y - reviewerRig.J.headV - 1);
+    b.style({ z: Z.HERO - 0.012, occ: 0, emis: 38, shade: 'flat', outline: null });
+    b.rect(gx - 1, gy, 3, 2, RAMPS.COBALT[4]);
   }
 }
 
 /* --------------------------------------------------------------------------
-   5. LIVING MULTI-CHARACTER MONTREAL CAST (Zone II & Zone III Actors!)
+   5. LIVING MULTI-CHARACTER MONTREAL CAST (Zone I Memory + Zones II & III!)
    -------------------------------------------------------------------------- */
 function drawStreetActors(r, t) {
-  const b = r.batch;
-  const breathA = Math.sin(t * 2.0) * 0.6;
+  const camX = r.camera.x;
 
-  // 1) Jean-Talon Market Vendor behind pear stall (x = 758, y = FLOOR_Y, warm olive wool toque)
-  const vx = 758, vy = FLOOR_Y;
-  const rubHands = Math.sin(t * 4.5) * 1.4;
-  b.style({ z: Z.PROP + 0.004, occ: 0, emis: 0, shade: 'round', outline: 0x080a10 });
-  b.quad(vx - 7, vy - 50 + breathA, vx + 7, vy - 50 + breathA, vx + 8, vy - 44, vx - 8, vy - 44, RAMPS.BOOK_SAGE[2]);
-  b.ellipse(vx, vy - 56 + breathA, 5.2, 5.8, 0, RAMPS.SKIN[3]);
-  b.ellipse(vx, vy - 60 + breathA, 5.6, 3.5, 0, RAMPS.OXBLOOD[2]); // winter knit toque
-  b.rect(vx - 4 + rubHands, vy - 44, 8, 4, RAMPS.COAT[1]); // gloved hands warming
+  // 0) Zone I Opening Memory Echo — Woman in Grey Wool Coat standing in the doorway holding her elbows!
+  if (camX < 480 && worldState.spotlightPropId === 'r1-door') {
+    const hp = hanaRig.pose;
+    hp.turn = 1;
+    hp.legs = 'stand';
+    hp.breath = Math.round(Math.sin(t * 1.8));
+    hp.blink = (t % 4.6) > 4.46 ? 1 : 0;
+    hp.bow = 0.05;
+    // Arms crossed gently holding her own elbows ("holding her own elbows and said, 'The thing. For the hot.'")
+    hp.hands[0] = 3; hp.hands[1] = 32;
+    hp.hands[2] = 5; hp.hands[3] = 33;
+    hanaRig.build();
+    hanaRig.draw(r, 42, FLOOR_Y, Z.PROP - 0.006, 'hana_doorway');
+  }
 
-  // 2) Waiting Montreal Commuter at Bus Depot Bench (x = 1074, y = FLOOR_Y, winter parka + scarf)
-  const cx = 1074, cy = FLOOR_Y;
-  const sway = Math.sin(t * 1.1) * 0.8;
-  b.style({ z: Z.PROP - 0.012, occ: 0, emis: 0, shade: 'round', outline: 0x07090e });
-  b.capsule(cx - 2, cy - 22, cx - 5, cy - 3, 2.8, 2.2, RAMPS.TROUSER[1]);
-  b.capsule(cx + 2, cy - 22, cx + 4, cy - 3, 2.8, 2.2, RAMPS.TROUSER[2]);
-  b.quad(cx - 7, cy - 46 + breathA, cx + 7, cy - 46 + breathA, cx + 8, cy - 18, cx - 8, cy - 18, RAMPS.BOOK_BLUE[2]);
-  b.rect(cx - 5, cy - 48 + breathA, 10, 4, RAMPS.PAPER[3]); // pale scarf
-  b.ellipse(cx + sway * 0.4, cy - 55 + breathA, 5.0, 5.6, 0, RAMPS.SKIN[3]);
-  b.ellipse(cx + sway * 0.4, cy - 59 + breathA, 5.5, 3.6, 0, RAMPS.HAIR[1]);
+  // 1) Jean-Talon Market Vendor standing on wooden duckboard behind pear counter (clear silhouette!)
+  if (camX + VIEW_W > 620 && camX < 1340) {
+    const vp = vendorRig.pose;
+    const rub = Math.sin(t * 4.2) * 2.2;
+    vp.turn = -1;
+    vp.legs = 'none';
+    vp.breath = Math.round(Math.sin(t * 2.0));
+    vp.blink = (t % 3.7) > 3.58 ? 1 : 0;
+    vp.bow = 0.04;
+    vp.hands[0] = 7 + rub * 0.5; vp.hands[1] = 32 + Math.abs(rub) * 0.4;
+    vp.hands[2] = 9 - rub * 0.5; vp.hands[3] = 32;
+    vendorRig.build();
+    vendorRig.draw(r, 756, FLOOR_Y - 12, Z.PROP + 0.002, 'vendor');
 
-  // 3) Subtle distant figure in a grey wool coat walking far down the snowy street when Cluster C sampled
-  if (worldState.activeAlibi === 'C') {
-    const gx = 700 + Math.round(((t * 18) % 520));
-    const gy = FLOOR_Y - 12;
-    b.style({ z: Z.WALL - 0.008, occ: 0, emis: 12, shade: 'flat', outline: null });
-    b.rect(gx - 3, gy - 32, 7, 22, RAMPS.PLASTER[3]); // grey wool coat silhouette
-    b.rect(gx - 2, gy - 38, 5, 6, RAMPS.PLASTER[4]);
-    b.rect(gx - 2, gy - 10, 2, 10, RAMPS.STEEL[1]);
-    b.rect(gx + 1, gy - 10, 2, 10, RAMPS.STEEL[1]);
+    // 2) Waiting Montreal Commuter seated on cold STM bus shelter bench (x = 1072, y = FLOOR_Y)
+    const cp = commuterRig.pose;
+    cp.turn = -1;
+    cp.legs = 'sit';
+    cp.seat = 22;
+    cp.bow = 0.14;
+    cp.breath = Math.round(Math.sin(t * 1.7 + 0.8));
+    cp.blink = (t % 5.1) > 4.96 ? 1 : 0;
+    cp.hands[0] = 6; cp.hands[1] = 28;
+    cp.hands[2] = 5; cp.hands[3] = 29;
+    commuterRig.build();
+    commuterRig.draw(r, 1072, FLOOR_Y, Z.PROP - 0.012, 'commuter');
+
+    // 3) Distant grey-wool-coat figure walking calmly through the night snow when Cluster C is sampled
+    if (worldState.activeAlibi === 'C') {
+      const gx = 710 + Math.round(((t * 16) % 500));
+      const hp = hanaRig.pose;
+      hp.turn = 1;
+      hp.legs = 'walk';
+      hp.stride = (t * 0.85) % 1;
+      hp.bow = 0.04;
+      hp.hands[0] = 3; hp.hands[1] = 31;
+      hp.hands[2] = NaN; hp.hands[3] = NaN;
+      hanaRig.build();
+      hanaRig.draw(r, gx, FLOOR_Y - 2, Z.WALL - 0.012, 'hana_street');
+    }
   }
 }
 
 function drawMinaSeo(r, t) {
+  if (r.camera.x + VIEW_W < 1220 || r.camera.x > 1960) return;
   const b = r.batch;
-  const mx = 1408;
-  const my = FLOOR_Y;
-  const breath = Math.sin(t * 1.9 + 1.1) * 0.5;
+  const mx = 1408, my = FLOOR_Y;
   const alertLook = worldState.minaAlertTimer > 0;
   const glanceUp = alertLook || Math.sin(t * 0.42) > 0.72;
   const typing = !glanceUp;
-  const typeOsc = typing ? Math.sin(t * 14) * 1.1 : 0;
+  const typeOsc = typing ? Math.sin(t * 15) * 1.1 : 0;
 
-  // Chair & legs tucked cleanly behind the desk plane
-  b.style({ z: Z.PROP + 0.006, occ: 0, emis: 0, shade: 'bevel', outline: 0x090c10 });
-  b.rect(mx + 6, my - 56, 9, 32, RAMPS.STEEL[1]);
-  b.rect(mx + 2, my - 24, 12, 5, RAMPS.STEEL[2]);
-  b.rect(mx + 7, my - 19, 3, 16, RAMPS.STEEL[2]);
-  b.rect(mx + 1, my - 3, 15, 3, RAMPS.STEEL[1]);
+  // Ergonomic high drafting office chair neatly behind Mina
+  b.style({ z: Z.PROP + 0.008, occ: 0, emis: 0, shade: 'bevel', outline: 0x090c10 });
+  b.rect(mx + 8, my - 64, 8, 30, RAMPS.STEEL[1]);
+  b.rect(mx + 2, my - 34, 14, 5, RAMPS.STEEL[2]);
+  b.rect(mx + 8, my - 29, 3, 26, RAMPS.STEEL[2]);
+  b.rect(mx + 2, my - 3, 16, 3, RAMPS.STEEL[1]);
 
-  b.style({ z: Z.PROP + 0.004, occ: 0, emis: 0, shade: 'round', outline: 0x090c10 });
-  b.capsule(mx + 2, my - 22, mx - 8, my - 5, 3.0, 2.3, RAMPS.TROUSER[1]);
-  b.rect(mx - 12, my - 5, 7, 3, RAMPS.STEEL[0]);
+  // Seated articulated Dr. Mina Seo positioned cleanly ABOVE the y=252 table top, hands down on keyboard!
+  const mp = minaRig.pose;
+  mp.turn = -1;
+  mp.legs = 'sit';
+  mp.seat = 24;
+  mp.bow = glanceUp ? 0.04 : 0.16;
+  mp.nod = glanceUp ? -0.18 : 0.14;
+  mp.look = glanceUp ? 1 : 0;
+  mp.breath = Math.round(Math.sin(t * 1.9 + 1.1));
+  mp.blink = (t % 3.8) > 3.68 ? 1 : 0;
+  mp.hands[0] = 17; mp.hands[1] = 35 + typeOsc;
+  mp.hands[2] = 14; mp.hands[3] = 36 - typeOsc;
+  minaRig.build();
+  minaRig.draw(r, mx, my - 10, Z.PROP - 0.022, 'mina');
 
-  // Upper torso & head sitting cleanly ABOVE the desk (y=252) with foreground Z so paper never overlaps her face!
-  b.style({ z: Z.PROP - 0.024, occ: 0, emis: 0, shade: 'round', outline: 0x090c10 });
-  b.quad(mx - 6, my - 58 + breath, mx + 7, my - 58 + breath, mx + 7, my - 46, mx - 6, my - 46, RAMPS.SLATE[2]);
-  b.style({ z: Z.PROP - 0.025, occ: 0, emis: 22, shade: 'flat', outline: null });
-  b.rect(mx - 6, my - 56 + breath, 2, 11, RAMPS.TEAL[3]);
-  b.rect(mx - 4, my - 58 + breath, 4, 3, RAMPS.PAPER[4]);
-
-  const hx = mx - 2;
-  const hy = my - 66 + breath + (glanceUp ? -1.4 : 0.6);
-  b.style({ z: Z.PROP - 0.026, occ: 0, emis: 0, shade: 'round', outline: 0x090c10 });
-  b.ellipse(hx, hy, 5.2, 5.8, 0, RAMPS.SKIN[3]);
-  b.ellipse(hx + 2.2, hy - 2.4, 5.6, 4.6, 0.15, RAMPS.HAIR[1]);
-  b.circle(hx + 7.2, hy - 2.0, 3.4, RAMPS.HAIR[1]);
-  b.style({ z: Z.PROP - 0.027, occ: 0, emis: 55, shade: 'flat', outline: null });
-  b.rect(hx - 5, hy - 1, 3, 3, RAMPS.TEAL[4]);
-
-  const handX = mx - 24;
-  const handY = my - 50 + typeOsc;
-  b.style({ z: Z.PROP - 0.028, occ: 0, emis: 0, shade: 'round', outline: 0x090c10 });
-  b.capsule(mx - 2, my - 54 + breath, handX, handY, 2.4, 2.0, RAMPS.SLATE[3]);
-  b.circle(handX - 1, handY, 2.0, RAMPS.SKIN[3]);
+  // Subtle teal reflection of laptop screen on Mina's spectacles
+  if (mp.blink === 0) {
+    const gx = Math.round(mx - minaRig.J.headU - 3);
+    const gy = Math.round((my - 10) - minaRig.J.headV - 1);
+    b.style({ z: Z.PROP - 0.028, occ: 0, emis: 52, shade: 'flat', outline: null });
+    b.rect(gx - 1, gy, 3, 2, RAMPS.TEAL[4]);
+  }
 }
 
 function drawDirectorTremblay(r, t) {
-  // Director Sylvie Tremblay standing in front of the unobstructed snowy courtyard window!
-  const b = r.batch;
+  if (r.camera.x + VIEW_W < 1220 || r.camera.x > 1960) return;
   const dx = 1528, dy = FLOOR_Y;
-  const breath = Math.sin(t * 1.7 + 0.4) * 0.55;
   const speaking = worldState.directorAlertTimer > 0;
-  const f = -1; // facing left toward Mina & Reviewer
-
-  b.style({ z: Z.PROP - 0.01, occ: 0, emis: 0, shade: 'round', outline: 0x0a0d12 });
-  // Legs
-  b.capsule(dx - 2, dy - 22, dx - 3, dy - 3, 2.8, 2.2, RAMPS.TROUSER[2]);
-  b.capsule(dx + 3, dy - 22, dx + 4, dy - 3, 2.8, 2.2, RAMPS.TROUSER[1]);
-  // Pale clinical wool blazer over dark turtleneck
-  b.quad(dx - 6, dy - 47 + breath, dx + 7, dy - 47 + breath, dx + 7, dy - 18, dx - 7, dy - 18, RAMPS.CREAM[3]);
-  b.style({ z: Z.PROP - 0.012, occ: 0, emis: 0, shade: 'flat', outline: null });
-  b.rect(dx - 4, dy - 46 + breath, 4, 18, RAMPS.SLATE[1]);
-  // Head + silver-streaked bob hair
-  const hx = dx + f * 1, hy = dy - 55 + breath + (speaking ? Math.sin(t * 9) * 0.7 : 0);
-  b.style({ z: Z.PROP - 0.013, occ: 0, emis: 0, shade: 'round', outline: 0x0a0d12 });
-  b.ellipse(hx, hy, 5.0, 5.6, 0, RAMPS.SKIN[3]);
-  b.ellipse(hx + 1.5, hy - 2.6, 5.8, 4.4, 0.1, RAMPS.PLASTER[3]);
-  b.rect(hx + 1, hy - 3, 5, 7, RAMPS.PLASTER[2]);
-  // Arm holding wooden clipboard (gestures slightly when speaking!)
-  const clipY = dy - 34 + (speaking ? Math.sin(t * 6) * 2.5 : 0);
-  b.style({ z: Z.PROP - 0.014, occ: 0, emis: 0, shade: 'round', outline: 0x0a0d12 });
-  b.capsule(dx - 2, dy - 42 + breath, dx - 11, clipY, 2.3, 2.0, RAMPS.CREAM[4]);
-  b.style({ z: Z.PROP - 0.015, occ: 0, emis: 12, shade: 'flat', outline: 0x161210 });
-  b.rect(dx - 16, clipY - 6, 8, 10, RAMPS.WALNUT[3]);
-  b.rect(dx - 15, clipY - 4, 6, 7, RAMPS.PAPER[4]);
+  const tp = tremblayRig.pose;
+  tp.turn = -1;
+  tp.legs = 'stand';
+  tp.breath = Math.round(Math.sin(t * 1.7 + 0.4));
+  tp.blink = (t % 4.4) > 4.28 ? 1 : 0;
+  tp.bow = 0.04;
+  tp.nod = speaking ? Math.sin(t * 7.5) * 0.12 : 0;
+  tp.hands[0] = 10; tp.hands[1] = 35 + (speaking ? Math.sin(t * 5.8) * 2.4 : 0);
+  tp.hands[2] = 6;  tp.hands[3] = 33;
+  tremblayRig.build();
+  tremblayRig.draw(r, dx, dy, Z.PROP - 0.012, 'tremblay');
 }
 
 /* --------------------------------------------------------------------------
@@ -561,11 +594,11 @@ function createSim(app) {
       });
 
       // === SCULPTED MONTREAL DEFERRED 2D LIGHTS (FXC-SAFE <= 10 PER SCREEN) ===
-      // Zone I (SLIAS 4F Office): Warm amber desk lamp & doorway vs cold window snow
+      // Zone I (SLIAS 4F Office): Silky warm banker's lamp & doorway vs cold window snow
       sim.life.add(createLamp({
-        name: 'r1_brass', x: 320, y: 234, color: hexToLinear(0xffbe68),
-        intensity: 0.80, radius: 195, soft: true, model: 'steady', important: true,
-        spill: { w: 180, h: 120, falloff: 0.72 },
+        name: 'r1_brass', x: 322, y: 234, color: hexToLinear(0xffbe68),
+        intensity: 0.68, radius: 225, soft: true, model: 'steady', important: true,
+        spill: { w: 190, h: 120, falloff: 0.72 },
       }));
       sim.life.add(createLamp({
         name: 'r1_door', x: 54, y: 210, color: hexToLinear(0xffb456),
@@ -646,6 +679,11 @@ function createSim(app) {
       sim.life.add(createPuffs({
         x: 2351, y: 194, preset: 'steam', len: 30,
         colors: [RAMPS.PAPER[4], RAMPS.BRASS[4], RAMPS.CREAM[3]],
+      }));
+      // 4b) Distant morning woodsmoke curling softly from neighboring Montreal duplex chimney in Zone IV!
+      sim.life.add(createPuffs({
+        x: 2496, y: 128, preset: 'steam', len: 48,
+        colors: [RAMPS.SKY_DAWN[4], RAMPS.SNOW[3], RAMPS.SKY_DAWN[2]],
       }));
       // 5) Overhead Montreal winter street power lines swaying between streetlamps in Zone II!
       sim.life.add(createSpan({ x0: 672, y0: 84, x1: 996, y1: 84, sag: 24, preset: 'cable', colors: RAMPS.STEEL }));
@@ -1129,22 +1167,34 @@ function drawMontrealAtmosphereFx(r, t) {
     fx.mirror(1292, FLOOR_Y + 2, 616, 36, FLOOR_Y, 0x7a8894, 0.20, 0);
   }
 
-  // ZONE IV: Pale Winter Morning Sky Backdrop (Zone IV ONLY — zero sky seam in Zones I-III!) + Sunbeams + Porch Warmth!
+  // ZONE IV: Luminous Pale Rose-Gold & Powder-Blue Montreal Winter Sunrise + Sunbeams + Porch Warmth!
   if (camX + VIEW_W > 1900) {
-    // Smooth pale winter Montreal dawn sky over Zone IV's open porch & behind Room 4E window
+    // 6-band painterly Montreal winter dawn sky (lavender-blue zenith -> powder blue -> pale rose-apricot sunrise!)
     fx.style({ blend: 'alpha', z: 0.94 });
-    fx.rect(2080, 0, 480, 74, 0x5c7894, 0.88);
-    fx.rect(2080, 74, 480, 72, 0x8ea8bc, 0.88);
-    fx.rect(2080, 146, 480, 158, 0xc8d8e4, 0.84);
+    fx.rect(2080, 0,   480, 42, 0x455c78, 0.92);
+    fx.rect(2080, 42,  480, 38, 0x67809a, 0.92);
+    fx.rect(2080, 80,  480, 36, 0x90a8ba, 0.92);
+    fx.rect(2080, 116, 480, 34, 0xc0c8ce, 0.92);
+    fx.rect(2080, 150, 480, 36, 0xe8cdb8, 0.90);
+    fx.rect(2080, 186, 480, 118, 0xf6e6d6, 0.88);
+    // Sculpted flat-bottomed rose-lit dawn stratocumulus clouds (NO geometric ovals!)
+    fx.rect(2434, 68, 76, 5, 0xebd6c8, 0.34);
+    fx.rect(2446, 63, 48, 5, 0xf4e3d6, 0.36);
+    fx.rect(2458, 59, 24, 4, 0xfaf0e6, 0.32);
+    fx.rect(2352, 94, 86, 5, 0xf2dfd0, 0.30);
+    fx.rect(2368, 89, 52, 5, 0xf7e8dc, 0.32);
+    fx.rect(2464, 158, 96, 146, 0x3b4858, 0.82);
+    fx.rect(2462, 154, 100, 6, 0xeef4f8, 0.90);
+    fx.rect(2490, 130, 12, 26, 0x4e302b, 0.88); // chimney emitting live morning woodsmoke!
     // Pale winter dawn light veil behind Room 4E window
     fx.style({ blend: 'alpha', z: Z.WALL + 0.04 });
-    fx.rect(2084, 44, 152, 174, 0xdce8f0, 0.54);
+    fx.rect(2084, 44, 152, 174, 0xeae6dc, 0.48);
     fx.style({ blend: 'add', z: Z.PROP - 0.028, air: true });
     fx.veilStyle({ levels: 3, cell: [6, 46], grain: 0.35, edge: 0.52, dither: 0.24, turn: 'axis', seed: 41 });
-    fx.plume(2122, 54, 2216, FLOOR_Y, 24, 52, 0xfff5dc, 0.16, 0, 0.42, 0, t * 3);
-    fx.plume(2182, 54, 2270, FLOOR_Y, 24, 50, 0xfff5dc, 0.15, 0, 0.42, 0, t * 3);
+    fx.plume(2122, 54, 2216, FLOOR_Y, 24, 54, 0xfff2d2, 0.17, 0, 0.42, 0, t * 3);
+    fx.plume(2182, 54, 2270, FLOOR_Y, 24, 52, 0xfff2d2, 0.16, 0, 0.42, 0, t * 3);
     // Warm golden light spilling out of the duplex kitchen window onto the snowy porch!
-    fx.plume(2368, 176, 2368, FLOOR_Y, 32, 74, 0xffc66e, 0.18, 0, 0.44, 0, 0);
+    fx.plume(2368, 176, 2368, FLOOR_Y, 34, 78, 0xffc66e, 0.19, 0, 0.44, 0, 0);
     // Radiator shimmer in Room 4E
     fx.style({ z: Z.PROP - 0.015 });
     fx.shimmerStyle({ row: 1, cell: 24, edge: 0.35, parallax: 1, seed: 44 });

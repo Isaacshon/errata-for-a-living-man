@@ -132,7 +132,7 @@
       spotlight: "r2-market",
       locEn: "Rue Saint-Laurent · Jean-Talon Stall", locKr: "생로랑 거리 · 장탈롱 시장 가판대",
       voiceEn: "OUTDOORS · JEAN-TALON MARKET (−9°C)", voiceKr: "야외 현장 · 장탈롱 시장 천막 아래 (−9°C)",
-      cue: { x: 758, y: 222, speakerEn: "MARKET VENDOR", speakerKr: "시장 상인", textEn: "“Four pounds, Monsieur? The soft ones?”", textKr: "“무른 배로 4파운드요? 봉투가 찢어질 텐데.”", propId: "r2-market" },
+      cue: { x: 756, y: 186, speakerEn: "MARKET VENDOR", speakerKr: "시장 상인", textEn: "“Four pounds, Monsieur? The soft ones?”", textKr: "“무른 배로 4파운드요? 봉투가 찢어질 텐데.”", propId: "r2-market" },
     },
     {
       id: 7, act: "ACT II", doc: "doc2", camX: 640, align: "left", x: 906, pose: "inspect", facing: 1,
