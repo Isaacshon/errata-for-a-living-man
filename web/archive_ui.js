@@ -35,38 +35,38 @@
     {
       index: 0, beforeBeat: 0, camFrom: 0, camTo: 0,
       kickerEn: "ACT I · ZONE I · SAINT-LAURENT INSTITUTE (4F)",
-      kickerKr: "제1막 · 제1구역 · 생로랑 통계연구소 4층",
+      kickerKr: "제1막 · 생로랑 응용통계연구소 4층",
       titleEn: "The Thing for the Hot",
       titleKr: "그거. 뜨거운 거.",
       subEn: "December 2, 2026 · Snow clicks against the north glass of Isaac Sohn's overheated office.",
-      subKr: "2026년 12월 2일 · 과열된 아이작 손의 4층 연구실 북쪽 유리창에 눈이 부딪힌다.",
+      subKr: "2026년 12월 2일 · 후끈한 아이작 손의 4층 연구실, 북쪽 유리창에 눈발이 부딪힌다.",
     },
     {
       index: 1, beforeBeat: 6, camFrom: 80, camTo: 600,
       kickerEn: "ACT II · ZONE II · RUE SAINT-LAURENT (−9°C)",
-      kickerKr: "제2막 · 제2구역 · 영하 9°C 생로랑 거리",
+      kickerKr: "제2막 · 영하 9도의 생로랑 거리",
       titleEn: "Out in the Salted Slush",
-      titleKr: "눈 내리는 생로랑 거리로",
+      titleKr: "소금기 어린 눈길 위로",
       subEn: "Outside the glass exit, Jean-Talon's awning, Pharmacie Saint-Laurent, and the public K-0.9999 street kiosk.",
-      subKr: "유리 출구 밖, 장탈롱 시장 천막과 생로랑 약국, 그리고 꺼지지 않은 K-0.9999 거리 단말기.",
+      subKr: "유리 출구 너머 장탈롱 시장의 줄무늬 천막과 생로랑 약국, 그리고 꺼지지 않은 K-0.9999 거리 단말기.",
     },
     {
       index: 2, beforeBeat: 10, camFrom: 960, camTo: 1240,
       kickerEn: "ACT III · ZONE III · RÉSIDENCE SAINT-VIATEUR",
-      kickerKr: "제3막 · 제3구역 · 생비아퇴르 요양원",
+      kickerKr: "제3막 · 생비아퇴르 요양원",
       titleEn: "Three Straight Lines in the Winter",
-      titleKr: "겨울 안뜰과 세 갈래 길",
+      titleKr: "겨울을 지나 세 갈래로",
       subEn: "Dr. Mina Seo's Draft 7 audit, Director Sylvie Tremblay by the snowy courtyard glass, and the 02:51 log.",
-      subKr: "미나 서 박사의 7차 감사 초고, 눈 내리는 안뜰 창 앞의 트랑블레 원장, 그리고 새벽 02:51의 로그.",
+      subKr: "미나 서 박사의 감사 보고서 7차 초고, 눈 내리는 안뜰 창가의 트랑블레 원장, 그리고 새벽 2시 51분의 기록.",
     },
     {
       index: 3, beforeBeat: 16, camFrom: 1440, camTo: 1920,
       kickerEn: "ACT IV · ZONE IV · ROOM 4E & MONTREAL DUPLEX PORCH",
-      kickerKr: "제4막 · 제4구역 · 4E호와 눈 쌓인 듀플렉스 현관",
+      kickerKr: "제4막 · 4E호와 눈 쌓인 듀플렉스 현관",
       titleEn: "Definitions Without Headwords",
       titleKr: "표제어 없는 뜻풀이",
       subEn: "Pale Montreal winter dawn. Two unmatched notebooks on the sill, and a warm kitchen window past the screen door.",
-      subKr: "창백한 몬트리올의 겨울 아침. 창턱의 노트 두 권, 그리고 방충문 너머 불 켜진 부엌 창문.",
+      subKr: "창백한 몬트리올의 겨울 새벽. 창턱 위 짝 없는 노트 두 권, 방충문 너머 불 켜진 부엌 창문.",
     },
   ];
 
@@ -179,14 +179,14 @@
       spotlight: "r3-director",
       locEn: "Courtyard Corridor · Dec 6 (2/2)", locKr: "안뜰 유리창 앞 · 12월 6일 면담 (2/2)",
       voiceEn: "DIRECTOR SYLVIE TREMBLAY · RÉSIDENCE SAINT-VIATEUR", voiceKr: "실비 트랑블레 원장 · 생비아퇴르 요양원",
-      cue: { x: 1528, y: 224, speakerEn: "DIR. TREMBLAY", speakerKr: "트랑블레 원장", textEn: "“You work with numbers. I work with winter.”", textKr: "“박사님은 숫자를 다루지만, 난 겨울을 다뤄요.”", propId: "r3-director" },
+      cue: { x: 1528, y: 224, speakerEn: "DIR. TREMBLAY", speakerKr: "트랑블레 원장", textEn: "“You work with numbers. I work with winter.”", textKr: "“박사님은 숫자를 보시지만, 저는 겨울을 봅니다.”", propId: "r3-director" },
     },
     {
       id: 13, act: "ACT III", doc: "doc3", camX: 1360, align: "left", nearGap: 108, x: 1716, pose: "lookup", facing: 1,
       spotlight: "r3-scope",
       locEn: "Corridor Wall · 160-Particle Scope", locKr: "복도 우측 벽면 · 160입자 스코프",
       voiceEn: "DOCUMENT III · SECTION 2", voiceKr: "문서 III · 2절 (안개 vs 세 갈래 길)",
-      cue: { x: 1789, y: 126, speakerEn: "WALL SCOPE · CLICK TO CYCLE", speakerKr: "벽면 스코프 · 클릭해 전환", textEn: "Ignorance scatters. This has three straight lines.", textKr: "무지는 흩어지지만, 이건 정확히 세 갈래입니다.", propId: "r3-scope" },
+      cue: { x: 1789, y: 126, speakerEn: "WALL SCOPE · CLICK TO CYCLE", speakerKr: "벽면 스코프 · 클릭해 전환", textEn: "Ignorance scatters. This has three straight lines.", textKr: "모르면 흩어집니다. 이건 정확히 세 갈래예요.", propId: "r3-scope" },
     },
     {
       id: 14, act: "ACT III", doc: "doc3", camX: 1380, align: "left", nearGap: 108, x: 1746, pose: "read", facing: 1,
@@ -217,7 +217,7 @@
       spotlight: "r4-sill",
       locEn: "Room 4E · Sunlit Sill & Orange Chair", locKr: "4E호 · 창턱과 주황색 플라스틱 의자",
       voiceEn: "ISAAC'S NAVY NOTEBOOK · SHEETS 5–9", voiceKr: "아이작의 남색 노트 · 16일 밤의 기록",
-      cue: { x: 2224, y: 224, speakerEn: "ROOM 4E · SIXTEEN NIGHTS", speakerKr: "4E호 · 열여섯 번의 밤", textEn: "“Tell him I still know what insufferable means.”", textKr: "“난 아직 ‘참을 수 없다’는 단어 뜻은 안다고 전해.”", propId: "r4-sill" },
+      cue: { x: 2224, y: 224, speakerEn: "ROOM 4E · SIXTEEN NIGHTS", speakerKr: "4E호 · 열여섯 번의 밤", textEn: "“Tell him I still know what insufferable means.”", textKr: "“나 아직 ‘가관이다’라는 말 뜻은 안다고 전해.”", propId: "r4-sill" },
     },
     {
       id: 18, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", nearGap: 108, x: 2178, pose: "inspect", facing: 1,
@@ -225,14 +225,14 @@
       gateCheck: (st) => st.filedPins.includes("PIN-05") || st.overrideUnlocked,
       locEn: "Room 4E · Sheet 8 & SB-2023-0417", locKr: "4E호 · 시트 8과 2023년 음성 동의서",
       voiceEn: "SHEET 8 · THE UNWRITTEN ERRATUM", voiceKr: "시트 8 · 차마 고치지 못한 한 줄",
-      cue: { x: 2158, y: 194, speakerEn: "TWO NOTEBOOKS · 6 PENCILS", speakerKr: "짝 없는 노트 두 권 · 연필 여섯 자루", textEn: "Signed April 17, 2023 — with assistance", textKr: "2023년 4월 17일 — 보조 하에 서명됨", propId: "r4-sill" },
+      cue: { x: 2158, y: 194, speakerEn: "TWO NOTEBOOKS · 6 PENCILS", speakerKr: "짝 없는 노트 두 권 · 연필 여섯 자루", textEn: "Signed April 17, 2023 — with assistance", textKr: "2023년 4월 17일 · 보조 서명", propId: "r4-sill" },
     },
     {
       id: 19, act: "ACT IV", doc: "doc4", camX: 1920, align: "right", nearGap: 108, x: 2216, pose: "read", facing: -1,
       spotlight: "r4-sill",
       locEn: "Room 4E · Hana's Sage Notebook", locKr: "4E호 · 하나의 쑥색 노트",
-      voiceEn: "HANA SOHN · UNCONTESTED HAND", voiceKr: "하나 손 · 누구의 대필도 아닌 그녀의 목소리",
-      cue: { x: 2122, y: 196, speakerEn: "HANA'S SAGE NOTEBOOK", speakerKr: "하나의 쑥색 노트", textEn: "“Bring the grey coat. Don't ask me twice.”", textKr: "“회색 코트 챙겨. 두 번 묻지 마.”", propId: "r4-sill" },
+      voiceEn: "HANA SOHN · UNCONTESTED HAND", voiceKr: "하나 손 · 자기 손으로 쓴 기록",
+      cue: { x: 2122, y: 196, speakerEn: "HANA'S SAGE NOTEBOOK", speakerKr: "하나의 쑥색 노트", textEn: "“Bring the grey coat. Don't ask me twice.”", textKr: "“회색 코트 챙겨. 두 번 묻지 말고.”", propId: "r4-sill" },
     },
     {
       id: 20, act: "ACT IV", doc: "doc4", camX: 1920, align: "left", nearGap: 108, x: 2354, pose: "inspect", facing: 1,
@@ -242,15 +242,15 @@
       gatePromptKr: "시트 10의 “not” 위를 드래그하거나 오른쪽 현관 탁자를 클릭하세요",
       gateBtnEn: "Trace Strike on Sheet 10", gateBtnKr: "시트 10 취소선 그어보기",
       locEn: "Snowy Duplex Porch · Sheet 10", locKr: "눈 쌓인 듀플렉스 현관 · 시트 10",
-      voiceEn: "SHEET 10 OF 10 · 2B GRAPHITE", voiceKr: "시트 10 / 10 · 2B 흑연 원고",
+      voiceEn: "SHEET 10 OF 10 · 2B GRAPHITE", voiceKr: "시트 10 / 10 · 2B 연필 원고",
       cue: { x: 2366, y: 222, speakerEn: "CLICK OR DRAG · SHEET 10", speakerKr: "현관 탁자 · 시트 10", textEn: "She can [not] choose.", textKr: "She can [not] choose.", propId: "r4-sheet10" },
     },
     {
       id: 21, act: "ACT IV", doc: "doc4", camX: 1920, align: "center", x: 2480, pose: "idle", facing: 1,
       spotlight: "r4-sign",
-      locEn: "Porch Steps · Case 19-B Countersignature", locKr: "눈 쌓인 현관 계단 · 최종 제2서명",
-      voiceEn: "SLIAS OFFICE OF COMPLIANCE · FINAL RULING", voiceKr: "SLIAS 감사실 · 최종 처분 및 부서(副署)",
-      cue: { x: 2496, y: 204, speakerEn: "CASE 19-B · SECOND SIGNATURE", speakerKr: "파일 19-B · 제2서명 대기", textEn: "Awaiting Reviewer SLIAS-REV-02", textKr: "감사관 SLIAS-REV-02 판결 대기 중", propId: "r4-sign" },
+      locEn: "Porch Steps · Case 19-B Countersignature", locKr: "눈 쌓인 현관 계단 · 최종 확인 서명",
+      voiceEn: "SLIAS OFFICE OF COMPLIANCE · FINAL RULING", voiceKr: "SLIAS 감사실 · 최종 처분 및 확인 서명",
+      cue: { x: 2496, y: 204, speakerEn: "CASE 19-B · SECOND SIGNATURE", speakerKr: "사건 19-B · 최종 서명 대기", textEn: "Awaiting Reviewer SLIAS-REV-02", textKr: "검토자 SLIAS-REV-02 결정 대기", propId: "r4-sign" },
     },
   ];
 
@@ -725,7 +725,7 @@
     if (pid === "PIN-04") {
       msg = t(
         "M. Seo margin note: \"Every erratum you file is copied to the police liaison. I should have said so on page one.\"",
-        "미나 서 여백 메모: \"당신이 제출하는 정오표는 전부 경찰 연락관에게 복사됩니다. 첫 페이지에 말했어야 했는데.\""
+        "미나 서의 여백 메모: \"당신이 여기서 제출하는 정오표는 모두 경찰 연락관에게 그대로 전달됩니다. 첫 장에 미리 밝혔어야 했는데.\""
       );
     }
     if (!wasFullBefore && isDoc4FullUnlocked()) {
@@ -869,7 +869,7 @@
       <div class="world-gate-bar ${gated ? "" : "is-done"}" data-role="world-gate-bar">
         <span class="world-gate-msg">
           ${gated
-            ? `<strong>${t("INTERACT IN SCENE", "장면 오브젝트 체험")}</strong> &middot; ${t(b.gatePromptEn, b.gatePromptKr)}`
+            ? `<strong>${t("IN THE SCENE", "장면 살펴보기")}</strong> &middot; ${t(b.gatePromptEn, b.gatePromptKr)}`
             : `<strong>&#10003; ${t("OBSERVED", "확인 완료")}</strong> &middot; ${t(doneEn, doneKr)}`}
         </span>
         ${gated ? `<button type="button" class="btn-stamp" data-gate-action="${actionAttr}">${t(b.gateBtnEn, b.gateBtnKr)}</button>` : ""}
@@ -964,7 +964,7 @@
         <div class="beat-prose">
           <p>${t(
             `The last time I saw Isaac Sohn, a woman in a grey coat was trying to name his kettle. She stood in the doorway of his fourth-floor office holding her own elbows and said, &ldquo;The thing. For the hot.&rdquo;`,
-            `내가 아이작 손을 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo;`
+            `아이작 손을 마지막으로 본 날, 회색 코트 차림의 여자가 주전자 이름을 떠올리지 못하고 있었다. 4층 연구실 문턱에 서서 두 팔꿈치를 감싸 쥔 채 여자가 중얼거렸다. &ldquo;그거. 뜨거운 거.&rdquo;`
           )}</p>
         </div>`;
     } else if (idx === 1) {
@@ -972,24 +972,24 @@
         <div class="beat-prose">
           <p>${t(
             `Isaac did not give her the word. He filled the kettle, set it on its base, and stood beside her until it clicked off. I had interviewed him nine times by then. I had never seen him wait for anything. Afterward he told me she was a lexicographer he used to work with, and I wrote that down.`,
-            `아이작은 단어를 대신 말해주지 않았다. 주전자에 물을 채워 받침대에 올리고, 딸깍 소리가 날 때까지 말없이 그녀 곁에 서 있었다. 나는 그때까지 그를 아홉 번 인터뷰했지만, 그가 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 그녀가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그대로 수첩에 적었다.`
+            `아이작은 대신 단어를 일러 주지 않았다. 묵묵히 주전자에 물을 채워 받침대에 올려놓고, 스위치가 딸깍 내려갈 때까지 여자의 곁을 지켰다. 그날까지 나는 그를 아홉 번이나 인터뷰했지만, 그가 그렇게 잠자코 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 여자가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그 말을 그대로 수첩에 받아 적었다.`
           )}</p>
           <p>${t(
             `The Institute now asks me to finish this notice by choosing one word for a bracket&mdash;Isaac Sohn, 54, <button type="button" class="unresolved-bracket" data-bracket-info="true">[died | disappeared]</button> on or about November 17 in Montreal&mdash;and I have been sitting here for some time with the cursor in it.`,
-            `연구소는 이제 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 한다&mdash;아이작 손(54), 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>&mdash;나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`
+            `이제 연구소는 괄호 속 단어 하나를 골라 이 부고를 마감해 달라고 요구한다&mdash;아이작 손, 향년 54세, 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>&mdash;나는 한참째 그 괄호 안에 커서를 세워 둔 채 앉아 있다.`
           )}</p>
         </div>
-        ${renderWorldGateBar(1, "kettle", "Steam rose from the kettle beside the two mismatched mugs.", "짝이 다른 두 머그컵 옆 주전자에서 김이 올랐습니다.")}`;
+        ${renderWorldGateBar(1, "kettle", "Steam rose from the kettle beside the two mismatched mugs.", "짝이 다른 두 머그컵 옆 주전자에서 김이 피어올랐습니다.")}`;
     } else if (idx === 2) {
       body = `
         <div class="beat-prose">
           <p>${t(
             `He called it four nines. &ldquo;Ninety-nine point nine nine percent,&rdquo; he told me in October 2024 while snow clicked against the north glass. &ldquo;Fifty-two minutes and thirty-five seconds a year of not being myself.&rdquo; He poured water into two mismatched mugs and set the cracked blue one closer to the door.`,
-            `그는 그것을 ‘포 나인스(Four Nines)’라 불렀다. 2024년 10월, 북쪽 유리창에 눈이 부딪히던 날 그가 말했다. &ldquo;99.99퍼센트. 일 년에 나답지 않게 굴 수 있는 시간은 딱 52분 35초죠.&rdquo; 그는 짝이 다른 머그컵 두 개에 물을 따르고, 금 간 파란 컵을 문 쪽으로 밀어 두었다.`
+            `그는 그것을 ‘포 나인스’라 불렀다. 2024년 10월, 북쪽 유리창에 눈발이 부딪히던 날 그가 말했다. &ldquo;99.99퍼센트. 일 년에 나답지 않게 굴 수 있는 시간이 딱 52분 35초 남는 셈입니다.&rdquo; 그는 짝이 다른 머그컵 두 개에 뜨거운 물을 따르고, 가장자리가 이 빠진 파란 컵을 문 쪽으로 밀어 두었다.`
           )}</p>
           <p>${t(
             `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;The exception is the error,&rdquo; ran the epigraph on page one of his 2016 monograph.</span> When I quoted it back to him, he stared at his watch and said, &ldquo;It sounds cleaner in print than it did in a kitchen.&rdquo;`,
-            `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;예외가 곧 오류다(The exception is the error).&rdquo; 그의 2016년 저서 첫 페이지 제사였다.</span> 내가 그 문장을 읽어주자 그는 손목시계를 내려다보며 말했다. &ldquo;부엌에서 들릴 때보다 인쇄해 놓으니 훨씬 깔끔하군요.&rdquo;`
+            `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;예외가 곧 오류다.&rdquo; 2016년에 낸 저서 첫 페이지 제사였다.</span> 내가 그 구절을 읊어 주자 그는 손목시계를 내려다보며 말했다. &ldquo;부엌에서 들리던 때보다 활자로 찍어 놓으니 훨씬 그럴듯하군요.&rdquo;`
           )}</p>
         </div>`;
     } else if (idx === 3) {
@@ -997,13 +997,13 @@
         <div class="action-bar" style="margin:0 0 0.75rem;">
           <span class="action-bar-label">${t("Upper drawer artifact (4.85 b/tok):", "상단 서랍 유물 (4.85 b/tok):")}</span>
           <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">
-            Surprisal X-Ray: ${state.heatMapOn ? "On" : "Off"}
+            ${t("Surprisal X-Ray", "문장 예측도 X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}
           </button>
         </div>
         <div class="beat-prose ${state.heatMapOn ? "heat-on" : ""}">
           <p><span class="heat-seg" data-band="hot">${t(
             `Inside his upper right desk drawer sat a rubber-banded stack of unlined cotton index cards. The top card bore two handwritten Korean syllables&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;with no date, gloss, or street number. When I asked what it meant, Sohn slid the drawer shut with his hip and asked whether I took sugar.`,
-            `오른쪽 상단 서랍 안에는 고무줄로 묶인 무지 면지 색인 카드가 들어 있었다. 맨 위 카드에는 날짜도 뜻풀이도 주소도 없이 손으로 쓴 한글 두 글자&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;만 적혀 있었다. 무슨 뜻이냐고 묻자, 아이작은 엉덩이로 서랍을 밀어 닫으며 설탕을 넣느냐고 되물었다.`
+            `오른쪽 맨 위 서랍에는 고무줄로 묶인 줄 없는 면지 색인 카드 뭉치가 들어 있었다. 맨 위 카드에는 날짜도, 뜻풀이도, 집 주소도 없이 연필로 눌러 쓴 한글 두 글자&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;만 적혀 있었다. 무슨 뜻이냐고 묻자, 아이작은 엉덩이로 서랍을 툭 밀어 닫으며 차에 설탕을 넣느냐고 되물었다.`
           )}</span></p>
         </div>
         <section class="inline-card-box" style="margin:0.85rem 0 0; padding:0.75rem 0.9rem;" aria-label="Unlined 3x5 cotton index card">
@@ -1019,22 +1019,22 @@
                 <div class="pixel-card-stack"><div class="pixel-card-sheet"><div class="pixel-rubber-band"></div><span class="card-graphite-word">참집</span><span class="pixel-card-tag">3&times;5 RAG &middot; 2B</span></div></div>
               </div>
               <div class="card-face card-face-back">
-                <div class="card-verso-paper"><span class="verso-corner">1979 &middot; &mdash;</span><p class="verso-note">[ VERSO BLANK &mdash; NO DEFINITION OR ADDRESS ]</p></div>
+                <div class="card-verso-paper"><span class="verso-corner">1979 &middot; &mdash;</span><p class="verso-note">${t("[ VERSO BLANK — NO DEFINITION OR ADDRESS ]", "[ 뒷면 공백 — 뜻풀이도 주소도 없음 ]")}</p></div>
               </div>
             </div>
           </div>
         </section>
-        ${renderWorldGateBar(3, "drawer", "Card #01 inspected. Verso carries only 1979 and a dash.", "카드 #01 확인 완료. 뒷면엔 1979년과 대시(—)뿐입니다.")}`;
+        ${renderWorldGateBar(3, "drawer", "Card #01 inspected. Verso carries only 1979 and a dash.", "카드 #01 확인 완료. 뒷면에는 1979년과 짧은 줄표(—)뿐입니다.")}`;
     } else if (idx === 4) {
       body = `
         <div class="beat-prose">
           <p>${t(
             `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">On November 12, according to the SLIAS faculty calendar, Sohn delivered his keynote in Zurich.</span>`,
-            `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">SLIAS 교수 일정표에 따르면 아이작은 11월 12일 취리히 심포지엄 기조연설을 했다.</span>`
+            `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">연구소 교수 일정표에 따르면 아이작 손은 11월 12일 취리히 심포지엄에서 기조연설을 맡았다.</span>`
           )}</p>
           <p>${t(
             `Yet when I caught his colleague Dr. Laurent Deschamps outside the Saint-Laurent subway stairs on December 1, sleet blowing sideways between us, Deschamps laughed under his collar. &ldquo;Zurich? Desmond, he never got on the plane. He emailed me his slides at eleven the night before and turned his phone off. I stood on a Swiss stage reading another man's jokes to two hundred people.&rdquo;`,
-            `하지만 12월 1일 진눈깨비가 가로로 들이치던 생로랑 지하철 계단 앞에서 만난 동료 로랑 데샹 박사는 코웃음을 쳤다. &ldquo;취리히? 데스몬드, 그 사람 비행기조차 안 탔어. 전날 밤 11시에 슬라이드만 메일로 보내고 전화기를 꺼버렸다고. 내가 스위스 강단에 서서 남의 농담을 200명 앞에서 대독했어.&rdquo;`
+            `그러나 12월 1일 진눈깨비가 가로로 들이치던 생로랑 지하철 계단 앞에서 마주친 동료 로랑 데샹 박사는 코트 깃 아래로 헛웃음을 흘렸다. &ldquo;취리히? 데스몬드, 그 사람 비행기조차 타지 않았어. 전날 밤 열한 시에 발표 슬라이드만 메일로 보내고 전화기를 꺼 버렸다고. 내가 스위스 강단에 서서 남의 농담을 이백 명 앞에서 대신 읽었단 말이야.&rdquo;`
           )}</p>
         </div>`;
     } else if (idx === 5) {
@@ -1042,11 +1042,11 @@
         <div class="beat-prose">
           <p>${t(
             `I checked the HR biographical sheet I had used for my 2024 profile. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">It still reads the same line he checked for me in person two years ago: &ldquo;unmarried; no family in Canada; emergency contact: none.&rdquo;</span> No next of kin has come forward since November 17.`,
-            `나는 2024년 프로필 취재 때 썼던 인사 기록표를 다시 확인했다. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">2년 전 그가 직접 검수해 준 문장이 그대로 남아 있었다. &ldquo;미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.&rdquo;</span> 11월 17일 이후 찾아온 혈육은 아무도 없었다.`
+            `2024년 프로필 기사를 쓸 때 참고했던 인사 기록표를 다시 펼쳐 보았다. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">이 년 전 아이작이 내 앞에서 직접 훑어보고 확인해 준 문장이 그대로 남아 있었다. &ldquo;미혼, 캐나다 내 가족 없음, 비상 연락처 없음.&rdquo;</span> 11월 17일 이후 연구소를 찾아온 혈육은 아무도 없었다.`
           )}</p>
           <p>${t(
             `Five days after Zurich, at <code>00:08:11 EST</code>, automated offboarding revoked Sohn's badge and signing key. Down on Rue Saint-Laurent in minus-nine snow, the public read-only terminal for his forty-one-year model <code>K-0.9999</code> is still answering.`,
-            `취리히 일정 닷새 뒤인 새벽 <code>00:08:11</code>, 자동 퇴사 시스템이 아이작의 출입증과 서명키를 폐기했다. 지금 영하 9도의 눈보라가 치는 바깥 생로랑 거리에는, 그의 41년치 노트를 학습한 모델 <code>K-0.9999</code> 공개 단말기가 아직 켜져 있다.`
+            `취리히 일정 닷새 뒤인 새벽 <code>00:08:11</code>, 자동 퇴사 처리가 아이작의 출입증과 서명키를 폐기했다. 지금도 영하 9도의 눈발이 날리는 바깥 생로랑 거리에는 마흔한 해 치 노트를 학습한 <code>K-0.9999</code> 공개 단말기가 켜진 채 남아 있다.`
           )}</p>
         </div>`;
     } else if (idx === 6) {
@@ -1054,11 +1054,11 @@
         <div class="beat-prose">
           <p>${t(
             `Outside at minus nine, sodium lamps burn amber over salted slush. Under Jean-Talon's striped canvas awning, late-season Rougemont Bartlett pears sit in wooden crates while sleet snaps against the tarp.`,
-            `영하 9도의 밤거리. 염화칼슘이 녹아내린 젖은 아스팔트 위로 나트륨 가로등이 주황빛을 쏟는다. 줄무늬 천막 아래 장탈롱 시장 가판대에 진눈깨비가 들이치고, 상인이 장갑 낀 손을 비비며 늦가을 루즈몽 배 상자를 지키고 있다.`
+            `영하 9도의 밤거리. 염화칼슘이 녹아내린 젖은 아스팔트 위로 나트륨 가로등이 주황빛을 쏟아 낸다. 장탈롱 시장의 줄무늬 천막에 진눈깨비가 후드득 들이치고, 상인이 장갑 낀 손을 비비며 늦가을 루즈몽 배 상자를 지키고 서 있다.`
           )}</p>
           <p>${t(
             `&ldquo;Four pounds, Monsieur? The soft ones?&rdquo; the vendor calls through the sleet. &ldquo;A quiet man bought four pounds on the twelfth. Paper bag split right by the curb before he made it to Boulevard Saint-Laurent.&rdquo;`,
-            `&ldquo;무른 배로 4파운드요?&rdquo; 상인이 진눈깨비 너머로 외친다. &ldquo;12일에도 조용한 양반이 딱 4파운드 사 갔지. 생로랑 대로로 넘어가기도 전에 종이봉투가 비에 젖어 찢어졌는데, 그냥 코트 안에 품고 가더군.&rdquo;`
+            `&ldquo;무른 배로 4파운드요?&rdquo; 진눈깨비 너머로 상인이 소리친다. &ldquo;12일에도 웬 조용한 양반이 딱 4파운드 사 갔지. 생로랑 대로로 건너가기도 전에 종이봉투가 젖어서 찢어졌는데, 그냥 코트 품에 안고 가더군.&rdquo;`
           )}</p>
         </div>`;
     } else if (idx === 7) {
@@ -1066,34 +1066,29 @@
         <div class="beat-prose">
           <p>${t(
             `Half a block east, Pharmacie Saint-Laurent's green neon cross reflects across the wet pavement. Inside the glass door, the dispensing ledger holds a single uncollected slip.`,
-            `반 블록 동쪽, 생로랑 약국의 초록 네온 십자가가 젖은 도로 위에 길게 번진다. 유리문 안쪽 조제 장부에는 아직 주인이 찾아가지 않은 처방전 하나가 꽂혀 있다.`
+            `반 블록 동쪽, 생로랑 약국의 초록 네온 십자가가 젖은 보도 위로 길게 번진다. 유리문 안쪽 조제 장부에는 아직 주인이 찾아가지 않은 처방전 한 장이 꽂혀 있다.`
           )}</p>
         </div>
         <section class="exhibit-h-cold" style="margin:0.85rem 0 0;" aria-label="Exhibit H Pharmacy Log">
-          <span class="ex-head">${t("PHARMACIE SAINT-LAURENT · DISPENSING LOG (DEC 9 CHECK)", "생로랑 약국 · 조제 기록 (12월 9일 확인)")}</span>
+          <span class="ex-head">${t("PHARMACIE SAINT-LAURENT · DISPENSING LOG (DEC 9 CHECK)", "생로랑 약국 · 조제 기록 (12월 9일 조회)")}</span>
           ${t(
             `Patient: <strong>SOHN, HANA (DOB 1967-04-09)</strong> &middot; Monthly maintenance prescription filled Dec 1, 2026.<br />Status as of December 9, 17:00 EST: <strong>NOT COLLECTED.</strong>`,
-            `환자: <strong>SOHN, HANA (1967-04-09생)</strong> &middot; 월간 정기 유지 처방전 2026년 12월 1일 조제 완료.<br />12월 9일 17:00 현재 상태: <strong>미수령 (NOT COLLECTED).</strong>`
+            `환자: <strong>SOHN, HANA (1967-04-09생)</strong> &middot; 2026년 12월 1일 월간 정기 처방약 조제 완료.<br />12월 9일 오후 5시 현재: <strong>미수령 (NOT COLLECTED).</strong>`
           )}
         </section>`;
     } else if (idx === 8) {
       const seen = state.seenAlibis;
       const active = state.activeAlibi ? DATA.doc2.alibis[state.activeAlibi] : null;
       const missing = VALID_ALIBIS.filter((c) => !seen.includes(c));
-      const krAlibi = {
-        A: `“나는 교수 일정표대로 취리히에 있었다. 목요일 오후 강당 4B에서 발표했고, 스위스 경제학자 둘과 커피를 마시며 논쟁했다. 리마트 강변의 안개가 안경에 얼어붙을 때까지 걸었다.”`,
-        B: `“나는 여기 있었다. 12일에 장탈롱 시장에서 배를 샀다. 상인이 ‘2파운드요?’라고 물었고 나는 ‘4파운드, 무른 걸로’라고 했다. 종이봉투가 찢어져 코트 안에 안고 걸어왔다. 별일은 없었다.”`,
-        C: `“나는 H와 참집에 갔다. <strong>She said the word first. I did not ask her twice.</strong> (그녀가 먼저 그 단어를 말했다. 나는 두 번 묻지 않았다.)”`,
-      };
       body = `
         <div class="fork-panel" style="margin-top:0;">
           <div class="fork-controls">
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재샘플링)") : t("ASK K-0.9999: NOV 16?", "K-0.9999에게 묻기: 11월 16일 어디로?")}</button>
-              ${state.alibiDrawCount >= 2 && missing.length > 0 ? `<button data-role="btn-draw-unseen" class="btn-ghost" type="button">${t(`View Unseen (${missing[0]})`, `미관측 분기 (${missing[0]})`)}</button>` : ""}
+              <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재응답)") : t("ASK K-0.9999: NOV 16?", "K-0.9999에게 묻기: 11월 16일 어디로?")}</button>
+              ${state.alibiDrawCount >= 2 && missing.length > 0 ? `<button data-role="btn-draw-unseen" class="btn-ghost" type="button">${t(`View Unseen (${missing[0]})`, `안 나온 대답 보기 (${missing[0]})`)}</button>` : ""}
             </div>
             <div class="fork-meta">
-              <span>${t("Observed", "관측")}: <strong>${seen.length} / 3</strong></span>
+              <span>${t("Observed", "확인")}: <strong>${seen.length} / 3</strong></span>
               <div class="cluster-pills">
                 ${VALID_ALIBIS.map((c) => `<button type="button" class="cluster-pill ${seen.includes(c) ? "is-seen" : ""} ${state.activeAlibi === c ? "is-active" : ""}" data-view-alibi="${c}" ${seen.includes(c) ? "" : "disabled"}>${c}</button>`).join("")}
               </div>
@@ -1101,97 +1096,98 @@
           </div>
           ${active ? `
             <p class="kicker" style="margin-bottom:0.35rem;">ADAPTER v4.2 &middot; ${active.label}</p>
-            <p class="beat-prose" style="margin:0; font-size:1rem;">${state.lang === "kr" ? krAlibi[active.id] : active.html}</p>
-          ` : `<p class="kicker" style="margin:0;">${t("Click above — or click the bus shelter billboard in the snow on the right.", "위 버튼을 누르거나 오른쪽 눈 속 버스 정류장 전광판을 클릭해 보세요.")}</p>`}
+            <p class="beat-prose" style="margin:0; font-size:1rem;">${state.lang === "kr" ? DATA.kr.doc2.alibis[active.id] : active.html}</p>
+          ` : `<p class="kicker" style="margin:0;">${t("Click above — or click the bus shelter display beside this card.", "위 버튼을 누르거나 바로 옆 버스 정류장 전광판을 클릭해 보세요.")}</p>`}
         </div>
         ${renderStampCard({
           pid: "PIN-01",
           kickerEn: "ERRATUM #1 · NOVEMBER 12 (ZURICH vs. MONTREAL)",
           kickerKr: "정오표 #1 · 11월 12일 (취리히 vs. 몬트리올)",
-          leftTitle: "DOC I & CLUSTER A",
-          leftQuote: t("“On November 12, Sohn delivered his keynote in Zurich.”", "“11월 12일 아이작 손은 취리히 기조연설을 했다.”"),
-          rightTitle: "DESCHAMPS & CLUSTER B",
-          rightQuote: t("“He never got on the plane… On the twelfth I bought pears at Jean-Talon.”", "“비행기조차 안 탔어… 12일에 장탈롱에서 배를 샀다.”"),
+          leftTitle: t("DOC I & CLUSTER A", "문서 I · 군집 A"),
+          leftQuote: t("“On November 12, Sohn delivered his keynote in Zurich.”", "“11월 12일, 아이작 손은 취리히에서 기조연설을 맡았다.”"),
+          rightTitle: t("DESCHAMPS & CLUSTER B", "데샹 박사 · 군집 B"),
+          rightQuote: t("“He never got on the plane… On the twelfth I bought pears at Jean-Talon.”", "“비행기조차 타지 않았어… 12일에 장탈롱 시장에서 배를 샀다.”"),
           btnEn: "File Erratum 1 / 5 (November 12)",
-          btnKr: "정오표 #1 제출 (11월 12일)",
+          btnKr: "정오표 #1 접수 (11월 12일)",
           ready: seen.length >= 1,
           lockedNoteEn: "Sample K-0.9999 at least once above to file Erratum #1.",
           lockedNoteKr: "먼저 위에서 K-0.9999에게 한 번 이상 질문하세요.",
         })}`;
     } else if (idx === 9) {
       const decodedShe = state.lensChoices["L2-02"] === "she";
+      const krL202 = DATA.kr.doc2.lensTranslations["L2-02"][state.lensChoices["L2-02"] || "I"] || "";
       body = `
         <div class="beat-prose">
           <section class="terminal-block" style="margin:0 0 0.75rem;">
-            <p class="prompt-line">&gt; where did your epigraph come from</p>
-            <p style="margin:0 0 0.5rem;">As ${renderLensInline("L2-02")}</p>
-            ${decodedShe && state.lang === "kr" ? `<p style="margin:0.4rem 0 0; font-size:0.92rem; color:var(--ink-muted);"><em>(한국어 번역)</em> &ldquo;1999년 설날, 엄마 앞치마를 두른 채 냄비 바닥의 떡국을 태우며 그녀가 말했다. 간장병에 내 논문 서론을 기대 놓고 CBC 아나운서 목소리로 나무주걱을 두드리며 읽어댔지. ‘아이작, 네 말 좀 들어 봐 — 예외가 곧 오류다. 불쌍한 떡국은 어쩌냐.’ 나를 놀리던 농담이었다.&rdquo;</p>` : ""}
+            <p class="prompt-line">&gt; ${t("where did your epigraph come from", "저서 첫 페이지의 제사는 어디서 나온 문장입니까?")}</p>
+            <p style="margin:0 0 0.45rem;">As ${renderLensInline("L2-02")}</p>
+            ${state.lang === "kr" && krL202 ? `<p style="margin:0.45rem 0 0; font-size:0.93rem; color:var(--ink-muted); border-top:1px solid var(--rule); padding-top:0.45rem;">${krL202}</p>` : ""}
           </section>
           <p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 0.6rem;">
-            ${t("Optional street kiosk probe:", "추가 토큰 탐색 (선택):")} &nbsp;
-            <code>forecasts</code> ${renderLensInline("L2-01")}
+            ${t("Optional street kiosk probe:", "다른 토큰도 열어 보기:")} &nbsp;
+            <code>scores</code> ${renderLensInline("L2-01")}
           </p>
         </div>
         ${renderStampCard({
           pid: "PIN-02",
           kickerEn: "ERRATUM #2 · THE 2016 EPIGRAPH",
-          kickerKr: "정오표 #2 · 2016년 책 첫 페이지 문장",
-          leftTitle: "DOC I (2016 MONOGRAPH)",
-          leftQuote: t("“‘The exception is the error,’ ran Sohn's 2016 epigraph.”", "“‘예외가 곧 오류다’ — 도의 2016년 저서 제사.”"),
-          rightTitle: "DOC II LENS (she · p = 0.0003)",
-          rightQuote: t("“As she once said on Seollal 1999… ‘God help the poor soup.’ It was a joke about me.”", "“1999년 설날 떡국을 태우며 그녀가 나를 놀리던 농담이었다.”"),
+          kickerKr: "정오표 #2 · 2016년 저서 첫 페이지 제사",
+          leftTitle: t("DOC I (2016 MONOGRAPH)", "문서 I · 2016년 저서"),
+          leftQuote: t("“‘The exception is the error,’ ran Sohn's 2016 epigraph.”", "“‘예외가 곧 오류다’ — 아이작 손의 2016년 저서 제사.”"),
+          rightTitle: t("DOC II LENS (she · p = 0.0003)", "문서 II 확률 렌즈 (she · 0.0003)"),
+          rightQuote: t("“As she once said on Seollal 1999… ‘God help the poor soup.’ It was a joke about me.”", "“1999년 설날 떡국을 태우며 누나가 나를 놀리던 농담이었다.”"),
           btnEn: "File Erratum 2 / 5 (Seollal 1999)",
-          btnKr: "정오표 #2 제출 (1999년 설날)",
+          btnKr: "정오표 #2 접수 (1999년 설날)",
           ready: decodedShe,
-          lockedNoteEn: "Click the blue “I [0.9977]” token above (or the cobalt kiosk on the right) and select “she [0.0003]”.",
-          lockedNoteKr: "위의 파란 토큰 “I [0.9977]”이나 오른쪽 파란 단말기를 눌러 “she [0.0003]”를 선택하세요.",
+          lockedNoteEn: "Click the blue “I [0.9977]” token above (or the cobalt kiosk beside this card) and select “she [0.0003]”.",
+          lockedNoteKr: "위의 파란 토큰 “I [0.9977]”이나 옆 단말기를 눌러 “she [0.0003]”을 선택하세요.",
         })}`;
     } else if (idx === 10) {
       body = `
         <div class="action-bar" style="margin:0 0 0.7rem;">
-          <span class="action-bar-label">${t("Mina's Draft 7 deletions:", "미나의 7차 초고 삭제 이력:")}</span>
+          <span class="action-bar-label">${t("Mina's Draft 7 deletions:", "미나 서 7차 초고 삭제 흔적:")}</span>
           <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">
-            Track Changes: ${state.trackChangesOn ? "Visible" : "Clean"}
+            ${t("Track Changes", "수정 이력")}: ${state.trackChangesOn ? t("Visible", "보기") : t("Clean", "숨기기")}
           </button>
         </div>
         <div class="beat-prose ${state.trackChangesOn ? "" : "track-clean"}">
           <p>${t(
             `<strong>1. The model is not malfunctioning.</strong> I am putting that first because the Institute is paying me to find that it is. ${del("He took her.")} She went with him, or the record says she did.`,
-            `<strong>1. 모델은 고장 난 게 아닙니다.</strong> 연구소가 고장이라고 써 달라고 돈을 주고 있으니 이 말부터 적습니다. ${del("그가 그녀를 데려갔다.")} 그녀가 함께 갔다—적어도 기록은 그렇게 말한다.`
+            `<strong>1. 모델은 고장 나지 않았다.</strong> 연구소가 나에게 돈을 주며 찾아내길 바라는 결론이 고장이므로, 이 말부터 맨 앞에 적어 둔다. ${del("아이작이 누나를 데려갔다.")} 그녀는 스스로 따라나섰다. 적어도 기록에는 그렇게 되어 있다.`
           )}</p>
         </div>
         <div class="clipping-box" style="margin:0.65rem 0;">
-          <p class="clipping-head">EXHIBIT F &middot; SPVM 26-1118-041 (NOV 18, 2026)</p>
+          <p class="clipping-head">${t("EXHIBIT F · SPVM 26-1118-041 (NOV 18, 2026)", "증빙 F · 몬트리올 경찰 26-1118-041 (2026년 11월 18일)")}</p>
           <p style="margin:0; font-size:0.9rem;">${t(
             `<strong>Hana Sohn, 59</strong>, former lexicographer (<em>Dictionnaire canadien bilingue</em>, 2004). Resident of R&eacute;sidence Saint-Viateur, Room 4E. Missing since Nov 16. Grey wool coat, no winter gloves. Semantic-variant PPA; may not answer to her name.`,
-            `<strong>하나 손(59)</strong>, 전 사전편찬자(2004년 캐나다 이중언어사전). 생비아퇴르 요양원 4E호 거주. 11월 16일 저녁 실종. 회색 울 코트, 겨울 장갑 없음. 의미변이 원발진행실어증(svPPA); 이름을 불러도 대답하지 않을 수 있음.`
+            `<strong>하나 손(59)</strong>, 전 사전편찬자(2004년 《캐나다 이중언어사전》). 생비아퇴르 요양원 4E호 거주. 11월 16일 저녁 행방불명. 회색 울 코트 차림, 장갑 미착용. 의미변이 원발진행실어증(svPPA) 진단. 이름을 불러도 반응하지 않을 수 있음.`
           )}</p>
         </div>
         ${renderStampCard({
           pid: "PIN-03",
           kickerEn: "ERRATUM #3 · HR SHEET vs. ROOM 4E",
           kickerKr: "정오표 #3 · 인사 기록 vs. 4E호",
-          leftTitle: "DOC I (2024 PROFILE / HR)",
-          leftQuote: t("“Unmarried; no family in Canada; emergency contact: none.”", "“미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.”"),
-          rightTitle: "EXHIBIT F & CLUSTER C",
+          leftTitle: t("DOC I (2024 PROFILE / HR)", "문서 I · 2024년 인사 기록"),
+          leftQuote: t("“Unmarried; no family in Canada; emergency contact: none.”", "“미혼, 캐나다 내 가족 없음, 비상 연락처 없음.”"),
+          rightTitle: t("EXHIBIT F & CLUSTER C", "증빙 F · 군집 C"),
           rightQuote: t("“Hana Sohn, 59, Room 4E… I went to 참집 with H.”", "“하나 손(59), 4E호… 나는 H와 참집에 갔다.”"),
           btnEn: "File Erratum 3 / 5 (Room 4E)",
-          btnKr: "정오표 #3 제출 (4E호 누나)",
+          btnKr: "정오표 #3 접수 (4E호 누나)",
         })}`;
     } else if (idx === 11) {
       body = `
         <section class="field-transcript" style="margin:0;">
-          <p class="field-transcript-head">${t("CORRIDOR INTERVIEW · DEC 6, 15:20 · RÉSIDENCE SAINT-VIATEUR", "복도 현장 면담 · 12월 6일 15:20 · 생비아퇴르 요양원")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("The October 22 voice test used Sorel-Bramwell's <code>DCSA-2.4</code>. You knew Dr. Sohn wrote the underlying library.", "10월 22일 음성 검사는 소렐-브람웰의 <code>DCSA-2.4</code>를 썼습니다. 아이작 손 박사가 만든 라이브러리 기반인 걸 아셨잖아요.")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("I know what the province approved for intake screening, Dr. Seo. I don't read footnotes. I read night-shift reports.", "나는 주정부가 승인한 검사 도구를 썼을 뿐입니다, 서 박사. 각주 따윈 안 읽어요. 야간 근무 일지를 읽죠.")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("She missed one noun&mdash;<em>kettle</em>. That was enough to open a capacity hearing on November 12?", "명사 하나&mdash;‘주전자’를 놓쳤을 뿐입니다. 그걸로 11월 12일 역량 박탈 심사를 열었단 말입니까?")}</p>
+          <p class="field-transcript-head">${t("CORRIDOR INTERVIEW · DEC 6, 15:20 · RÉSIDENCE SAINT-VIATEUR", "복도 면담 · 12월 6일 오후 3시 20분 · 생비아퇴르 요양원")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("The October 22 voice test used Sorel-Bramwell's <code>DCSA-2.4</code>. You knew Dr. Sohn wrote the underlying library.", "10월 22일 음성 평가는 소렐-브람웰의 <code>DCSA-2.4</code>로 진행됐습니다. 그 핵심 라이브러리를 아이작 손 박사가 썼다는 걸 알고 계셨잖아요.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("I know what the province approved for intake screening, Dr. Seo. I don't read footnotes. I read night-shift reports.", "서 박사님, 저는 주정부가 승인한 입소 검사 도구를 썼을 뿐입니다. 논문 각주 따윈 읽지 않아요. 야간 근무 일지를 읽죠.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("M. Seo:", "미나 서:")}</span> ${t("She missed one noun&mdash;<em>kettle</em>. That was enough to open a capacity hearing on November 12?", "명사 하나&mdash;‘주전자’를 떠올리지 못했을 뿐입니다. 고작 그걸로 11월 12일 역량 박탈 심사를 여셨단 말입니까?")}</p>
         </section>`;
     } else if (idx === 12) {
       body = `
         <section class="field-transcript" style="margin:0; border-left-color:var(--vermilion);">
-          <p class="field-transcript-head" style="color:var(--vermilion);">${t("DIRECTOR SYLVIE TREMBLAY · BY THE SNOWY COURTYARD GLASS", "실비 트랑블레 원장 · 눈 내리는 안뜰 창 앞에서")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("You work with numbers. I work with winter. Twice in October our orderly found Ms. Sohn on Rue Saint-Viateur at one in the morning in house slippers, at minus six, asking a lamppost for the word for <em>stair</em>. She didn't know her street number. The hearing on the twelfth wasn't cruelty, Dr. Seo. It was a door lock so she wouldn't freeze to death on the sidewalk.", "박사님은 숫자를 다루지만, 난 겨울을 다룹니다. 10월에만 두 번, 새벽 1시 영하 6도 생로랑 거리에서 실내화 차림의 하나 씨를 직원이 찾아왔어요. 가로등에 대고 ‘계단’이 무슨 단어냐고 묻고 있었죠. 자기 집 번지수도 몰랐어요. 12일 심사는 잔인한 처사가 아닙니다. 길에서 얼어 죽지 않게 문에 잠금장치를 달자는 거였어요.")}</p>
-          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("On the night of November 16, her brother signed in at 19:10 with a brown paper bag of pears. He never signed out. By Tuesday morning the bed was made, her grey coat was gone, and her gloves were still on the radiator.", "11월 16일 밤 7시 10분, 동생이 갈색 종이봉투에 배를 담아 방문 서명을 하고 들어왔습니다. 퇴실 서명은 없었어요. 화요일 아침 침대는 정돈돼 있었고, 회색 코트는 사라졌고, 장갑만 라디에이터 위에 그대로 남아 있었습니다.")}</p>
+          <p class="field-transcript-head" style="color:var(--vermilion);">${t("DIRECTOR SYLVIE TREMBLAY · BY THE SNOWY COURTYARD GLASS", "실비 트랑블레 원장 · 눈 내리는 안뜰 창가에서")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("You work with numbers. I work with winter. Twice in October our orderly found Ms. Sohn on Rue Saint-Viateur at one in the morning in house slippers, at minus six, asking a lamppost for the word for <em>stair</em>. She didn't know her street number. The hearing on the twelfth wasn't cruelty, Dr. Seo. It was a door lock so she wouldn't freeze to death on the sidewalk.", "박사님은 숫자를 보시지만, 저는 겨울을 봅니다. 10월에만 두 번, 새벽 한 시 영하 6도 거리에서 실내화 차림으로 서 계신 하나 씨를 직원이 모셔 왔어요. 가로등을 붙잡고 ‘계단’이 뭐였는지 묻고 계셨습니다. 집 번지수도 기억 못 하셨고요. 12일 심사는 가혹한 처사가 아니었습니다. 길 위에서 얼어 돌아가시지 않게 문에 잠금장치를 달자는 거였어요.")}</p>
+          <p class="dialogue-line"><span class="dialogue-speaker">${t("S. Tremblay:", "트랑블레 원장:")}</span> ${t("On the night of November 16, her brother signed in at 19:10 with a brown paper bag of pears. He never signed out. By Tuesday morning the bed was made, her grey coat was gone, and her gloves were still on the radiator.", "11월 16일 밤 일곱 시 십 분, 남동생이 갈색 종이봉투에 배를 담아 방문자 장부에 서명하고 들어왔습니다. 퇴실 서명은 없었어요. 화요일 아침 침대는 말끔히 정돈돼 있었고, 회색 코트는 사라졌고, 털장갑만 라디에이터 위에 그대로 남아 있었습니다.")}</p>
         </section>`;
     } else if (idx === 13) {
       const logitsRows = DATA.doc3.logitsTable.map((r) => `<tr class="${r.highlight ? "row-highlight" : ""}"><td><strong>${r.cluster}</strong></td><td>${r.text}</td><td><strong>${r.p}</strong></td><td><strong>${r.excess}</strong></td></tr>`).join("");
@@ -1203,7 +1199,7 @@
               const act = state.activeEntropyKey === k;
               return `<button type="button" class="entropy-btn ${act ? "is-active" : ""}" data-entropy-key="${k}" aria-pressed="${act}">${info.label}</button>`;
             }).join("")}
-            <button type="button" data-role="entropy-zoom-btn" class="btn-ghost" aria-pressed="${state.entropyFloatZoom}">Float64: ${state.entropyFloatZoom ? "On" : "Off"}</button>
+            <button type="button" data-role="entropy-zoom-btn" class="btn-ghost" aria-pressed="${state.entropyFloatZoom}">Float64: ${state.entropyFloatZoom ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
           </div>
           <div class="entropy-detail-box">${entropyInfo(state.activeEntropyKey || "fork").detail}</div>
         </div>
@@ -1216,18 +1212,18 @@
         <div class="beat-prose ${state.trackChangesOn ? "" : "track-clean"}">
           <p style="font-size:0.98rem;">${t(
             `At <code>23:41:12</code>, <code>isohn</code> replaced his crontab and logged out. At <code>23:59</code>, <code>muse.py</code> wrote <strong><code>2,118 tokens</code></strong>. At <code>00:08:11</code>, automated offboarding <strong>purged user crontab <code>isohn</code></strong>. At <code>04:00</code>, <code>adapt</code> ingested <strong><code>2,131 tokens</code></strong>, deployed unsigned <code>v4.2</code>, and shredded the inbox.`,
-            `밤 <code>23:41:12</code> 아이작은 크론탭을 수정하고 로그아웃했다. <code>23:59</code> <code>muse.py</code>가 <strong><code>2,118 토큰</code></strong>을 기록했다. <code>00:08:11</code> 자동 퇴사 처리가 <strong>아이작의 크론탭을 영구 삭제</strong>했다. 새벽 <code>04:00</code> <code>adapt</code>는 <strong><code>2,131 토큰</code></strong>을 읽어들여 미서명 <code>v4.2</code>를 배포하고 원본을 파쇄했다.`
+            `밤 <code>23:41:12</code>, 아이작은 예약 작업(크론탭)을 교체하고 로그아웃했다. <code>23:59</code> <code>muse.py</code>가 기록한 분량은 <strong><code>2,118토큰</code></strong>이었다. <code>00:08:11</code> 자동 퇴사 처리가 <strong>아이작의 크론탭을 영구 삭제</strong>했다. 그런데 새벽 <code>04:00</code>, <code>adapt</code>가 읽어들인 분량은 <strong><code>2,131토큰</code></strong>이었다. 미서명 <code>v4.2</code>가 배포되었고 원본 수신함은 즉시 파쇄되었다.`
           )}</p>
         </div>
         <section class="tokenizer-strip" style="margin:0.65rem 0 0;">
-          <p class="tokenizer-head">EXHIBIT B &middot; <code>cl100k_base</code> &mdash; Δ = 13 TOKENS</p>
+          <p class="tokenizer-head">${t("EXHIBIT B · cl100k_base — Δ = 13 TOKENS", "증빙 B · cl100k_base 토큰 대조 — 차이 13토큰")}</p>
           <div class="tok-pills">
             <span class="tok-pill">---\n<sub>1</sub></span><span class="tok-pill">source<sub>2</sub></span><span class="tok-pill">:<sub>3</sub></span><span class="tok-pill">·muse<sub>4</sub></span><span class="tok-pill">\n<sub>5</sub></span><span class="tok-pill">version<sub>6</sub></span><span class="tok-pill">:<sub>7</sub></span><span class="tok-pill">·v<sub>8</sub></span><span class="tok-pill">4<sub>9</sub></span><span class="tok-pill">.<sub>10</sub></span><span class="tok-pill">1<sub>11</sub></span><span class="tok-pill">\n<sub>12</sub></span><span class="tok-pill">---\n<sub>13</sub></span>
           </div>
           <div class="tok-pills" style="margin-bottom:0.35rem;">
             <span class="tok-pill">She<sub>1</sub></span><span class="tok-pill">·said<sub>2</sub></span><span class="tok-pill">·the<sub>3</sub></span><span class="tok-pill">·word<sub>4</sub></span><span class="tok-pill">·first<sub>5</sub></span><span class="tok-pill">.<sub>6</sub></span><span class="tok-pill">·I<sub>7</sub></span><span class="tok-pill">·did<sub>8</sub></span><span class="tok-pill">·not<sub>9</sub></span><span class="tok-pill">·ask<sub>10</sub></span><span class="tok-pill">·her<sub>11</sub></span><span class="tok-pill">·twice<sub>12</sub></span><span class="tok-pill">.<sub>13</sub></span>
           </div>
-          <p style="margin:0; font-size:0.9rem;">${del(t("The --annotate header is thirteen tokens. So is one sentence.", "--annotate 헤더도 13토큰이다. 저 한 문장도 정확히 13토큰이다."))}</p>
+          <p style="margin:0; font-size:0.9rem;">${del(t("The --annotate header is thirteen tokens. So is one sentence.", "--annotate 헤더도 정확히 13토큰이다. 저 한 문장도 13토큰이다."))}</p>
         </section>`;
     } else if (idx === 15) {
       const exDOpen = isExhibitDUnlocked();
@@ -1237,41 +1233,41 @@
         ${renderStampCard({
           pid: "PIN-04",
           kickerEn: "ERRATUM #4 · THE 02:51 SESSION (UNLOCKS ROOM 4E)",
-          kickerKr: "정오표 #4 · 새벽 02:51 접속 (4E호 잠금 해제)",
-          leftTitle: "DOC III §5",
-          leftQuote: t("“No further authorized edit is recorded after 23:41:19.”", "“23:41:19 이후 승인된 편집 기록 없음.”"),
-          rightTitle: "EXHIBIT C (auth.log)",
-          rightQuote: t("“02:51:08 Accepted publickey for mseo (.bash_history=0).”", "“02:51:08 mseo 공개키 접속 (셸 기록 0바이트).”"),
+          kickerKr: "정오표 #4 · 새벽 2시 51분 접속 (4E호 잠금 해제)",
+          leftTitle: t("DOC III §5", "문서 III · 5절"),
+          leftQuote: t("“No further authorized edit is recorded after 23:41:19.”", "“23시 41분 19초 이후 승인된 편집 기록 없음.”"),
+          rightTitle: t("EXHIBIT C (auth.log)", "증빙 C · 접속 로그"),
+          rightQuote: t("“02:51:08 Accepted publickey for mseo (.bash_history=0).”", "“02:51:08 mseo 공개키 접속 (명령어 이력 0바이트).”"),
           btnEn: "File Erratum 4 / 5 (02:51 Session)",
-          btnKr: "정오표 #4 제출 (02:51 접속)",
+          btnKr: "정오표 #4 접수 (02:51 접속)",
         })}
         ${exDOpen ? `
           <div class="liaison-confession">
-            <strong>MARGIN NOTE &middot; M. SEO</strong>
+            <strong>${t("MARGIN NOTE · M. SEO", "미나 서의 여백 메모")}</strong>
             ${t(
               `&ldquo;I read it. He asked me not to and I read it. Every erratum you file is copied to the police liaison. I should have said so on page one.&rdquo;`,
-              `&ldquo;내가 읽었어. 읽지 말라고 했는데 내가 읽었다고. 당신이 제출하는 정오표는 전부 경찰 연락관에게 복사됩니다. 첫 페이지에 말했어야 했는데.&rdquo;`
+              `&ldquo;읽어 버렸어요. 읽지 말라고 부탁했는데 결국 열어 보고 말았습니다. 당신이 여기서 제출하는 정오표는 모두 경찰 연락관에게 그대로 전달됩니다. 첫 장에 미리 밝혔어야 했는데.&rdquo;`
             )}
           </div>
           <div class="clipping-box" style="margin-top:0.65rem;">
-            <p class="clipping-head">EXHIBIT D (01:30 EMAIL) &amp; EXHIBIT G (SB-2023-0417 · APR 17, 2023)</p>
-            <p style="margin:0 0 0.45rem; font-size:0.88rem;"><code>From: isohn &rarr; mseo (01:30):</code> <em>&ldquo;M &mdash; The inbox. Please don't read it. I'm sorry about the footnote. &mdash; I.&rdquo;</em></p>
-            <p style="margin:0; font-size:0.88rem;"><strong>Specimen SB-2023-0417:</strong> ${t(
+            <p class="clipping-head">${t("EXHIBIT D (01:30 EMAIL) & EXHIBIT G (SB-2023-0417 · APR 17, 2023)", "증빙 D (새벽 1시 30분 메일) · 증빙 G (SB-2023-0417)")}</p>
+            <p style="margin:0 0 0.45rem; font-size:0.88rem;"><code>From: isohn &rarr; mseo (01:30):</code> <em>${t("&ldquo;M &mdash; The inbox. Please don't read it. I'm sorry about the footnote. &mdash; I.&rdquo;", "&ldquo;M — 수신함 말인데, 부디 열어 보지 말아 줘. 각주 일은 미안했다. — I.&rdquo;")}</em></p>
+            <p style="margin:0; font-size:0.88rem;"><strong>${t("Specimen SB-2023-0417:", "동의서 SB-2023-0417:")}</strong> ${t(
               `14.5h bilingual voice-banking recording donated April 17, 2023 prior to svPPA loss; Clause 4.2 licensed derivatives (<code>DCSA-2.4</code>). <strong>Line 1:</strong> <em>Isaac Sohn</em> &middot; <strong>Line 2:</strong> <em>Hana Sohn (signed with assistance)</em>.`,
-              `의미치매로 목소리를 잃기 전 보존하려던 2023년 4월 17일 보이스 뱅킹(14.5시간) 동의서. 4.2조에 의해 <code>DCSA-2.4</code> 학습에 쓰임. <strong>1행:</strong> 아이작 손 &middot; <strong>2행:</strong> 하나 손 (보조 하에 서명됨 / signed with assistance).`
+              `실어증으로 목소리를 잃기 전 녹음해 둔 2023년 4월 17일 음성 보존 동의서(14.5시간). 4.2조 파생 활용 조항에 따라 <code>DCSA-2.4</code> 모델 학습에 사용됨. <strong>1행:</strong> 아이작 손 &middot; <strong>2행:</strong> 하나 손(보조 서명).`
             )}</p>
           </div>
         ` : ""}`;
     } else if (idx === 16) {
       body = `
         <div class="beat-prose">
-          <div class="errata-entry is-recovered"><p style="margin:0;"><span class="errata-loc">Sheet 2 · Nov 12</span>${t(
+          <div class="errata-entry is-recovered"><p style="margin:0;"><span class="errata-loc">${t("Sheet 2 · Nov 12", "시트 2 · 11월 12일")}</span>${t(
             `For <em>&ldquo;scheduled to deliver his keynote in Zurich,&rdquo;</em> read <em>&ldquo;sat in Room 2 of R&eacute;sidence Saint-Viateur on an orange plastic chair too small for my knees while a clerk read my own sentence aloud as her diagnosis.&rdquo;</em> I put the boarding pass in the kitchen bin on Wednesday night.`,
-            `&ldquo;취리히 기조연설 예정&rdquo;을 &ldquo;무릎도 안 들어가는 주황 플라스틱 의자에 앉아, 내 문장이 누나의 진단서로 낭독되는 걸 들었다&rdquo;로 고친다. 탑승권은 수요일 밤 부엌 쓰레기통에 버렸다.`
+            `‘취리히 기조연설 예정’을 ‘생비아퇴르 요양원 2호실, 무릎조차 들어가지 않는 주황색 플라스틱 의자에 앉아 서기가 내 문장을 누나의 진단서로 읽어 내려가는 소리를 들었다’로 바로잡음. 탑승권은 수요일 밤 부엌 쓰레기통에 버렸다.`
           )}</p></div>
-          <div class="errata-entry is-recovered" style="margin-bottom:0;"><p style="margin:0;"><span class="errata-loc">Sheet 6 · Nov 14</span>${t(
+          <div class="errata-entry is-recovered" style="margin-bottom:0;"><p style="margin:0;"><span class="errata-loc">${t("Sheet 6 · Nov 14", "시트 6 · 11월 14일")}</span>${t(
             `For <em>&ldquo;unmarried; no family in Canada,&rdquo;</em> read <em>&ldquo;one sister, Room 4E.&rdquo;</em> In April 2023 I set my HR contact to &ldquo;none&rdquo; and asked Desmond to leave her out. Mostly I did not want anyone from the institute asking how her speech sounded.`,
-            `&ldquo;미혼, 캐나다 내 가족 없음&rdquo;을 &ldquo;누나 한 명, 4E호&rdquo;로 고친다. 2023년 4월 비상 연락처를 ‘없음’으로 바꾸고 데스몬드에게 누나를 빼달라고 부탁했다. 연구소 사람들이 누나 말투가 어떤지 묻는 게 싫었을 뿐이다.`
+            `‘미혼, 캐나다 내 가족 없음’을 ‘누나 한 명, 4E호’로 바로잡음. 2023년 4월 비상 연락처를 ‘없음’으로 바꾸고 데스몬드에게도 누나 이야기는 빼 달라고 부탁했다. 실은 연구소 사람들이 누나 말투가 어떤지 묻는 게 싫었을 뿐이다.`
           )}</p></div>
         </div>`;
     } else if (idx === 17) {
@@ -1279,11 +1275,11 @@
         <div class="beat-prose">
           <p>${t(
             `Sixteen nights in the orange plastic chair beside her radiator. At the hearing on November 12, the examiner played twelve seconds from October 22: <em>&ldquo;The thing. For the hot.&rdquo;</em> Hana leaned over my sleeve and whispered, &ldquo;Tell the young man I still know what <em>insufferable</em> means.&rdquo; I told her to stay quiet so the board wouldn't mark agitation. She pulled her sleeve back and did not look at me for two days.`,
-            `라디에이터 옆 주황 플라스틱 의자에서 보낸 열여섯 밤. 11월 12일 심사에서 검사관이 10월 22일 녹음 12초를 틀었다. <em>&ldquo;그거. 뜨거운 거.&rdquo;</em> 누나는 내 소매에 몸을 기울여 속삭였다. &ldquo;저 젊은이한테, 나 아직 ‘참을 수 없다’는 단어 뜻은 안다고 전해.&rdquo; 나는 흥분 상태로 기록될까 봐 조용히 하라고 막았다. 누나는 소매를 빼고 이틀 동안 나를 쳐다보지 않았다.`
+            `라디에이터 옆 주황색 플라스틱 의자에서 보낸 열여섯 번의 밤. 11월 12일 심사에서 심사관은 10월 22일 녹음 12초를 틀었다. <em>&ldquo;그거. 뜨거운 거.&rdquo;</em> 누나가 내 소매 쪽으로 몸을 기울여 속삭였다. &ldquo;저 젊은이한테, 나 아직 ‘가관이다’라는 말 뜻은 안다고 전해.&rdquo; 나는 심사위가 흥분 상태로 기록할까 봐 조용히 하라고 막았다. 누나는 소매를 휙 빼고 이틀 동안 나를 쳐다보지 않았다.`
           )}</p>
           <p>${t(
             `On Monday night the sixteenth I came back with another bag of pears; the new magnetic lock would go live Tuesday morning at eight. Even leaving, forty-one years is a stupid habit&mdash;my thumb opened the nightly entry for three minutes because I could not leave a day unwritten. Then I put the phone in the sink under a glass and we took the back stairs.`,
-            `16일 월요일 밤, 배 한 봉지를 다시 사 들고 돌아왔다. 화요일 아침 여덟 시면 새 자석 잠금장치가 켜진다고 했다. 떠나는 순간까지 41년 버릇은 못 고쳐서, 하루를 비워 둘 수 없어 3분간 야간 기록을 열었다. 그러곤 전화기를 싱크대 유리컵 밑에 엎어 두고 비상 계단으로 내려갔다.`
+            `16일 월요일 밤, 장탈롱 시장에서 배 한 봉지를 다시 사 들고 돌아왔다. 화요일 아침 여덟 시부터 동관의 새 자석 잠금장치가 작동한다고 했다. 떠나는 마당에도 마흔한 해 동안 들인 버릇은 어쩔 수 없어, 하루를 빈칸으로 둘 수 없던 엄지가 3분간 야간 기록을 열었다. 그러곤 전화기를 싱크대 유리컵 밑에 엎어 두고 뒤쪽 비상계단으로 내려갔다.`
           )}</p>
         </div>`;
     } else if (idx === 18) {
@@ -1291,35 +1287,31 @@
         <div class="beat-prose">
           <p>${t(
             `Across Sheets 1 through 9, Isaac corrected the profile, the symposium, the joke, and his own silence. Only one sentence on Sheet 8 remained untouched:`,
-            `시트 1부터 9까지 아이작은 프로필도, 심포지엄도, 농담도, 침묵도 다 고쳐 적었다. 오직 시트 8의 단 한 문장만 끝내 고치지 않은 채 남겨 두었다:`
+            `시트 1부터 9까지 아이작은 프로필도, 심포지엄도, 농담도, 제 침묵도 모두 고쳐 적었다. 오직 시트 8의 단 한 문장만 끝내 손대지 못한 채 남겨 두었다.`
           )}</p>
-          <blockquote style="margin:0.65rem 0; padding:0.65rem 1rem; border-left:3px solid var(--vermilion); background:var(--bg-subtle); font-style:italic;">
-            &ldquo;<span class="pinnable" tabindex="0" data-span="doc4-sheet8" data-label="Sheet 8: Everything they used of hers, they took from the residence. Not from me.">Everything they used of hers, they took from the residence intake tapes. Not from me.</span>&rdquo;
-            ${state.lang === "kr" ? `<br /><span style="font-style:normal; font-size:0.9rem; color:var(--ink-muted);">(&ldquo;그들이 쓴 누나 목소리는 전부 요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다.&rdquo;)</span>` : ""}
+          <blockquote style="margin:0.65rem 0; padding:0.75rem 1.05rem; border-left:3px solid var(--vermilion); background:var(--bg-subtle); font-style:italic; border-radius:0 10px 10px 0;">
+            &ldquo;<span class="pinnable" tabindex="0" data-span="doc4-sheet8" data-label="Sheet 8: Everything they used of hers, they took from the residence. Not from me.">${t(
+              "Everything they used of hers, they took from the residence intake tapes. Not from me.",
+              "저들이 갖다 쓴 누나 목소리는 전부 요양원 입소 녹음에서 빼낸 것이다. 내가 넘겨준 게 아니다."
+            )}</span>&rdquo;
           </blockquote>
         </div>
         ${renderStampCard({
           pid: "PIN-05",
           kickerEn: "ERRATUM #5 · SHEET 8 vs. SPECIMEN SB-2023-0417",
           kickerKr: "정오표 #5 · 시트 8 vs. 2023년 음성 동의서 (증빙 G)",
-          leftTitle: "ISAAC'S SHEET 8 (NOV 15)",
-          leftQuote: t("“Everything they used of hers, they took from the residence intake tapes. Not from me.”", "“그들이 쓴 누나 목소리는 전부 요양원에서 가져간 것이다. 내가 준 게 아니다.”"),
-          rightTitle: "EXHIBIT G (SB-2023-0417)",
-          rightQuote: t("“April 17, 2023 · Voice Preservation Bank · Clause 4.2 (DCSA-2.4) · Signed with assistance.”", "“2023년 4월 17일 · 보이스 뱅킹 동의서 · 4.2조(DCSA-2.4) · 보조 하에 서명됨.”"),
+          leftTitle: t("ISAAC'S SHEET 8 (NOV 15)", "아이작의 시트 8 (11월 15일)"),
+          leftQuote: t("“Everything they used of hers, they took from the residence intake tapes. Not from me.”", "“저들이 갖다 쓴 누나 목소리는 전부 요양원 입소 녹음에서 빼낸 것이다. 내가 넘겨준 게 아니다.”"),
+          rightTitle: t("EXHIBIT G (SB-2023-0417)", "증빙 G · SB-2023-0417"),
+          rightQuote: t("“April 17, 2023 · Voice Preservation Bank · Clause 4.2 (DCSA-2.4) · Signed with assistance.”", "“2023년 4월 17일 · 음성 보존 동의서 · 4.2조(DCSA-2.4) · 보조 서명.”"),
           btnEn: "File Erratum 5 / 5 (Exhibit G)",
-          btnKr: "정오표 #5 제출 (증빙 G)",
+          btnKr: "정오표 #5 접수 (증빙 G)",
         })}`;
     } else if (idx === 19) {
-      const hanaKr = [
-        { num: "기록 14", text: "물이 성질 급해지면 비명을 지르는 스위치 달린 깡통. 이 층 직원들은 환영 안내서에 그걸 ‘음료 가열 유닛’이라 적어 놨다. 나는 그게 뭘 하는 물건인지 안다. 헷갈리는 게 아니라, 명사가 점심 먹고 돌아오길 기다리는 중일 뿐이다." },
-        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 아이작한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
-        { num: "기록 23", text: "41년 동안 자기 맥박을 반듯하게 다림질하면서도 12월에 목도리를 까먹는 남자. 1999년 탄 떡국 앞에서 내 농담을 모세 석판처럼 받아 적더니, 지금 주황 의자에 구두 끈도 안 풀고 잠들어 있다. 의사 앞에서 내 대신 또 정중하게 대답하면 서류 가방에 식은 차를 부어 버릴 거다." },
-        { num: "기록 27 (마지막 · 11월 16일)", text: "4월까지 라디에이터가 쿵쿵 울리고, 뒤쪽 나무 계단이 일곱 시 전이면 파랗게 얼어붙고, 아무도 우리에게 프랑스어로 말하라고 시키지 않던 곳. 회색 코트 챙겨. 두 번 묻지 마." },
-      ];
-      const entries = state.lang === "kr" ? hanaKr : DATA.doc4.hanaNotebook[0].entries;
+      const entries = state.lang === "kr" ? DATA.kr.doc4.hanaEntries : DATA.doc4.hanaNotebook[0].entries;
       body = `
         <section class="hana-notebook-card" style="margin:0;">
-          <p class="hana-nb-head">${t("HANA'S SAGE NOTEBOOK · DEFINITIONS WITHOUT HEADWORDS", "하나의 쑥색 노트 · 표제어 없는 뜻풀이 (반박 불가능한 육필)")}</p>
+          <p class="hana-nb-head">${t("HANA'S SAGE NOTEBOOK · DEFINITIONS WITHOUT HEADWORDS", "하나의 쑥색 노트 · 표제어 없는 뜻풀이 (본인 친필)")}</p>
           ${entries.map((en) => `<div class="hana-entry"><span class="hana-entry-num">${en.num}</span><p>${en.text}</p></div>`).join("")}
         </section>`;
     } else if (idx === 20) {
@@ -1327,76 +1319,70 @@
       body = `
         <section data-role="sheet10-frame" class="sheet10-frame" style="margin:0;" aria-label="Sheet 10 Pencil Scan">
           <div class="sheet10-head">
-            <span>SHEET 10 OF 10 &middot; 2B GRAPHITE SCAN</span>
+            <span>${t("SHEET 10 OF 10 · 2B GRAPHITE SCAN", "시트 10 / 10 · 2B 연필 원고 스캔")}</span>
             <div class="sheet10-actions">
-              <button type="button" data-role="btn-replay-strike" class="btn-ghost">${t("Replay Strike", "취소선 재생")}</button>
-              <button type="button" data-role="btn-toggle-ocr" class="btn-ghost" aria-pressed="${state.sheet10OcrOn}">${state.sheet10OcrOn ? t("Hide OCR Layer", "OCR 숨기기") : t("Inspect OCR Layer", "OCR 신뢰도 검사")}</button>
+              <button type="button" data-role="btn-replay-strike" class="btn-ghost">${t("Replay Strike", "취소선 다시 보기")}</button>
+              <button type="button" data-role="btn-toggle-ocr" class="btn-ghost" aria-pressed="${state.sheet10OcrOn}">${state.sheet10OcrOn ? t("Hide OCR Layer", "필압 분석 숨기기") : t("Inspect OCR Layer", "필압 OCR 분석")}</button>
             </div>
           </div>
           <div data-role="pencil-svg-wrap" class="pencil-svg-wrap is-drawing" title="Drag horizontally across the strike">${renderSheet10Svg()}</div>
-          <p class="sheet10-scrub-hint">${t("Drag horizontally across “not” to trace the secondary graphite stroke.", "“not” 위를 가로질러 드래그해 두 번째 흑연 취소선을 따라가 보세요.")}</p>
+          <p class="sheet10-scrub-hint">${t("Drag horizontally across “not” to trace the secondary graphite stroke.", "“not” 위를 가로질러 드래그해 두 번째 연필 취소선을 따라가 보세요.")}</p>
           <div data-role="ocr-grid" class="ocr-grid" ${state.sheet10OcrOn ? "" : "hidden"}>
             ${DATA.doc4.ocrTokens.map((tk) => `
               <button type="button" class="ocr-cell ${tk.flagged ? "is-flagged" : ""} ${state.activeOcrToken === tk.id ? "is-active-tok" : ""}" data-ocr-tok="${tk.id}">
                 <span class="ocr-tok">${tk.flagged ? `[${tk.word}]` : tk.word}</span>
-                <span class="ocr-conf">${tk.flagged ? `STRUCK · ${tk.conf}` : `conf ${tk.conf}`}</span>
+                <span class="ocr-conf">${tk.flagged ? `${t("STRUCK", "취소선")} · ${tk.conf}` : `${t("conf", "신뢰도")} ${tk.conf}`}</span>
               </button>
             `).join("")}
           </div>
           <p data-role="ocr-note" class="ocr-forensic-note" ${state.sheet10OcrOn ? "" : "hidden"}>
-            <strong>${t("OCR Note:", "OCR 감식 소견:")}</strong> ${escapeHtml(ocrNoteText(tokObj))}
+            <strong>${t("OCR Note:", "필압 분석 소견:")}</strong> ${escapeHtml(ocrNoteText(tokObj))}
           </p>
         </section>
         ${renderWorldGateBar(20, "sheet10", "Stroke traced. Scroll down to the porch steps plinth.", "취소선 확인 완료. 아래로 스크롤해 현관 계단 접수대로 이동하세요.")}`;
     } else {
       const disp = state.disposition;
-      const endingKr = {
-        doh: `파일 SLIAS-AUD-2026-19B 종결 완료. 클러스터 C의 13토큰 항목은 제출안대로 아이작 손의 자의적 작성으로 기록됨. 데스몬드 아흐터베르크의 보류 부고 발행 승인. 생비아퇴르 요양원 4E호 보관 문서 봉인. SPVM 실종자 연락관 연계 종료(05:48 EST).`,
-        undetermined: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 00:08:11 크론탭 자동 삭제로 클러스터 C 13토큰 작성 주체 판정 불가. 귀하의 개인 정오표에 접수된 검증 내역 전부를 SPVM 실종자 연락관으로 원문 그대로 이첩함. 미나 서 박사 새벽 02:51 SSH 접속 감사로 직무 정지. 05:48 EST 연락관 회신 확인: 수색 반경 {RADIUS}. 06:10 순찰대 2개 조 출동.`,
-        seo: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 클러스터 C의 13토큰 항목은 02:51:08 mseo 접속에 의한 무단 개입으로 판정. 미나 서 박사 정직 및 외부 감사 회부. 2026년 11월 16일 야간 피보호자 무단 이탈 건으로 SPVM 이첩. 05:48 EST 연락관 회신: 수색 반경 {RADIUS}.`,
-        model: `파일 SLIAS-AUD-2026-19B 처분 기록 완료. 미서명 어댑터 v4.2 폐기 및 10월 30일 체크포인트 v4.1로 영구 롤백 완료. 4E호 시트 10 원문은 취소선 미반영 상태로 정규화 보관됨. K-0.9999 공개 단말기는 재서명 전까지 중단.`,
-      };
+      const krEnd = disp && DATA.kr?.endings?.[disp.attribution] ? DATA.kr.endings[disp.attribution] : null;
       body = !disp ? `
         <form data-role="inline-countersign-form" class="countersign-form">
           <fieldset class="form-section">
-            <legend>1. ${t("Advance Obituary Bracket (Doc I, p. 1, l. 2)", "부고 초고 빈칸 (문서 I, p. 1, l. 2)")}</legend>
+            <legend>1. ${t("Advance Obituary Bracket (Doc I, p. 1, l. 2)", "보류된 부고 빈칸 (문서 I, 1쪽 2행)")}</legend>
             <label class="inline-errata-input">
-              <span>For <em>&ldquo;[died | disappeared],&rdquo;</em> read</span>
-              <input data-role="input-bracket" name="bracket" type="text" maxlength="48" placeholder="died / disappeared / [blank]" autocomplete="off" />
+              <span>${t("For <em>&ldquo;[died | disappeared],&rdquo;</em> read", "<em>&ldquo;[사망 | 실종]&rdquo;</em> 자리를 다음 단어로 바로잡음:")}</span>
+              <input data-role="input-bracket" name="bracket" type="text" maxlength="48" placeholder="${t("died / disappeared / [blank]", "사망 / 실종 / 비워 두기")}" autocomplete="off" />
             </label>
           </fieldset>
           <fieldset class="form-section">
-            <legend>2. ${t("Who authored: “She said the word first. I did not ask her twice.”?", "“She said the word first. I did not ask her twice.”의 작성 주체:")}</legend>
+            <legend>2. ${t("Who authored: “She said the word first. I did not ask her twice.”?", "“She said the word first. I did not ask her twice.”를 쓴 사람은 누구인가?")}</legend>
             <div class="radio-grid">
-              <label class="radio-card"><input type="radio" name="attribution" value="doh" required /><span class="radio-title">${t("Isaac Sohn (As Filed)", "아이작 손 (제출안 승인)")}</span><span class="radio-desc">${t("Close File 19-B, release notice, and terminate SPVM cross-file linkage.", "파일 19-B 종결, 부고 발행 및 SPVM 연계 종료.")}</span></label>
-              <label class="radio-card"><input type="radio" name="attribution" value="undetermined" /><span class="radio-title">${t("Undetermined", "판정 불가 (Undetermined)")}</span><span class="radio-desc">${t("Crontab purged at 00:08:11. Forward all verified errata verbatim to SPVM.", "00:08:11 크론탭 삭제. 검증된 정오표 전부를 SPVM 연락관에 전달.")}</span></label>
-              <label class="radio-card"><input type="radio" name="attribution" value="seo" /><span class="radio-title">${t("Mina Seo (mseo 02:51)", "미나 서 (02:51 무단 개입)")}</span><span class="radio-desc">${t("Rule consent line unauthorized alteration; refer removal of protected person.", "동의 문장 위조 판정 및 피보호자 무단 이탈로 SPVM 이첩.")}</span></label>
-              <label class="radio-card"><input type="radio" name="attribution" value="model" /><span class="radio-title">${t("K-0.9999 (Authorless)", "K-0.9999 (작성자 불명)")}</span><span class="radio-desc">${t("Purge v4.2, roll back to Oct 30 checkpoint v4.1, normalize Sheet 10.", "v4.2 폐기, 10월 30일 v4.1 롤백 및 시트 10 원문 정규화.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="doh" required /><span class="radio-title">${t("Isaac Sohn (As Filed)", "아이작 손 (제출안 그대로 승인)")}</span><span class="radio-desc">${t("Close File 19-B, release notice, and terminate SPVM cross-file linkage.", "19-B 사건을 종결하고 부고를 출고하며 경찰 연계를 종료합니다.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="undetermined" /><span class="radio-title">${t("Undetermined", "판정 불가")}</span><span class="radio-desc">${t("Crontab purged at 00:08:11. Forward all verified errata verbatim to SPVM.", "크론탭 삭제로 확인 불가. 검증된 정오표 전부를 경찰 연락관에 전달합니다.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="seo" /><span class="radio-title">${t("Mina Seo (mseo 02:51)", "미나 서 (새벽 02:51 무단 개입)")}</span><span class="radio-desc">${t("Rule consent line unauthorized alteration; refer removal of protected person.", "동의 문장을 무단 변조로 판정하고 보호 대상자 이탈 건으로 경찰에 이첩합니다.")}</span></label>
+              <label class="radio-card"><input type="radio" name="attribution" value="model" /><span class="radio-title">${t("K-0.9999 (Authorless)", "K-0.9999 (작성자 없음)")}</span><span class="radio-desc">${t("Purge v4.2, roll back to Oct 30 checkpoint v4.1, normalize Sheet 10.", "v4.2를 폐기해 v4.1로 되돌리고 시트 10을 취소선 없는 원문으로 정규화합니다.")}</span></label>
             </div>
             <div data-role="justification-wrap" class="justification-wrap" hidden>
               <label>${t("Brief note for closing Undetermined (required):", "판정 불가 종결 사유 (필수):")}</label>
-              <input data-role="input-justification" name="justification" type="text" maxlength="200" placeholder="State why attribution remains unresolved..." />
+              <input data-role="input-justification" name="justification" type="text" maxlength="200" placeholder="${t("State why attribution remains unresolved...", "작성자를 특정할 수 없는 이유를 간단히 적어 주세요...")}" />
             </div>
           </fieldset>
           <fieldset class="form-section">
-            <legend>3. ${t("Personal Errata Line (Optional)", "개인 정오표 자유 입력 (선택)")}</legend>
-            <input data-role="input-optional-erratum" name="optionalErratum" type="text" maxlength="160" placeholder='For "She can not choose," read "___"' />
+            <legend>3. ${t("Personal Errata Line (Optional)", "개인 정오표 한 줄 추가 (선택)")}</legend>
+            <input data-role="input-optional-erratum" name="optionalErratum" type="text" maxlength="160" placeholder='${t(`For "She can not choose," read "___"`, `예: "She can not choose"를 "___"로 바로잡음`)}' />
           </fieldset>
           <div class="modal-actions">
-            <button type="submit" class="btn-stamp">${t("Countersign & Print Personal Slip", "부서(副署) 제출 및 개인 정오표 발급")}</button>
+            <button type="submit" class="btn-stamp">${t("Countersign & Issue Personal Slip", "최종 서명 및 개인 정오표 발급")}</button>
           </div>
         </form>
       ` : `
         <section class="reply-letter-box" aria-label="SLIAS Disposition Notice">
-          <p class="letter-mast">SAINT-LAURENT INSTITUTE FOR APPLIED STATISTICS (SLIAS)<br />Office of Research Compliance &middot; Case SLIAS-AUD-2026-19B &middot; Disposition Notice</p>
-          <p class="reply-letter-body">${escapeHtml(DATA.endings[disp.attribution].letter.replace("{RADIUS}", currentRadiusKm()))}</p>
-          ${state.lang === "kr" && endingKr[disp.attribution] ? `<p class="reply-letter-body" style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px dashed var(--rule-strong); font-family:var(--font-sans); font-size:0.94rem; color:var(--ink-muted);">${escapeHtml(endingKr[disp.attribution].replace("{RADIUS}", currentRadiusKm()))}</p>` : ""}
+          <p class="letter-mast">${t("SAINT-LAURENT INSTITUTE FOR APPLIED STATISTICS (SLIAS)<br />Office of Research Compliance &middot; Case SLIAS-AUD-2026-19B &middot; Disposition Notice", "생로랑 응용통계연구소 (SLIAS)<br />연구윤리감사실 &middot; 사건 SLIAS-AUD-2026-19B &middot; 최종 처분 통지서")}</p>
+          <p class="reply-letter-body">${escapeHtml((state.lang === "kr" && krEnd ? krEnd.letter : DATA.endings[disp.attribution].letter).replace("{RADIUS}", currentRadiusKm()))}</p>
         </section>
         <section class="printable-slip" aria-label="Printable Personal Errata Slip">${buildPrintableSlipHtml(disp)}</section>
         <div class="modal-actions no-print">
-          <button data-role="btn-edit-disposition" class="btn-ghost" type="button">${t("Try Another Ruling", "다른 판결 시도하기")}</button>
-          <button data-role="btn-download-svg" class="btn-outline" type="button">${t("Download Slip (.svg)", "정오표 다운로드 (.svg)")}</button>
-          <button data-role="btn-print-slip" class="btn-primary" type="button">${t("Print / Save PDF", "인쇄 / PDF 저장")}</button>
+          <button data-role="btn-edit-disposition" class="btn-ghost" type="button">${t("Try Another Ruling", "다른 결정 내려 보기")}</button>
+          <button data-role="btn-download-svg" class="btn-outline" type="button">${t("Download Slip (.svg)", "정오표 저장 (.svg)")}</button>
+          <button data-role="btn-print-slip" class="btn-primary" type="button">${t("Print / Save PDF", "인쇄 · PDF 저장")}</button>
         </div>
       `;
     }
@@ -1756,7 +1742,7 @@
     if (coverBracketEl) {
       coverBracketEl.innerHTML = t(
         `p. 1, l. 2 &mdash; For <span class="cover-bracket">[died | disappeared]</span>, read <span class="cover-blank">________</span>`,
-        `1쪽 2행 &mdash; <span class="cover-bracket">[사망 | 실종]</span>을(를) <span class="cover-blank">________</span>(으)로 고친다`
+        `1쪽 2행 &mdash; <span class="cover-bracket">[사망 | 실종]</span> 자리를 <span class="cover-blank">________</span>으로 바로잡음`
       );
     }
 
@@ -1771,11 +1757,11 @@
        </div>`,
       `<div class="cold-card spvm-card">
          <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>몬트리올 경찰(SPVM) &middot; 2026.11.18 &middot; 사건 26-1118-041</p>
-         <p class="cold-card-body">59세 여성, 11월 16일 밤 플라토 생비아퇴르 요양원에서 실종. 회색 울 코트 착용, 겨울 장갑 없음. 방향 감각을 잃었을 수 있음. 이름을 불러도 대답하지 않을 수 있음.</p>
+         <p class="cold-card-body">59세 여성. 11월 16일 밤 플라토 생비아퇴르 요양원을 나선 뒤 행방불명. 회색 울 코트 차림, 장갑 미착용. 길을 잃었을 가능성이 있으며 이름을 불러도 반응하지 않을 수 있음.</p>
        </div>
        <div class="cold-card slias-card">
-         <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>SLIAS 감사실 &middot; 2026.12.09 &middot; 파일 19-B</p>
-         <p class="cold-card-body">제2서명 필요 (감사관 <code>SLIAS-REV-02</code>). 부서(副署) 즉시 데스몬드 아흐터베르크의 보류 부고가 발행되고 파일 19-B가 종결됩니다.</p>
+         <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>SLIAS 감사실 &middot; 2026.12.09 &middot; 사건 19-B</p>
+         <p class="cold-card-body">최종 확인 서명이 필요합니다(검토자 <code>SLIAS-REV-02</code>). 서명이 완료되면 데스몬드 아흐터베르크의 보류된 부고 기사가 출고되고 19-B 사건은 종결됩니다.</p>
        </div>`
     );
     $("#lbl-cover-sound").textContent = t("Begin with Sound", "소리 켜고 시작");
@@ -1784,32 +1770,32 @@
     if (lblCoverBookEl) lblCoverBookEl.textContent = t("Read as Book", "책으로만 읽기");
     $("#cover-footnote").textContent = t(
       "Saint-Laurent Institute for Applied Statistics · Case 19-B",
-      "생로랑 응용통계연구소(SLIAS) · 파일 19-B"
+      "생로랑 응용통계연구소(SLIAS) · 사건 19-B"
     );
 
     // Errata Drawer Chrome
     const slipKickerEl = $(".slip-kicker", errataDrawerEl);
-    if (slipKickerEl) slipKickerEl.textContent = t("FOUR-EYES REVIEW · REVIEWER SLIAS-REV-02", "이중 검토 · 감사관 SLIAS-REV-02");
+    if (slipKickerEl) slipKickerEl.textContent = t("FOUR-EYES REVIEW · REVIEWER SLIAS-REV-02", "이중 검토 · 검토자 SLIAS-REV-02");
     const slipTitleEl = $(".slip-title", errataDrawerEl);
-    if (slipTitleEl) slipTitleEl.textContent = t("Personal Errata Slip", "개인 정오표 슬립");
+    if (slipTitleEl) slipTitleEl.textContent = t("Personal Errata Slip", "개인 정오표");
     const slipInstEl = $("#slip-instructions");
     if (slipInstEl) {
       slipInstEl.textContent = t(
         "Each discrepancy you file stamps a permanent erratum line here. Filing 4 of 5 unseals the secure-unit door to Room 4E.",
-        "제출한 모순 한 건마다 이곳에 영구 정오표가 기록됩니다. 5건 중 4건을 제출하면 4E호 보안 병동 문이 열립니다."
+        "모순을 찾아 접수할 때마다 이곳에 영구 정오표가 한 줄씩 기록됩니다. 5건 중 4건을 접수하면 4E호 보안 병동 문이 열립니다."
       );
     }
     const slipBracketRowEl = $(".slip-bracket-line", errataDrawerEl);
     if (slipBracketRowEl) {
-      const bVal = state.disposition ? (state.disposition.bracket || t("[blank]", "[공란]")) : "________";
+      const bVal = state.disposition ? (state.disposition.bracket || t("[blank]", "[비워 둠]")) : "________";
       slipBracketRowEl.innerHTML = t(
         `<span class="errata-loc">p. 1, l. 2</span><span>For <em>&ldquo;[died | disappeared],&rdquo;</em> read <span id="slip-bracket-value" class="unresolved-blank">${escapeHtml(bVal)}</span></span>`,
-        `<span class="errata-loc">1쪽 2행</span><span><em>&ldquo;[사망 | 실종]&rdquo;</em>을(를) <span id="slip-bracket-value" class="unresolved-blank">${escapeHtml(bVal)}</span>(으)로 고친다</span>`
+        `<span class="errata-loc">1쪽 2행</span><span><em>[사망 | 실종]</em> &rarr; <span id="slip-bracket-value" class="unresolved-blank">${escapeHtml(bVal)}</span></span>`
       );
     }
     const marginHeadEl = $(".margin-feedback-head", errataDrawerEl);
-    if (marginHeadEl) marginHeadEl.textContent = t("Marginal Note · M. Seo", "여백 메모 · 미나 서");
-    btnOpenCountersign.textContent = t("Go to Countersignature (Final Scene)", "최종 부서(副署) 장면으로 이동");
+    if (marginHeadEl) marginHeadEl.textContent = t("Marginal Note · M. Seo", "미나 서의 여백 메모");
+    btnOpenCountersign.textContent = t("Go to Countersignature (Final Scene)", "최종 확인 서명으로 이동");
 
     const nPins = state.filedPins.length;
     pinCounterEl.textContent = `${nPins} / 5`;
@@ -1823,11 +1809,11 @@
       )).join("");
     }
     if (isDoc4FullUnlocked()) {
-      unlockNoteEl.innerHTML = t("Room 4E latch released. Scroll to the porch steps to countersign.", "4E호 문이 열렸습니다. 아래 제4막 현관 계단에서 부서(副署)를 진행하세요.");
+      unlockNoteEl.innerHTML = t("Room 4E latch released. Scroll to the porch steps to countersign.", "4E호 문이 열렸습니다. 아래 제4막 현관 계단에서 최종 서명을 진행하세요.");
       btnOpenCountersign.disabled = false;
     } else {
       const rem = Math.max(0, 4 - nPins);
-      unlockNoteEl.innerHTML = t(`File <strong>${rem}</strong> more errat${rem === 1 ? "um" : "a"} to release Room 4E.`, `정오표 <strong>${rem}</strong>건을 더 제출하면 4E호가 열립니다.`);
+      unlockNoteEl.innerHTML = t(`File <strong>${rem}</strong> more errat${rem === 1 ? "um" : "a"} to release Room 4E.`, `정오표 <strong>${rem}건</strong>을 더 접수하면 4E호가 열립니다.`);
       btnOpenCountersign.disabled = true;
     }
 
@@ -1890,13 +1876,13 @@
 
     // Folio / Book Overlay Topbar
     const ftabBook = $("#ftab-book");
-    if (ftabBook) ftabBook.textContent = t("Full Book", "단행본 통독");
+    if (ftabBook) ftabBook.textContent = t("Full Book", "책으로 읽기");
     const ftab1 = $("#ftab-doc1");
-    if (ftab1) ftab1.textContent = t("I · Notice", "I · 보류 부고");
+    if (ftab1) ftab1.textContent = t("I · Notice", "I · 보류된 부고");
     const ftab2 = $("#ftab-doc2");
     if (ftab2) ftab2.textContent = t("II · K-0.9999", "II · K-0.9999");
     const ftab3 = $("#ftab-doc3");
-    if (ftab3) ftab3.textContent = t("III · Audit 19-B", "III · 감사 19-B");
+    if (ftab3) ftab3.textContent = t("III · Audit 19-B", "III · 감사 보고서");
     const ftab4 = $("#ftab-doc4");
     if (ftab4) ftab4.textContent = t("IV · Room 4E", "IV · 4E호 노트");
     const btnFolioLang = $("#btn-folio-lang");
@@ -1906,20 +1892,20 @@
     }
     const btnFolioTheme = $("#btn-folio-theme");
     if (btnFolioTheme) {
-      btnFolioTheme.textContent = state.theme === "night" ? t("Theme: Dark", "테마: 다크") : t("Theme: Paper", "테마: 종이");
+      btnFolioTheme.textContent = state.theme === "night" ? t("Dark", "다크 모드") : t("Paper", "종이 모드");
       btnFolioTheme.setAttribute("aria-pressed", String(state.theme === "night"));
     }
     const btnCloseFolio = $("#btn-close-folio");
-    if (btnCloseFolio) btnCloseFolio.innerHTML = t("Return to Montreal (<kbd>Esc</kbd>)", "몬트리올 화면으로 (<kbd>Esc</kbd>)");
+    if (btnCloseFolio) btnCloseFolio.innerHTML = t("Back to Scene (<kbd>Esc</kbd>)", "장면으로 돌아가기 (<kbd>Esc</kbd>)");
     const secKickerEl = $(".secondary-bar .kicker");
-    if (secKickerEl) secKickerEl.textContent = t("COMPARISON FOLIO", "50/50 문서 대조");
+    if (secKickerEl) secKickerEl.textContent = t("COMPARISON FOLIO", "나란히 비교");
 
     const splitNow = isSplitVisible();
     folioShellEl.classList.toggle("is-split", splitNow);
     folioShellEl.setAttribute("data-doc", state.activeDoc);
     secondaryStageSection.hidden = !splitNow;
     btnFolioSplit.setAttribute("aria-pressed", String(splitNow));
-    btnFolioSplit.textContent = splitNow ? t("Close Compare", "비교 닫기") : t("50/50 Compare", "50/50 대조");
+    btnFolioSplit.textContent = splitNow ? t("Close Compare", "비교 닫기") : t("Compare", "나란히 비교");
     $$(".folio-tab").forEach((tb) => {
       const act = tb.dataset.fdoc === state.activeDoc;
       tb.classList.toggle("is-active", act);
@@ -1990,8 +1976,8 @@
     }).join("");
     return `
       <div class="doc-toolbar">
-        <span class="kicker">${t("DOCUMENT I · HELD NOTICE", "문서 I · 보류된 부고 초고")}</span>
-        <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">${t("Surprisal X-Ray", "놀람도(Surprisal) X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
+        <span class="kicker">${t("DOCUMENT I · HELD NOTICE", "문서 I · 보류된 부고 기사")}</span>
+        <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">${t("Surprisal X-Ray", "문장 예측도 X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
       </div>
       <div class="doc-header-block">${isKr ? `<strong>${kr1.header}</strong>` : `<strong>ADVANCE OBITUARY &mdash; HOLD FOR SECOND SIGNATURE</strong><br />Byline: Desmond Achterberg &middot; Filed December 2, 2026`}</div>
       ${inBook ? "" : `<h2 class="doc-title">${isKr ? kr1.title : d.title}</h2>`}
@@ -2003,7 +1989,7 @@
       </div>
       <article class="doc-prose ${state.heatMapOn ? "heat-on" : ""}">${paras}</article>
       <details class="margin-details" ${inBook ? "open" : ""}>
-        <summary>${t("Margin Note · M. Seo (Dec 9)", "여백 메모 · 미나 서 (12월 9일)")}</summary>
+        <summary>${t("Margin Note · M. Seo (Dec 9)", "미나 서의 여백 메모 (12월 9일)")}</summary>
         <p>${isKr ? kr1.minaNote : d.minaNote}</p>
       </details>
     `;
@@ -2017,26 +2003,30 @@
       ? (isKr && DATA.kr.doc2.alibis[state.activeAlibi] ? DATA.kr.doc2.alibis[state.activeAlibi] : active.html)
       : "";
     const activeLabel = state.activeAlibi
-      ? (isKr ? ({ A: "클러스터 A · 취리히 심포지엄 (교수 일정표)", B: "클러스터 B · 장탈롱 시장 배 4파운드", C: "클러스터 C · 참집 (13-토큰 진술)" }[state.activeAlibi] || active.label) : active.label)
+      ? (isKr ? ({ A: "군집 A · 취리히 심포지엄 (교수 일정표)", B: "군집 B · 장탈롱 시장 배 4파운드", C: "군집 C · 참집 (13토큰 진술)" }[state.activeAlibi] || active.label) : active.label)
       : "";
+    const krLensLine = (lid) => {
+      if (!isKr) return "";
+      const k = state.lensChoices[lid] || DATA.doc2.lenses[lid].defaultKey;
+      const tr = DATA.kr?.doc2?.lensTranslations?.[lid]?.[k];
+      return tr ? `<p style="margin:0.35rem 0 0; font-size:0.93rem; color:var(--ink-muted);">${tr}</p>` : "";
+    };
     return `
       <div class="doc-toolbar">
         <span class="kicker">${t("DOCUMENT II · STREET KIOSK TERMINAL", "문서 II · 생로랑 거리 단말기")}</span>
-        <span class="kicker">${t("ADAPTER v4.2 (UNSIGNED)", "어댑터 v4.2 (미서명)")}</span>
+        <span class="kicker">${t("ADAPTER v4.2 (UNSIGNED)", "미서명 어댑터 v4.2")}</span>
       </div>
       <article class="doc-prose">
         <section class="terminal-block">
-          <p class="prompt-line">&gt; ${t("where are you", "어디 있나요 (where are you)")}</p>
-          <p>${isKr
-            ? `엄밀히 말해 나는 연구소 지하 철제 랙 위, 들리는 바에 따르면 다음을 채점하는 소렐-브람웰 임상 패키지 옆에 상주한다: ${renderLensInline("L2-01")}`
-            : `Strictly speaking, I reside on a steel rack beneath the Institute, beside a Sorel-Bramwell clinical package that, I am told, scores ${renderLensInline("L2-01")}`
-          }</p>
+          <p class="prompt-line">&gt; ${t("where are you", "지금 어디 계십니까?")}</p>
+          <p style="margin:0;">Strictly speaking, I reside on a steel rack beneath the Institute, beside a Sorel-Bramwell clinical package that, I am told, scores ${renderLensInline("L2-01")}</p>
+          ${krLensLine("L2-01")}
         </section>
         <section class="terminal-block">
-          <p class="prompt-line">&gt; ${t("where did you go on November 16", "11월 16일에 어디로 갔나요 (where did you go on November 16)")}</p>
+          <p class="prompt-line">&gt; ${t("where did you go on November 16", "11월 16일에 어디로 가셨습니까?")}</p>
           <div class="fork-panel">
             <div class="fork-controls">
-              <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재샘플링)") : t("ASK K-0.9999", "K-0.9999에게 묻기")}</button>
+              <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재응답)") : t("ASK K-0.9999", "K-0.9999에게 묻기")}</button>
               <div class="cluster-pills">${VALID_ALIBIS.map((c) => `<button type="button" class="cluster-pill ${seen.includes(c) ? "is-seen" : ""} ${state.activeAlibi === c ? "is-active" : ""}" data-view-alibi="${c}" ${seen.includes(c) ? "" : "disabled"}>${c}</button>`).join("")}</div>
             </div>
             ${active
@@ -2046,14 +2036,18 @@
           </div>
         </section>
         <section class="terminal-block">
-          <p class="prompt-line">&gt; ${t("where did your epigraph come from", "당신 저서의 제사는 어디서 왔나요")}</p>
-          <p>${isKr ? `“그 말은… As ${renderLensInline("L2-02")}”` : `As ${renderLensInline("L2-02")}`}</p>
-          <p>${isKr ? `2B 삼나무 연필은 이것을 남기지 않는다: ${renderLensInline("L2-03")}` : `A 2B cedar pencil leaves no ${renderLensInline("L2-03")}`}</p>
+          <p class="prompt-line">&gt; ${t("where did your epigraph come from", "저서 첫 페이지의 제사는 어디서 나온 문장입니까?")}</p>
+          <p style="margin:0;">As ${renderLensInline("L2-02")}</p>
+          ${krLensLine("L2-02")}
+          <p style="margin:0.85rem 0 0;">A 2B cedar pencil leaves no ${renderLensInline("L2-03")}</p>
+          ${krLensLine("L2-03")}
         </section>
         <section class="terminal-block">
-          <p class="prompt-line">&gt; ${t("tell me about 1979 and Mina Seo", "1979년과 미나 서에 대해 말해 주세요")}</p>
-          <p>${isKr ? `1979년 우리는 계단 아래 골판지 상자에 초등 독본을 넣어 두었다 — 그곳은: ${renderLensInline("L2-04")}` : `In 1979 we kept a cardboard box of primers under the stairs in ${renderLensInline("L2-04")}`}</p>
-          <p>${isKr ? `미나 서의 박사 학위 연구는 유용한 다음을 제공했다: ${renderLensInline("L2-05")}` : `Mina Seo's doctoral work provided a useful ${renderLensInline("L2-05")}`}</p>
+          <p class="prompt-line">&gt; ${t("tell me about 1979 and Mina Seo", "1979년과 미나 서에 대해 말씀해 주시겠습니까?")}</p>
+          <p style="margin:0;">In 1979 we kept a cardboard box of primers under the stairs in ${renderLensInline("L2-04")}</p>
+          ${krLensLine("L2-04")}
+          <p style="margin:0.85rem 0 0;">Mina Seo's doctoral work provided a useful ${renderLensInline("L2-05")}</p>
+          ${krLensLine("L2-05")}
         </section>
       </article>
     `;
@@ -2066,39 +2060,39 @@
     return `
       <div class="doc-toolbar">
         <span class="kicker">${t("DOCUMENT III · AUDIT 19-B (DRAFT 7)", "문서 III · 감사 보고서 19-B (7차 초고)")}</span>
-        <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">${t("Track Changes", "변경 이력")}: ${state.trackChangesOn ? t("Visible", "표시") : t("Clean Draft", "최종본만")}</button>
+        <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">${t("Track Changes", "수정 이력")}: ${state.trackChangesOn ? t("Visible", "보기") : t("Clean Draft", "숨기기")}</button>
       </div>
       <article class="doc-prose ${state.trackChangesOn ? "" : "track-clean"}">
-        <h3>${t("1. The model is not malfunctioning.", "1. 모델은 고장 난 것이 아니다.")}</h3>
-        <p>${t("I am putting that first because the Institute is paying me to find that it is.", "연구소가 나에게 보수를 주며 찾아내길 바라는 결론이 고장이기 때문에, 이 문장을 맨 앞에 적는다.")}</p>
+        <h3>${t("1. The model is not malfunctioning.", "1. 모델은 고장 나지 않았다.")}</h3>
+        <p>${t("I am putting that first because the Institute is paying me to find that it is.", "연구소가 나에게 돈을 주며 찾아내길 바라는 결론이 고장이므로, 이 말부터 맨 앞에 적어 둔다.")}</p>
         <p>${isKr
-          ? `${del("그가 누나를 데려갔다.")} 그녀는 그와 함께 갔거나, 적어도 기록은 그렇다고 말한다. ${del("나는 그의 각주 14에 묻힌 박사 학위 논문 덕분에 이 방에 들어올 수 있었다.")}`
+          ? `${del("아이작이 누나를 데려갔다.")} 그녀는 스스로 따라나섰다. 적어도 기록에는 그렇게 되어 있다. ${del("41쪽 각주 14에 묻혀 버린 내 박사 학위 논문 덕분에 나는 이 방에 들어올 수 있었다.")}`
           : `${del("He took her.")} She went with him, or the record says she did.`
         }</p>
         <table class="archival-table">
-          <thead><tr><th>${t("Cluster", "군집")}</th><th>${t("Canonical String", "대표 문장")}</th><th>p_k</th><th>ln p_k</th><th>${t("Excess (p_k − 1/3)", "초과치 (p_k − 1/3)")}</th></tr></thead>
+          <thead><tr><th>${t("Cluster", "군집")}</th><th>${t("Canonical String", "대표 문장")}</th><th>p_k</th><th>ln p_k</th><th>${t("Excess (p_k − 1/3)", "편차 (p_k − 1/3)")}</th></tr></thead>
           <tbody>${logitsRows}</tbody>
         </table>
         <h3>${t("3. Field Summary — Résidence Saint-Viateur (Dec 6)", "3. 현장 면담 요약 — 생비아퇴르 요양원 (12월 6일)")}</h3>
         <p>${isKr
-          ? `<strong>실비 트랑블레 원장 (12월 6일 면담):</strong> 10월에만 두 번, 하나 손(59)가 새벽 1시 영하 6°C의 생비아퇴르 거리에서 실내화 차림으로 발견되었음을 확인했다. &ldquo;박사님, 그분은 주전자라는 단어 하나를 놓친 게 아닙니다. 11월 16일 저녁 19시 10분, 남동생이 갈색 종이봉투에 배를 담아 방문자 장부에 서명하고 들어온 뒤 퇴실 서명을 하지 않았습니다.&rdquo;`
+          ? `<strong>실비 트랑블레 원장 (12월 6일 면담):</strong> 10월에만 두 번, 새벽 한 시 영하 6도 생비아퇴르 거리에서 실내화 차림의 하나 손(59) 씨를 요양원 직원이 데려왔음을 확인했다. &ldquo;박사님은 숫자를 보시지만, 저는 겨울을 봅니다. 11월 16일 밤 일곱 시 십 분, 남동생이 갈색 종이봉투에 배를 담아 방문자 장부에 서명하고 들어온 뒤 끝내 퇴실 서명을 하지 않았습니다.&rdquo;`
           : `<strong>Director S. Tremblay (Dec 6):</strong> Confirmed twice in October Ms. Sohn was found on Rue Saint-Viateur at 1 AM in slippers at &minus;6&deg;C; brother signed in Nov 16 at 19:10 with a brown paper bag of pears and never signed out.`
         }</p>
-        <h3>${t("5. Access Control & 13-Token Crontab Gap", "5. 접근 통제 및 13-토큰 크론탭 공백")}</h3>
+        <h3>${t("5. Access Control & 13-Token Crontab Gap", "5. 접근 통제 및 13토큰 크론탭 공백")}</h3>
         <p><span class="pinnable" tabindex="0" data-span="doc3-no-access" data-label="Doc III §5: No further edit after 23:41:19">${t(
           "No interactive <code>isohn</code> session occurred after 23:41:19, and no further authorized edit is recorded.",
-          "23:41:19 이후 대화형 <code>isohn</code> 세션은 없었으며, 추가적인 승인 편집 기록은 남아 있지 않다."
+          "23시 41분 19초 이후 대화형 <code>isohn</code> 접속은 없었으며, 추가적인 승인 편집 기록도 남아 있지 않다."
         )}</span></p>
         <p>${isKr
-          ? `자동 퇴사 스크립트가 <code>00:08:11</code>에 <code>isohn</code> 계정을 정지하기 전, 클러스터 C의 13개 토큰 문장(<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>)과 정확히 같은 13개 토큰 분량의 <code>version: v4.1</code> 헤더 교체가 발생했다.`
+          ? `자동 퇴사 스크립트가 <code>00:08:11</code>에 <code>isohn</code> 계정을 정지하기 전, 군집 C의 13토큰 문장(<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>)과 정확히 같은 분량인 13토큰짜리 <code>version: v4.1</code> 헤더 교체가 발생했다.`
           : `Between the 23:41:19 archive write and automated revocation of user <code>isohn</code> at 00:08:11, an exact 13-token replacement (<code>cl100k_base</code>) aligns the Cluster C consent statement (<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>) with the unsigned <code>v4.2</code> checkpoint delta.`
         }</p>
       </article>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit C — auth.log (02:51 SSH Session)", "증빙 C — auth.log (새벽 02:51 SSH 접속)")}</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH 02:51–03:06">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo (closed 03:06:44 · shell history 0 bytes)</span></pre></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit C — auth.log (02:51 SSH Session)", "증빙 C — 접속 로그 (새벽 2시 51분 SSH)")}</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH 02:51–03:06">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo (closed 03:06:44 · shell history 0 bytes)</span></pre></details>
       <details class="exhibit-card" open><summary><span>${t("Exhibit E — Zurich Symposium Programme (Nov 12)", "증빙 E — 취리히 심포지엄 프로그램 (11월 12일)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-e" data-label="Exhibit E: Paper read in absentia by Dr. L. Deschamps">${t("Session 4B: Read in absentia by Dr. L. Deschamps. Swiss Air LX87 manifest: no boarding.", "세션 4B: 로랑 데샹 박사 대독(연사 불참). 스위스항공 LX87편 탑승 명단: 미탑승.")}</span></div></details>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit F — SPVM Missing Bulletin (File 26-1118-041)", "증빙 F — 몬트리올 경찰 실종 수배서 (26-1118-041)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Sohn (59), Room 4E">${t("Hana Sohn, 59, Room 4E, Résidence Saint-Viateur. Grey wool coat, no winter gloves.", "하나 손(59), 생비아퇴르 요양원 4E호. 회색 울 코트 착용, 겨울 장갑 없음.")}</span></div></details>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit G — Specimen SB-2023-0417 (Apr 17, 2023)", "증빙 G — 보이스 뱅킹 동의서 SB-2023-0417 (2023.04.17)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G: Apr 17, 2023 voice-banking consent with assistance">${t("Voice Preservation Bank (Apr 17, 2023; Clause 4.2 DCSA-2.4) — Line 1: Isaac Sohn; Line 2: Hana Sohn (signed with assistance).", "음성 보존 은행 동의서 (2023년 4월 17일 · 4.2조 DCSA-2.4 파생 학습 허용) — 1행: 아이작 손 서명, 2행: 하나 손(보조 서명).")}</span></div></details>
-      <details class="exhibit-card" open><summary><span>${t("Exhibit H — Pharmacie Saint-Laurent (Dec 9 Check)", "증빙 H — 생로랑 약국 조제 조회 (12월 9일)")}</span></summary><div class="clipping-box">${t("H. Sohn monthly maintenance prescription filled Dec 1, 2026 — NOT COLLECTED.", "H. Sohn 월간 정기 처방약 2026년 12월 1일 조제 완료 — 12월 9일 현재 미수령.")}</div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit F — SPVM Missing Bulletin (File 26-1118-041)", "증빙 F — 몬트리올 경찰 실종 공고 (사건 26-1118-041)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Sohn (59), Room 4E">${t("Hana Sohn, 59, Room 4E, Résidence Saint-Viateur. Grey wool coat, no winter gloves.", "하나 손(59), 생비아퇴르 요양원 4E호. 회색 울 코트 차림, 장갑 미착용.")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit G — Specimen SB-2023-0417 (Apr 17, 2023)", "증빙 G — 음성 보존 동의서 SB-2023-0417 (2023.04.17)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G: Apr 17, 2023 voice-banking consent with assistance">${t("Voice Preservation Bank (Apr 17, 2023; Clause 4.2 DCSA-2.4) — Line 1: Isaac Sohn; Line 2: Hana Sohn (signed with assistance).", "음성 보존 은행 동의서(2023년 4월 17일 · 4.2조 DCSA-2.4 파생 학습 허용) — 1행: 아이작 손 서명, 2행: 하나 손(보조 서명).")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit H — Pharmacie Saint-Laurent (Dec 9 Check)", "증빙 H — 생로랑 약국 조제 조회 (12월 9일)")}</span></summary><div class="clipping-box">${t("H. Sohn monthly maintenance prescription filled Dec 1, 2026 — NOT COLLECTED.", "H. 손의 월간 정기 처방약, 2026년 12월 1일 조제 완료 — 12월 9일 현재 미수령.")}</div></details>
     `;
   }
 
@@ -2167,7 +2161,7 @@
         ${unlocked ? isaacNotes.map((p) => `<p>${p}</p>`).join("") : lockedNotice}
         ${unlocked ? `
           <section class="hana-notebook-card">
-            <p class="hana-nb-head">${t(hanaNb.tag, "하나의 세이지색 노트 · 표제어 없는 뜻풀이 (본인 친필)")}</p>
+            <p class="hana-nb-head">${t(hanaNb.tag, "하나의 쑥색 노트 · 표제어 없는 뜻풀이 (본인 친필)")}</p>
             ${hanaEntries.map((en) => `<div class="hana-entry"><span class="hana-entry-num">${en.num}</span><p>${en.text}</p></div>`).join("")}
           </section>
         ` : ""}
@@ -2253,14 +2247,14 @@
     root.innerHTML = `
       <div class="pure-book-sheet">
         <header class="book-half-title">
-          <span class="kicker">${t("MONTREAL · DECEMBER 2026 · COMPLETE LITERARY EDITION", "몬트리올 · 2026년 12월 · 단행본 전문판")}</span>
+          <span class="kicker">${t("MONTREAL · DECEMBER 2026 · COMPLETE EDITION", "몬트리올 · 2026년 12월 · 단행본 전문판")}</span>
           <h1>${t("Errata for a Living Man", "살아있는 자의 정오표")}</h1>
           <p class="book-half-sub">${isKr
-            ? `1쪽 2행 &mdash; &ldquo;[사망 | 실종]&rdquo;을(를) <strong>${escapeHtml(bracketNow)}</strong>(으)로 고친다`
+            ? `1쪽 2행 &mdash; [사망 | 실종] 자리를 <strong>${escapeHtml(bracketNow)}</strong>으로 바로잡음`
             : `p. 1, l. 2 &mdash; For &ldquo;[died | disappeared],&rdquo; read <strong>${escapeHtml(bracketNow)}</strong>`
           }</p>
           <nav class="book-toc" aria-label="${t("Table of Contents", "목차")}">
-            <button type="button" class="book-toc-btn" data-book-jump="#book-part-1">${t("I · The Man With Four Nines", "제1부 · 포 나인스의 사나이")}</button>
+            <button type="button" class="book-toc-btn" data-book-jump="#book-part-1">${t("I · The Man With Four Nines", "제1부 · 99.99%의 남자")}</button>
             <button type="button" class="book-toc-btn" data-book-jump="#book-part-2">${t("II · K-0.9999 Street Kiosk", "제2부 · 거리 단말기 K-0.9999")}</button>
             <button type="button" class="book-toc-btn" data-book-jump="#book-part-3">${t("III · Audit 19-B (Draft 7)", "제3부 · 감사 보고서 19-B")}</button>
             <button type="button" class="book-toc-btn" data-book-jump="#book-part-4">${t("IV · Room 4E & Porch", "제4부 · 4E호와 아침 현관")}</button>
@@ -2270,32 +2264,32 @@
 
         <section class="book-notice-pair" aria-label="${t("Opening Notices", "서두 공고")}">
           <div class="book-notice-box">
-            <p class="book-notice-head">${t("SPVM · NOV 18, 2026 · FILE 26-1118-041", "몬트리올 경찰(SPVM) · 2026년 11월 18일 · 26-1118-041")}</p>
+            <p class="book-notice-head">${t("SPVM · NOV 18, 2026 · FILE 26-1118-041", "몬트리올 경찰(SPVM) · 2026년 11월 18일 · 사건 26-1118-041")}</p>
             <p style="margin:0;">${t(
               "Woman, 59, missing since the night of November 16 from Résidence Saint-Viateur (Plateau). Grey wool coat, no winter gloves. May be disoriented. May not answer to her name.",
-              "59세 여성, 11월 16일 밤 플라토 생비아퇴르 요양원에서 실종. 회색 울 코트 착용, 겨울 장갑 없음. 방향 감각을 잃었을 수 있음. 이름을 불러도 대답하지 않을 수 있음."
+              "59세 여성. 11월 16일 밤 플라토 생비아퇴르 요양원을 나선 뒤 행방불명. 회색 울 코트 차림, 장갑 미착용. 길을 잃었을 가능성이 있으며 이름을 불러도 반응하지 않을 수 있음."
             )}</p>
           </div>
           <div class="book-notice-box is-slias">
-            <p class="book-notice-head">${t("SLIAS COMPLIANCE · DEC 9, 2026 · CASE 19-B", "SLIAS 감사실 · 2026년 12월 9일 · 파일 19-B")}</p>
+            <p class="book-notice-head">${t("SLIAS COMPLIANCE · DEC 9, 2026 · CASE 19-B", "SLIAS 감사실 · 2026년 12월 9일 · 사건 19-B")}</p>
             <p style="margin:0;">${t(
               "Second signature required (Reviewer SLIAS-REV-02). On countersignature, Desmond Achterberg’s held notice will be released and File 19-B closed.",
-              "제2서명 필요 (감사관 SLIAS-REV-02). 부서(副署) 즉시 데스몬드 아흐터베르크의 보류 부고가 발행되고 파일 19-B가 종결됩니다."
+              "최종 확인 서명이 필요합니다(검토자 SLIAS-REV-02). 서명이 완료되면 데스몬드 아흐터베르크의 보류된 부고 기사가 출고되고 19-B 사건은 종결됩니다."
             )}</p>
           </div>
         </section>
 
         <section id="book-part-1" class="book-chapter-break" style="margin-top:1.4rem;">
           <p class="book-chapter-kicker">${t("PART I · DOCUMENT I", "제1부 · 문서 I")}</p>
-          <h2 class="book-chapter-title">${t("The Man With Four Nines", "포 나인스의 사나이")}</h2>
-          <p class="book-chapter-meta">${t("Desmond Achterberg · Advance Obituary (Hold for Confirmation) · Dec 2, 2026", "데스몬드 아흐터베르크 · 보류 부고 초고 · 2026년 12월 2일")}</p>
+          <h2 class="book-chapter-title">${t("The Man With Four Nines", "99.99%의 남자")}</h2>
+          <p class="book-chapter-meta">${t("Desmond Achterberg · Advance Obituary (Hold for Confirmation) · Dec 2, 2026", "데스몬드 아흐터베르크 · 보류된 부고 기사 · 2026년 12월 2일")}</p>
           ${buildDoc1InnerHtml(true)}
         </section>
 
         <section id="book-part-2" class="book-chapter-break">
           <p class="book-chapter-kicker">${t("PART II · DOCUMENT II", "제2부 · 문서 II")}</p>
-          <h2 class="book-chapter-title">${t("K-0.9999 · Rue Saint-Laurent Street Kiosk", "K-0.9999 · 영하 9°C 생로랑 거리 단말기")}</h2>
-          <p class="book-chapter-meta">${t("Public Archive Terminal · Unsigned Adapter v4.2 · Click highlighted tokens to inspect suppressed probabilities", "공개 아카이브 단말기 · 미서명 어댑터 v4.2 · 파란 토큰을 눌러 억눌린 확률 분포를 확인할 수 있습니다")}</p>
+          <h2 class="book-chapter-title">${t("K-0.9999 · Rue Saint-Laurent Street Kiosk", "K-0.9999 · 영하 9도의 생로랑 거리 단말기")}</h2>
+          <p class="book-chapter-meta">${t("Public Archive Terminal · Unsigned Adapter v4.2 · Click highlighted tokens to inspect suppressed probabilities", "공개 아카이브 단말기 · 미서명 어댑터 v4.2 · 파란 토큰을 눌러 감춰진 다음 단어 확률 분포를 살펴볼 수 있습니다")}</p>
           ${buildDoc2InnerHtml()}
         </section>
 
@@ -2309,7 +2303,7 @@
         <section id="book-part-4" class="book-chapter-break">
           <p class="book-chapter-kicker">${t("PART IV · DOCUMENT IV", "제4부 · 문서 IV")}</p>
           <h2 class="book-chapter-title">${t("Room 4E — Definitions Without Headwords", "4E호 — 표제어 없는 뜻풀이")}</h2>
-          <p class="book-chapter-meta">${t("Unmatched Notebooks on the Sill · Sheet 10 · Pale Montreal Winter Dawn", "창턱 위의 두 권의 노트 · 시트 10 · 창백한 몬트리올의 겨울 아침")}</p>
+          <p class="book-chapter-meta">${t("Unmatched Notebooks on the Sill · Sheet 10 · Pale Montreal Winter Dawn", "창턱 위 짝 없는 노트 두 권 · 시트 10 · 창백한 몬트리올의 겨울 새벽")}</p>
           ${buildDoc4InnerHtml(true)}
         </section>
 
@@ -2319,9 +2313,9 @@
             "《살아있는 자의 정오표》 · 생로랑 응용통계연구소(SLIAS) · 몬트리올, 2026년 12월"
           )}</p>
           <div class="book-colophon-actions" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem;">
-            <button type="button" class="btn-ghost" data-role="btn-print-book-foot">${t("Print / Save Book (PDF)", "단행본 인쇄 · PDF 저장")}</button>
-            <button type="button" class="btn-ghost" data-role="btn-book-lang-foot">${isKr ? "Read in English (EN)" : "한국어로 전문 읽기 (한)"}</button>
-            <button type="button" class="btn-primary" data-role="btn-book-return">${t("Return to Montreal Scrollytelling", "몬트리올 인터랙티브 화면으로")}</button>
+            <button type="button" class="btn-ghost" data-role="btn-print-book-foot">${t("Print / Save Book (PDF)", "인쇄 · PDF 저장")}</button>
+            <button type="button" class="btn-ghost" data-role="btn-book-lang-foot">${isKr ? "Read in English (EN)" : "한국어로 읽기 (한)"}</button>
+            <button type="button" class="btn-primary" data-role="btn-book-return">${t("Back to Montreal Scene", "장면으로 돌아가기")}</button>
           </div>
         </footer>
       </div>
@@ -2431,11 +2425,12 @@
     const hanaInJust = mentionsHana(disp.justification);
     const stampHtml = `<span class="not-filed-stamp">NOT FILED &middot; SUBJECT UNDER CAPACITY REVIEW</span>`;
     const bracketStr = disp.bracket ? `&ldquo;${escapeHtml(disp.bracket)}&rdquo;` : `<em>[left blank]</em>`;
-    const lines = [`<li><strong>${t("p. 1, l. 2", "1쪽 2행")}</strong> &mdash; ${t(`For <em>&ldquo;[died | disappeared],&rdquo;</em> read <strong>${bracketStr}</strong>`, `<em>&ldquo;[사망 | 실종]&rdquo;</em>을(를) <strong>${bracketStr}</strong>(으)로 고친다`)}${hanaInBracket ? stampHtml : ""}</li>`];
+    const lines = [`<li><strong>${t("p. 1, l. 2", "1쪽 2행")}</strong> &mdash; ${t(`For <em>&ldquo;[died | disappeared],&rdquo;</em> read <strong>${bracketStr}</strong>`, `<em>[사망 | 실종]</em> &rarr; <strong>${bracketStr}</strong>` )}${hanaInBracket ? stampHtml : ""}</li>`];
     state.filedPins.forEach((pid) => { lines.push(`<li><strong>${escapeHtml(pinLoc(pid))}</strong> &mdash; ${escapeHtml(pinText(pid))}</li>`); });
     if (disp.optionalErratum) lines.push(`<li>${escapeHtml(disp.optionalErratum.trim())}${hanaInOpt ? stampHtml : ""}</li>`);
     const tag = state.overrideUnlocked && state.filedPins.length < 4 ? t("Review mode: Override", "심사위원 패스 모드") : t(`Errata verified: ${state.filedPins.length} of 5`, `검증된 정오표: ${state.filedPins.length} / 5`);
-    return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">${t("ERRATA FOR A LIVING MAN", "살아있는 자의 정오표")}</p><h3>${t("Personal Errata Slip", "개인 정오표 슬립")}</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />${DATA.meta.spvmFile}<br />Reviewer: ${DATA.meta.reviewerId}<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>${t("Recorded Attribution", "기록된 작성 주체")}:</strong> ${end.label}<br />${disp.justification ? `<strong>${t("Note", "비고")}:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;${hanaInJust ? ` ${stampHtml}` : ""}<br />` : ""}<em>${t("Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics · Montreal.", "제본 여백에 맞추어 접으십시오. 생로랑 응용통계연구소(SLIAS) · 몬트리올.")}</em></div>`;
+    const endLabel = state.lang === "kr" && DATA.kr?.endings?.[disp.attribution] ? DATA.kr.endings[disp.attribution].label : end.label;
+    return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">${t("ERRATA FOR A LIVING MAN", "살아있는 자의 정오표")}</p><h3>${t("Personal Errata Slip", "개인 정오표")}</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />${DATA.meta.spvmFile}<br />Reviewer: ${DATA.meta.reviewerId}<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>${t("Recorded Attribution", "기록된 작성 주체")}:</strong> ${escapeHtml(endLabel)}<br />${disp.justification ? `<strong>${t("Note", "비고")}:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;${hanaInJust ? ` ${stampHtml}` : ""}<br />` : ""}<em>${t("Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics · Montreal.", "제본선에 맞추어 접어 보관하십시오. 생로랑 응용통계연구소(SLIAS) · 몬트리올.")}</em></div>`;
   }
 
   function buildSlipSvg(disp) {
