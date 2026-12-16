@@ -1673,8 +1673,8 @@
     if (brandTitleEl) brandTitleEl.textContent = t("Errata for a Living Man", "살아있는 자의 정오표");
     const lblSlipEl = $("#lbl-slip");
     if (lblSlipEl) lblSlipEl.textContent = t("Errata", "정오표");
-    const btnOpenArchiveEl = $("#btn-open-archive");
-    if (btnOpenArchiveEl) btnOpenArchiveEl.textContent = t("Book", "책으로 보기");
+    const lblOpenArchiveEl = $("#lbl-open-archive");
+    if (lblOpenArchiveEl) lblOpenArchiveEl.textContent = t("Book", "책으로 보기");
     if (btnMenu) btnMenu.textContent = t("Menu ▾", "메뉴 ▾");
 
     const btnTheme = $("#btn-theme");
@@ -1701,9 +1701,9 @@
     btnLang.textContent = state.lang === "kr" ? "한 / EN" : "EN / 한";
 
     const btnCoverLang = $("#btn-cover-lang");
-    if (btnCoverLang) btnCoverLang.textContent = state.lang === "kr" ? "한국어 읽기 중 (EN)" : "EN / 한국어 읽기";
+    if (btnCoverLang) btnCoverLang.textContent = state.lang === "kr" ? "한국어 · EN" : "EN · 한국어";
     const coverKickerEl = $("#cover-kicker");
-    if (coverKickerEl) coverKickerEl.textContent = t("MONTREAL · DECEMBER 2026 · INTERACTIVE SCROLLYTELLING", "몬트리올 · 2026년 12월 · 인터랙티브 시네마-북");
+    if (coverKickerEl) coverKickerEl.textContent = t("MONTREAL · DECEMBER 2026", "몬트리올 · 2026년 12월");
     const coverTitleEl = $("#cover-title");
     if (coverTitleEl) coverTitleEl.textContent = t("Errata for a Living Man", "살아있는 자의 정오표");
     const coverBracketEl = $("#cover-bracket-line");
@@ -1716,29 +1716,29 @@
 
     $("#cover-premise").innerHTML = t(
       `<div class="cold-card spvm-card">
-         <p class="cold-card-head">SPVM &middot; NOV 18, 2026 &middot; FILE 26-1118-041</p>
+         <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>SPVM &middot; Nov 18, 2026 &middot; File 26-1118-041</p>
          <p class="cold-card-body">Woman, 59, missing since the night of November 16 from R&eacute;sidence Saint-Viateur (Plateau). Grey wool coat, no winter gloves. May be disoriented. May not answer to her name.</p>
        </div>
        <div class="cold-card slias-card">
-         <p class="cold-card-head">SLIAS COMPLIANCE &middot; DEC 9, 2026 &middot; CASE 19-B</p>
+         <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>SLIAS Compliance &middot; Dec 9, 2026 &middot; Case 19-B</p>
          <p class="cold-card-body">Second signature required (Reviewer <code>SLIAS-REV-02</code>). On countersignature, Desmond Achterberg&rsquo;s held notice will be released and File 19-B closed.</p>
        </div>`,
       `<div class="cold-card spvm-card">
-         <p class="cold-card-head">몬트리올 경찰(SPVM) &middot; 2026년 11월 18일 &middot; 사건 26-1118-041</p>
+         <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>몬트리올 경찰(SPVM) &middot; 2026.11.18 &middot; 사건 26-1118-041</p>
          <p class="cold-card-body">59세 여성, 11월 16일 밤 플라토 생비아퇴르 요양원에서 실종. 회색 울 코트 착용, 겨울 장갑 없음. 방향 감각을 잃었을 수 있음. 이름을 불러도 대답하지 않을 수 있음.</p>
        </div>
        <div class="cold-card slias-card">
-         <p class="cold-card-head">SLIAS 감사실 &middot; 2026년 12월 9일 &middot; 파일 19-B</p>
+         <p class="cold-card-head"><span class="cold-dot" aria-hidden="true"></span>SLIAS 감사실 &middot; 2026.12.09 &middot; 파일 19-B</p>
          <p class="cold-card-body">제2서명 필요 (감사관 <code>SLIAS-REV-02</code>). 부서(副署) 즉시 데스몬드 아흐터베르크의 보류 부고가 발행되고 파일 19-B가 종결됩니다.</p>
        </div>`
     );
-    $("#lbl-cover-sound").textContent = t("Open File 19-B · With Sound", "파일 19-B 열기 · 소리 켜고 시작");
-    $("#btn-break-seal-silent").textContent = t("Open Silently", "무음으로 시작");
-    const btnCoverBookEl = $("#btn-cover-book");
-    if (btnCoverBookEl) btnCoverBookEl.textContent = t("Read as Book Only", "책으로만 읽기");
+    $("#lbl-cover-sound").textContent = t("Begin with Sound", "소리 켜고 시작");
+    $("#btn-break-seal-silent").textContent = t("Begin Silently", "무음으로 시작");
+    const lblCoverBookEl = $("#lbl-cover-book");
+    if (lblCoverBookEl) lblCoverBookEl.textContent = t("Read as Book", "책으로만 읽기");
     $("#cover-footnote").textContent = t(
-      "Fullscreen scrollytelling across four Montreal winter spaces · Pure Book Mode & full EN/KR switch available anytime",
-      "풀스크린 몬트리올 스크롤리텔링 · 순수 단행본 읽기 모드 및 완전 한·영 전환 상시 지원"
+      "Saint-Laurent Institute for Applied Statistics · Case 19-B",
+      "생로랑 응용통계연구소(SLIAS) · 파일 19-B"
     );
 
     // Errata Drawer Chrome
