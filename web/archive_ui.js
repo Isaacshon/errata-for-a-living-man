@@ -20,7 +20,7 @@
   };
 
   const STORAGE_KEY = "errata_living_man_scrolly_v11";
-  const VALID_DOCS = ["doc1", "doc2", "doc3", "doc4"];
+  const VALID_DOCS = ["book", "doc1", "doc2", "doc3", "doc4"];
   const VALID_ALIBIS = ["A", "B", "C"];
   const VALID_PINS = Object.keys(DATA.pins);
   const VALID_ENDINGS = Object.keys(DATA.endings);
@@ -259,9 +259,10 @@
     beatIndex: 0,
     maxBeatReached: 0,
     lang: "en",
-    activeDoc: "doc1",
+    activeDoc: "book",
     splitDesk: false,
     secondaryDoc: "doc2",
+    bookUnabridged: false,
     theme: "paper",
     soundOn: false,
     heatMapOn: false,
@@ -304,7 +305,8 @@
       if (p.lang === "en" || p.lang === "kr") out.lang = p.lang;
       if (VALID_DOCS.includes(p.activeDoc)) out.activeDoc = p.activeDoc;
       out.splitDesk = Boolean(p.splitDesk);
-      if (VALID_DOCS.includes(p.secondaryDoc)) out.secondaryDoc = p.secondaryDoc;
+      if (VALID_DOCS.includes(p.secondaryDoc) && p.secondaryDoc !== "book") out.secondaryDoc = p.secondaryDoc;
+      out.bookUnabridged = Boolean(p.bookUnabridged);
       if (p.theme === "paper" || p.theme === "night") out.theme = p.theme;
       out.soundOn = false;
       out.heatMapOn = Boolean(p.heatMapOn);
@@ -441,10 +443,14 @@
   function isDoc4FullUnlocked() { return state.overrideUnlocked || state.filedPins.length >= 4; }
   function isExhibitDUnlocked() { return state.overrideUnlocked || state.filedPins.includes("PIN-04"); }
   function isLiaisonConfessed() { return state.overrideUnlocked || state.filedPins.includes("PIN-04") || state.filedPins.length >= 4; }
-  function isSplitVisible() { return Boolean(folioOpen && state.splitDesk && window.innerWidth >= SPLIT_BREAKPOINT); }
+  function isSplitVisible() { return Boolean(folioOpen && state.splitDesk && state.activeDoc !== "book" && window.innerWidth >= SPLIT_BREAKPOINT); }
   function getPaneEl(pk) { return pk === "secondary" ? secondaryStageEl : primaryStageEl; }
   function getPaneDoc(pk) { return pk === "secondary" ? state.secondaryDoc : state.activeDoc; }
   function complementaryDoc(docId) { return docId === "doc1" ? "doc2" : docId === "doc2" ? "doc3" : docId === "doc3" ? "doc4" : "doc3"; }
+  function pinLoc(pid) { return state.lang === "kr" && DATA.kr?.pins?.[pid] ? DATA.kr.pins[pid].erratumLoc : DATA.pins[pid].erratumLoc; }
+  function pinText(pid) { return state.lang === "kr" && DATA.kr?.pins?.[pid] ? DATA.kr.pins[pid].erratumText : DATA.pins[pid].erratumText; }
+  function ocrNoteText(tokObj) { return state.lang === "kr" && DATA.kr?.doc3?.ocrNotes?.[tokObj.id] ? DATA.kr.doc3.ocrNotes[tokObj.id] : tokObj.note; }
+  function entropyInfo(k) { return state.lang === "kr" && DATA.kr?.doc3?.entropyDetails?.[k] ? DATA.kr.doc3.entropyDetails[k] : DATA.doc3.entropyDetails[k]; }
 
   function mentionsHana(str) {
     return /\bhana\b|hana\s*doh|\bh\.?\s*doh\b|하나/i.test(String(str || ""));
@@ -579,7 +585,6 @@
       sec.scrollIntoView({ behavior: instant || reducedMotion() ? "auto" : "smooth", block: "center" });
       state.beatIndex = clamped;
       if (clamped > state.maxBeatReached) state.maxBeatReached = clamped;
-      state.activeDoc = BEATS[clamped].doc;
       saveState();
       syncWorldBridge({ choreograph: true, instant, camX: BEATS[clamped].camX });
       renderChrome();
@@ -655,7 +660,6 @@
     if (beatChanged) {
       state.beatIndex = activeBeat;
       if (activeBeat > state.maxBeatReached) state.maxBeatReached = activeBeat;
-      state.activeDoc = BEATS[activeBeat].doc;
       floatingToastEl.hidden = true;
       closeLensPopover(false);
       saveState();
@@ -848,7 +852,7 @@
           <div class="stamp-quote"><strong>${leftTitle}</strong>${leftQuote}</div>
           <div class="stamp-quote"><strong>${rightTitle}</strong>${rightQuote}</div>
         </div>
-        ${filed ? `<p class="stamp-result-line"><span class="errata-loc">${pin.erratumLoc}</span>${pin.erratumText}</p>` : ""}
+        ${filed ? `<p class="stamp-result-line"><span class="errata-loc">${pinLoc(pid)}</span>${pinText(pid)}</p>` : ""}
         ${filed
           ? `<span class="stamp-filed-badge">&#10003; ${t("Erratum filed", "정오표 접수 완료")} (${state.filedPins.length} / 5)</span>`
           : ready
@@ -907,7 +911,7 @@
       const g = $('[data-role="ocr-grid"]', root); if (g) g.hidden = !state.sheet10OcrOn;
       const n = $('[data-role="ocr-note"]', root); if (n) n.hidden = !state.sheet10OcrOn;
       const tokObj = DATA.doc4.ocrTokens.find((x) => x.id === state.activeOcrToken) || DATA.doc4.ocrTokens[2];
-      if (n && tokObj) n.innerHTML = `<strong>OCR Note:</strong> ${escapeHtml(tokObj.note)}`;
+      if (n && tokObj) n.innerHTML = `<strong>${t("OCR Note:", "OCR 감식 소견:")}</strong> ${escapeHtml(ocrNoteText(tokObj))}`;
       $$(".ocr-cell", root).forEach((c) => c.classList.toggle("is-active-tok", c.dataset.ocrTok === state.activeOcrToken));
     };
 
@@ -1195,16 +1199,16 @@
         <div class="entropy-panel" style="margin-top:0;">
           <div class="entropy-selector" role="group" aria-label="Semantic entropy regime">
             ${["knowledge", "fog", "fork"].map((k) => {
-              const info = DATA.doc3.entropyDetails[k];
+              const info = entropyInfo(k);
               const act = state.activeEntropyKey === k;
               return `<button type="button" class="entropy-btn ${act ? "is-active" : ""}" data-entropy-key="${k}" aria-pressed="${act}">${info.label}</button>`;
             }).join("")}
             <button type="button" data-role="entropy-zoom-btn" class="btn-ghost" aria-pressed="${state.entropyFloatZoom}">Float64: ${state.entropyFloatZoom ? "On" : "Off"}</button>
           </div>
-          <div class="entropy-detail-box">${DATA.doc3.entropyDetails[state.activeEntropyKey || "fork"].detail}</div>
+          <div class="entropy-detail-box">${entropyInfo(state.activeEntropyKey || "fork").detail}</div>
         </div>
         <table class="archival-table" style="margin-top:0.65rem;">
-          <thead><tr><th>Cluster</th><th>Canonical String</th><th>p_k</th><th>p_k &minus; 1/3</th></tr></thead>
+          <thead><tr><th>${t("Cluster", "군집")}</th><th>${t("Canonical String", "대표 문장")}</th><th>p_k</th><th>p_k &minus; 1/3</th></tr></thead>
           <tbody>${logitsRows}</tbody>
         </table>`;
     } else if (idx === 14) {
@@ -1340,7 +1344,7 @@
             `).join("")}
           </div>
           <p data-role="ocr-note" class="ocr-forensic-note" ${state.sheet10OcrOn ? "" : "hidden"}>
-            <strong>OCR Note:</strong> ${escapeHtml(tokObj.note)}
+            <strong>${t("OCR Note:", "OCR 감식 소견:")}</strong> ${escapeHtml(ocrNoteText(tokObj))}
           </p>
         </section>
         ${renderWorldGateBar(20, "sheet10", "Stroke traced. Scroll down to the porch steps plinth.", "취소선 확인 완료. 아래로 스크롤해 현관 계단 접수대로 이동하세요.")}`;
@@ -1648,25 +1652,45 @@
     updateScrollChoreography(true);
   }
 
-  /* ---- Top Bar, Right-Edge Scrubber Rail & Bilingual Labels ---- */
+  /* ---- Top Bar, Right-Edge Scrubber Rail & 100% Bilingual Labels ---- */
   function renderChrome() {
     document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.lang = state.lang === "kr" ? "ko" : "en";
     document.body.classList.toggle("lang-kr", state.lang === "kr");
+    document.title = t("Errata for a Living Man — Interactive Film-Book", "살아있는 자의 정오표 — 인터랙티브 시네마-북");
 
     const b = BEATS[state.beatIndex] || BEATS[0];
     const numStr = String(state.beatIndex + 1).padStart(2, "0");
+    const actLabelsKr = { "ACT I": "제1막", "ACT II": "제2막", "ACT III": "제3막", "ACT IV": "제4막" };
     barSceneLabelEl.textContent = `${numStr} / ${BEATS.length}`;
-    cinemaActTagEl.textContent = b.act;
+    cinemaActTagEl.textContent = state.lang === "kr" ? (actLabelsKr[b.act] || b.act) : b.act;
     cinemaLocEl.textContent = t(b.locEn, b.locKr);
     if (scrollCueTextEl) {
       scrollCueTextEl.textContent = t("Scroll down to walk through Montreal", "아래로 스크롤하여 몬트리올을 걸어가세요");
     }
+
+    const brandTitleEl = $("#brand-title");
+    if (brandTitleEl) brandTitleEl.textContent = t("Errata for a Living Man", "살아있는 자의 정오표");
+    const lblSlipEl = $("#lbl-slip");
+    if (lblSlipEl) lblSlipEl.textContent = t("Errata", "정오표");
+    const btnOpenArchiveEl = $("#btn-open-archive");
+    if (btnOpenArchiveEl) btnOpenArchiveEl.textContent = t("Book", "책으로 보기");
+    if (btnMenu) btnMenu.textContent = t("Menu ▾", "메뉴 ▾");
 
     const btnTheme = $("#btn-theme");
     btnTheme.textContent = state.theme === "night"
       ? t("Reading Theme: Dark (Switch to Paper)", "읽기 테마: 다크 (종이로 전환)")
       : t("Reading Theme: Paper (Switch to Dark)", "읽기 테마: 종이 (다크로 전환)");
     btnTheme.setAttribute("aria-pressed", String(state.theme === "night"));
+
+    const btnColophonEl = $("#btn-colophon");
+    if (btnColophonEl) btnColophonEl.textContent = t("Colophon & AI Dossier", "판권 및 AI 협업 기록");
+    const btnOverrideEl = $("#btn-override");
+    if (btnOverrideEl) btnOverrideEl.textContent = t("Skip to Countersignature (Judges)", "심사위원 패스 (결말로 이동)");
+    const btnMenuResetEl = $("#btn-menu-reset");
+    if (btnMenuResetEl) btnMenuResetEl.textContent = t("Restart from Scene 01", "1장부터 처음부터 다시");
+    const btnResetSessEl = $("#btn-reset-session");
+    if (btnResetSessEl) btnResetSessEl.textContent = t("Restart from Scene 01", "1장부터 처음부터 다시");
 
     const btnSound = $("#btn-sound");
     btnSound.textContent = state.soundOn ? t("Sound: On", "소리: 켬") : t("Sound: Off", "소리: 끔");
@@ -1678,6 +1702,17 @@
 
     const btnCoverLang = $("#btn-cover-lang");
     if (btnCoverLang) btnCoverLang.textContent = state.lang === "kr" ? "한국어 읽기 중 (EN)" : "EN / 한국어 읽기";
+    const coverKickerEl = $("#cover-kicker");
+    if (coverKickerEl) coverKickerEl.textContent = t("MONTREAL · DECEMBER 2026 · INTERACTIVE SCROLLYTELLING", "몬트리올 · 2026년 12월 · 인터랙티브 시네마-북");
+    const coverTitleEl = $("#cover-title");
+    if (coverTitleEl) coverTitleEl.textContent = t("Errata for a Living Man", "살아있는 자의 정오표");
+    const coverBracketEl = $("#cover-bracket-line");
+    if (coverBracketEl) {
+      coverBracketEl.innerHTML = t(
+        `p. 1, l. 2 &mdash; For <span class="cover-bracket">[died | disappeared]</span>, read <span class="cover-blank">________</span>`,
+        `1쪽 2행 &mdash; <span class="cover-bracket">[사망 | 실종]</span>을(를) <span class="cover-blank">________</span>(으)로 고친다`
+      );
+    }
 
     $("#cover-premise").innerHTML = t(
       `<div class="cold-card spvm-card">
@@ -1699,23 +1734,47 @@
     );
     $("#lbl-cover-sound").textContent = t("Open File 19-B · With Sound", "파일 19-B 열기 · 소리 켜고 시작");
     $("#btn-break-seal-silent").textContent = t("Open Silently", "무음으로 시작");
+    const btnCoverBookEl = $("#btn-cover-book");
+    if (btnCoverBookEl) btnCoverBookEl.textContent = t("Read as Book Only", "책으로만 읽기");
     $("#cover-footnote").textContent = t(
-      "Fullscreen scrollytelling across four Montreal winter spaces · Scroll to walk & click glowing objects · Full Archive available anytime",
-      "풀스크린 몬트리올 스크롤리텔링 · 스크롤하며 겨울 몬트리올을 걷고 빛나는 사물을 클릭하세요 · EN/한국어 전문 전환 지원"
+      "Fullscreen scrollytelling across four Montreal winter spaces · Pure Book Mode & full EN/KR switch available anytime",
+      "풀스크린 몬트리올 스크롤리텔링 · 순수 단행본 읽기 모드 및 완전 한·영 전환 상시 지원"
     );
+
+    // Errata Drawer Chrome
+    const slipKickerEl = $(".slip-kicker", errataDrawerEl);
+    if (slipKickerEl) slipKickerEl.textContent = t("FOUR-EYES REVIEW · REVIEWER SLIAS-REV-02", "이중 검토 · 감사관 SLIAS-REV-02");
+    const slipTitleEl = $(".slip-title", errataDrawerEl);
+    if (slipTitleEl) slipTitleEl.textContent = t("Personal Errata Slip", "개인 정오표 슬립");
+    const slipInstEl = $("#slip-instructions");
+    if (slipInstEl) {
+      slipInstEl.textContent = t(
+        "Each discrepancy you file stamps a permanent erratum line here. Filing 4 of 5 unseals the secure-unit door to Room 4E.",
+        "제출한 모순 한 건마다 이곳에 영구 정오표가 기록됩니다. 5건 중 4건을 제출하면 4E호 보안 병동 문이 열립니다."
+      );
+    }
+    const slipBracketRowEl = $(".slip-bracket-line", errataDrawerEl);
+    if (slipBracketRowEl) {
+      const bVal = state.disposition ? (state.disposition.bracket || t("[blank]", "[공란]")) : "________";
+      slipBracketRowEl.innerHTML = t(
+        `<span class="errata-loc">p. 1, l. 2</span><span>For <em>&ldquo;[died | disappeared],&rdquo;</em> read <span id="slip-bracket-value" class="unresolved-blank">${escapeHtml(bVal)}</span></span>`,
+        `<span class="errata-loc">1쪽 2행</span><span><em>&ldquo;[사망 | 실종]&rdquo;</em>을(를) <span id="slip-bracket-value" class="unresolved-blank">${escapeHtml(bVal)}</span>(으)로 고친다</span>`
+      );
+    }
+    const marginHeadEl = $(".margin-feedback-head", errataDrawerEl);
+    if (marginHeadEl) marginHeadEl.textContent = t("Marginal Note · M. Seo", "여백 메모 · 미나 서");
+    btnOpenCountersign.textContent = t("Go to Countersignature (Final Scene)", "최종 부서(副署) 장면으로 이동");
 
     const nPins = state.filedPins.length;
     pinCounterEl.textContent = `${nPins} / 5`;
-    slipBracketValueEl.textContent = state.disposition ? (state.disposition.bracket || "[blank]") : "________";
     updateSearchCircle();
 
     if (nPins === 0) {
       filedListEl.innerHTML = `<li class="empty-slip-state">${t("No errata filed yet.", "아직 접수된 정오표가 없습니다.")}</li>`;
     } else {
-      filedListEl.innerHTML = state.filedPins.map((pid) => {
-        const p = DATA.pins[pid];
-        return `<li class="filed-item"><span class="errata-loc">${p.erratumLoc}</span>${p.erratumText}</li>`;
-      }).join("");
+      filedListEl.innerHTML = state.filedPins.map((pid) => (
+        `<li class="filed-item"><span class="errata-loc">${escapeHtml(pinLoc(pid))}</span>${escapeHtml(pinText(pid))}</li>`
+      )).join("");
     }
     if (isDoc4FullUnlocked()) {
       unlockNoteEl.innerHTML = t("Room 4E latch released. Scroll to the porch steps to countersign.", "4E호 문이 열렸습니다. 아래 제4막 현관 계단에서 부서(副署)를 진행하세요.");
@@ -1725,6 +1784,46 @@
       unlockNoteEl.innerHTML = t(`File <strong>${rem}</strong> more errat${rem === 1 ? "um" : "a"} to release Room 4E.`, `정오표 <strong>${rem}</strong>건을 더 제출하면 4E호가 열립니다.`);
       btnOpenCountersign.disabled = true;
     }
+
+    // Card Modal, Colophon Modal, Lens Kicker & Pin Banner
+    const cardKickerEl = $(".kicker", cardModal);
+    if (cardKickerEl) cardKickerEl.textContent = t("ARCHIVAL ARTIFACT · UNLINED 3×5 COTTON INDEX CARD", "아카이브 유물 · 무지 3×5 면지 색인 카드");
+    const cardTitleEl = $("#card-modal-title");
+    if (cardTitleEl) cardTitleEl.textContent = t("Card #01 (Top of Rubber-Banded Stack)", "색인 카드 #01 (고무줄 묶음 맨 위)");
+    const cardCapEl = $(".card-plate-caption", cardModal);
+    if (cardCapEl) cardCapEl.textContent = t("MOVE POINTER TO TILT · CLICK FLIP TO INSPECT VERSO", "마우스를 움직여 기울이기 · 뒤집어 뒷면 확인");
+    const versoNoteEl = $(".verso-note", cardModal);
+    if (versoNoteEl) versoNoteEl.textContent = t("[ VERSO BLANK — NO DEFINITION OR ADDRESS RECORDED ]", "[ 뒷면 공백 — 뜻풀이도 주소도 적혀 있지 않음 ]");
+    const cardAccEl = $(".card-accession-note", cardModal);
+    if (cardAccEl) {
+      cardAccEl.innerHTML = t(
+        `<strong>Accession Note:</strong> Top card from the rubber-banded stack inside Isaac Doh&rsquo;s upper desk drawer (Zone I / Doc I &para;6). Unlined rag stock; two handwritten Korean syllables; no definition, translation, or address appears anywhere in the 41-year archive.`,
+        `<strong>소장 기록:</strong> 아이작 도의 상단 서랍 속 고무줄 묶음 맨 위 카드(제1구역 / 문서 I 6문단). 무지 면지 위에 2B 흑연 연필로 쓴 한글 두 글자뿐이며, 41년 기록 어디에도 뜻풀이&middot;번역&middot;주소가 남아 있지 않다.`
+      );
+    }
+    btnFlipCard.textContent = cardFlipped ? t("Show Front (참집)", "앞면 보기 (참집)") : t("Flip Card Over", "카드 뒤집기");
+    const btnOkCardEl = $("#btn-ok-card");
+    if (btnOkCardEl) btnOkCardEl.textContent = t("Close", "닫기");
+
+    const coloKickerEl = $(".kicker", colophonModal);
+    if (coloKickerEl) coloKickerEl.textContent = t("COLOPHON · PIXELCORE WEBGL2 ENGINE & ATTRIBUTION RECORD", "판권 · PIXELCORE WEBGL2 엔진 및 인간–AI 협업 기록");
+    const coloTitleEl = $("#colophon-title");
+    if (coloTitleEl) coloTitleEl.textContent = t("Human–AI Process Dossier & Controls", "인간–AI 협업 기록 및 조작 안내");
+    const coloBodyEl = $("#colophon-body");
+    if (coloBodyEl) coloBodyEl.innerHTML = state.lang === "kr" && DATA.kr?.colophonHtml ? DATA.kr.colophonHtml : DATA.colophonHtml;
+    const btnOkColoEl = $("#btn-ok-colophon");
+    if (btnOkColoEl) btnOkColoEl.textContent = t("Close", "닫기");
+
+    const lensKickerEl = $(".lens-kicker", lensPopoverEl);
+    if (lensKickerEl) lensKickerEl.textContent = t("PROBABILITY LENS · NEXT-TOKEN DISTRIBUTION", "확률 렌즈 · 다음 토큰 확률 분포");
+    const pinLblEl = $(".pin-banner-label", pinBannerEl);
+    if (pinLblEl) pinLblEl.textContent = t("THREAD ACTIVE", "증거 연결 중");
+    const pinHintEl = $(".pin-jump-hint", pinBannerEl);
+    if (pinHintEl) pinHintEl.textContent = t("Switch doc:", "문서 이동:");
+    const btnBannerSplitEl = $("#btn-banner-split");
+    if (btnBannerSplitEl) btnBannerSplitEl.textContent = t("50/50 Compare", "50/50 대조");
+    const btnCancelPinEl = $("#btn-cancel-pin");
+    if (btnCancelPinEl) btnCancelPinEl.innerHTML = t("Cancel (<kbd>Esc</kbd>)", "취소 (<kbd>Esc</kbd>)");
 
     // Vertical Right-Edge Scrubber Rail (Locks only Act IV until Room 4E unseals)
     const unlocked4 = isDoc4FullUnlocked();
@@ -1743,12 +1842,38 @@
       btn.addEventListener("click", () => scrollToBeat(Number(btn.dataset.gotoBeat)));
     });
 
+    // Folio / Book Overlay Topbar
+    const ftabBook = $("#ftab-book");
+    if (ftabBook) ftabBook.textContent = t("Full Book", "단행본 통독");
+    const ftab1 = $("#ftab-doc1");
+    if (ftab1) ftab1.textContent = t("I · Notice", "I · 보류 부고");
+    const ftab2 = $("#ftab-doc2");
+    if (ftab2) ftab2.textContent = t("II · K-0.9999", "II · K-0.9999");
+    const ftab3 = $("#ftab-doc3");
+    if (ftab3) ftab3.textContent = t("III · Audit 19-B", "III · 감사 19-B");
+    const ftab4 = $("#ftab-doc4");
+    if (ftab4) ftab4.textContent = t("IV · Room 4E", "IV · 4E호 노트");
+    const btnFolioLang = $("#btn-folio-lang");
+    if (btnFolioLang) {
+      btnFolioLang.textContent = state.lang === "kr" ? "한 / EN" : "EN / 한";
+      btnFolioLang.setAttribute("aria-pressed", String(state.lang === "kr"));
+    }
+    const btnFolioTheme = $("#btn-folio-theme");
+    if (btnFolioTheme) {
+      btnFolioTheme.textContent = state.theme === "night" ? t("Theme: Dark", "테마: 다크") : t("Theme: Paper", "테마: 종이");
+      btnFolioTheme.setAttribute("aria-pressed", String(state.theme === "night"));
+    }
+    const btnCloseFolio = $("#btn-close-folio");
+    if (btnCloseFolio) btnCloseFolio.innerHTML = t("Return to Montreal (<kbd>Esc</kbd>)", "몬트리올 화면으로 (<kbd>Esc</kbd>)");
+    const secKickerEl = $(".secondary-bar .kicker");
+    if (secKickerEl) secKickerEl.textContent = t("COMPARISON FOLIO", "50/50 문서 대조");
+
     const splitNow = isSplitVisible();
     folioShellEl.classList.toggle("is-split", splitNow);
     folioShellEl.setAttribute("data-doc", state.activeDoc);
     secondaryStageSection.hidden = !splitNow;
-    btnFolioSplit.setAttribute("aria-pressed", String(state.splitDesk));
-    btnFolioSplit.textContent = state.splitDesk ? "Close Compare" : "50/50 Compare";
+    btnFolioSplit.setAttribute("aria-pressed", String(splitNow));
+    btnFolioSplit.textContent = splitNow ? t("Close Compare", "비교 닫기") : t("50/50 Compare", "50/50 대조");
     $$(".folio-tab").forEach((tb) => {
       const act = tb.dataset.fdoc === state.activeDoc;
       tb.classList.toggle("is-active", act);
@@ -1765,10 +1890,12 @@
     if (folioOpen) renderAllFolioPanes();
   }
 
-  /* ---- Full Archive Reference Overlay (4 Verbatim English Docs + 50/50 Compare) ---- */
+  /* ---- Pure Book-Only Literary Reader & Full 4-Document Bilingual Archive ---- */
   function openFolio(docId, { split = false } = {}) {
     if (VALID_DOCS.includes(docId)) state.activeDoc = docId;
-    if (split && window.innerWidth >= SPLIT_BREAKPOINT) {
+    if (state.activeDoc === "book") {
+      state.splitDesk = false;
+    } else if (split && window.innerWidth >= SPLIT_BREAKPOINT) {
       state.splitDesk = true;
       if (state.secondaryDoc === state.activeDoc) state.secondaryDoc = complementaryDoc(state.activeDoc);
     }
@@ -1776,6 +1903,7 @@
     folioBackdropEl.hidden = false;
     AUDIO.playPaperTurn(); saveState();
     renderChrome(); renderAllFolioPanes(); syncWorldBridge();
+    primaryStageEl.scrollTop = 0;
     primaryStageEl.focus();
   }
   function closeFolio() {
@@ -1788,86 +1916,385 @@
   }
   function renderAllFolioPanes(restoreFocus = null) {
     closeLensPopover(false);
+    const prevScroll = primaryStageEl.scrollTop;
     renderPaneInto("primary", restoreFocus && restoreFocus.pane === "primary" ? restoreFocus.selector : null);
+    if (restoreFocus && restoreFocus.preserveScroll) primaryStageEl.scrollTop = prevScroll;
     if (isSplitVisible()) renderPaneInto("secondary", restoreFocus && restoreFocus.pane === "secondary" ? restoreFocus.selector : null);
     else secondaryStageEl.innerHTML = "";
   }
   function renderPaneInto(paneKey, restoreFocusSelector = null) {
     const root = getPaneEl(paneKey);
     const docId = getPaneDoc(paneKey);
-    if (docId === "doc1") renderFullDoc1(root);
+    if (docId === "book") renderPureBook(root, paneKey);
+    else if (docId === "doc1") renderFullDoc1(root);
     else if (docId === "doc2") renderFullDoc2(root, paneKey);
     else if (docId === "doc3") renderFullDoc3(root);
-    else renderFullDoc4(root);
+    else renderFullDoc4(root, paneKey);
     decoratePinnables(root);
     if (restoreFocusSelector) $(restoreFocusSelector, root)?.focus();
   }
 
-  function renderFullDoc1(root) {
+  function buildDoc1InnerHtml(inBook = false) {
+    const isKr = state.lang === "kr";
     const d = DATA.doc1;
-    const paras = d.paragraphs.map((p) => `<p><span class="heat-seg" data-band="${p.band}">${p.html}</span><span class="heat-score-pill" aria-hidden="true">${p.bits.toFixed(2)} b/tok</span></p>`).join("");
-    root.innerHTML = `
-      <div class="doc-toolbar"><span class="kicker">DOCUMENT I &middot; HELD NOTICE</span><button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">Surprisal X-Ray: ${state.heatMapOn ? "On" : "Off"}</button></div>
-      <div class="doc-header-block"><strong>ADVANCE OBITUARY &mdash; HOLD FOR SECOND SIGNATURE</strong><br />Byline: Desmond Achterberg &middot; Filed December 2, 2026</div>
-      <h2 class="doc-title">${d.title}</h2>
-      <div class="heat-legend" ${state.heatMapOn ? "" : "hidden"}><span><strong>Mean:</strong> <code>${d.meanSurprisal} b/tok</code> vs. <code>${d.literaryBaseline}</code></span><span><i class="heat-swatch swatch-cold"></i>Low</span><span><i class="heat-swatch swatch-mid"></i>Mid</span><span><i class="heat-swatch swatch-hot"></i>Spike</span></div>
+    const kr1 = DATA.kr.doc1;
+    const paras = d.paragraphs.map((p, i) => {
+      const bodyHtml = isKr && kr1.paragraphs[i] ? kr1.paragraphs[i] : p.html;
+      return `<p><span class="heat-seg" data-band="${p.band}">${bodyHtml}</span><span class="heat-score-pill" aria-hidden="true">${p.bits.toFixed(2)} b/tok</span></p>`;
+    }).join("");
+    return `
+      <div class="doc-toolbar">
+        <span class="kicker">${t("DOCUMENT I · HELD NOTICE", "문서 I · 보류된 부고 초고")}</span>
+        <button data-role="btn-heatmap" class="btn-ghost" type="button" aria-pressed="${state.heatMapOn}">${t("Surprisal X-Ray", "놀람도(Surprisal) X-Ray")}: ${state.heatMapOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
+      </div>
+      <div class="doc-header-block">${isKr ? `<strong>${kr1.header}</strong>` : `<strong>ADVANCE OBITUARY &mdash; HOLD FOR SECOND SIGNATURE</strong><br />Byline: Desmond Achterberg &middot; Filed December 2, 2026`}</div>
+      ${inBook ? "" : `<h2 class="doc-title">${isKr ? kr1.title : d.title}</h2>`}
+      <div class="heat-legend" ${state.heatMapOn ? "" : "hidden"}>
+        <span><strong>${t("Mean", "평균")}:</strong> <code>${d.meanSurprisal} b/tok</code> vs. <code>${d.literaryBaseline}</code></span>
+        <span><i class="heat-swatch swatch-cold"></i>${t("Low", "낮음")}</span>
+        <span><i class="heat-swatch swatch-mid"></i>${t("Mid", "보통")}</span>
+        <span><i class="heat-swatch swatch-hot"></i>${t("Spike", "급등")}</span>
+      </div>
       <article class="doc-prose ${state.heatMapOn ? "heat-on" : ""}">${paras}</article>
-      <details class="margin-details"><summary>Margin Note &middot; M. Seo (Dec 9)</summary><p>${d.minaNote}</p></details>
+      <details class="margin-details" ${inBook ? "open" : ""}>
+        <summary>${t("Margin Note · M. Seo (Dec 9)", "여백 메모 · 미나 서 (12월 9일)")}</summary>
+        <p>${isKr ? kr1.minaNote : d.minaNote}</p>
+      </details>
     `;
-    $('[data-role="btn-heatmap"]', root).addEventListener("click", toggleHeatMap);
   }
-  function renderFullDoc2(root, paneKey) {
-    const seen = state.seenAlibis, active = state.activeAlibi ? DATA.doc2.alibis[state.activeAlibi] : null;
-    root.innerHTML = `
-      <div class="doc-toolbar"><span class="kicker">DOCUMENT II &middot; STREET KIOSK TERMINAL</span><span class="kicker">ADAPTER v4.2 (UNSIGNED)</span></div>
+
+  function buildDoc2InnerHtml() {
+    const isKr = state.lang === "kr";
+    const seen = state.seenAlibis;
+    const active = state.activeAlibi ? DATA.doc2.alibis[state.activeAlibi] : null;
+    const activeBody = state.activeAlibi
+      ? (isKr && DATA.kr.doc2.alibis[state.activeAlibi] ? DATA.kr.doc2.alibis[state.activeAlibi] : active.html)
+      : "";
+    const activeLabel = state.activeAlibi
+      ? (isKr ? ({ A: "클러스터 A · 취리히 심포지엄 (교수 일정표)", B: "클러스터 B · 장탈롱 시장 배 4파운드", C: "클러스터 C · 참집 (13-토큰 진술)" }[state.activeAlibi] || active.label) : active.label)
+      : "";
+    return `
+      <div class="doc-toolbar">
+        <span class="kicker">${t("DOCUMENT II · STREET KIOSK TERMINAL", "문서 II · 생로랑 거리 단말기")}</span>
+        <span class="kicker">${t("ADAPTER v4.2 (UNSIGNED)", "어댑터 v4.2 (미서명)")}</span>
+      </div>
       <article class="doc-prose">
-        <section class="terminal-block"><p class="prompt-line">&gt; where are you</p><p>Strictly speaking, I reside on a steel rack beneath the Institute, beside a Sorel-Bramwell clinical package that, I am told, scores ${renderLensInline("L2-01")}</p></section>
-        <section class="terminal-block"><p class="prompt-line">&gt; where did you go on November 16</p><div class="fork-panel"><div class="fork-controls"><button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? "Ask Again (Sample v4.2)" : "ASK K-0.9999"}</button><div class="cluster-pills">${VALID_ALIBIS.map((c) => `<button type="button" class="cluster-pill ${seen.includes(c) ? "is-seen" : ""} ${state.activeAlibi === c ? "is-active" : ""}" data-view-alibi="${c}" ${seen.includes(c) ? "" : "disabled"}>${c}</button>`).join("")}</div></div>${active ? `<p class="kicker" style="margin-bottom:0.4rem;">${active.label}</p><p style="margin:0;">${active.html}</p>` : `<p class="kicker" style="margin:0;">Click ASK to sample v4.2.</p>`}</div></section>
-        <section class="terminal-block"><p class="prompt-line">&gt; where did your epigraph come from</p><p>As ${renderLensInline("L2-02")}</p><p>A 2B cedar pencil leaves no ${renderLensInline("L2-03")}</p></section>
-        <section class="terminal-block"><p class="prompt-line">&gt; tell me about 1979 and Mina Seo</p><p>In 1979 we kept a cardboard box of primers under the stairs in ${renderLensInline("L2-04")}</p><p>Mina Seo's doctoral work provided a useful ${renderLensInline("L2-05")}</p></section>
+        <section class="terminal-block">
+          <p class="prompt-line">&gt; ${t("where are you", "어디 있나요 (where are you)")}</p>
+          <p>${isKr
+            ? `엄밀히 말해 나는 연구소 지하 철제 랙 위, 들리는 바에 따르면 다음을 채점하는 소렐-브람웰 임상 패키지 옆에 상주한다: ${renderLensInline("L2-01")}`
+            : `Strictly speaking, I reside on a steel rack beneath the Institute, beside a Sorel-Bramwell clinical package that, I am told, scores ${renderLensInline("L2-01")}`
+          }</p>
+        </section>
+        <section class="terminal-block">
+          <p class="prompt-line">&gt; ${t("where did you go on November 16", "11월 16일에 어디로 갔나요 (where did you go on November 16)")}</p>
+          <div class="fork-panel">
+            <div class="fork-controls">
+              <button data-role="btn-ask-fork" class="btn-primary" type="button">${active ? t("Ask Again (Sample v4.2)", "다시 묻기 (v4.2 재샘플링)") : t("ASK K-0.9999", "K-0.9999에게 묻기")}</button>
+              <div class="cluster-pills">${VALID_ALIBIS.map((c) => `<button type="button" class="cluster-pill ${seen.includes(c) ? "is-seen" : ""} ${state.activeAlibi === c ? "is-active" : ""}" data-view-alibi="${c}" ${seen.includes(c) ? "" : "disabled"}>${c}</button>`).join("")}</div>
+            </div>
+            ${active
+              ? `<p class="kicker" style="margin-bottom:0.4rem;">${activeLabel}</p><p style="margin:0;">${activeBody}</p>`
+              : `<p class="kicker" style="margin:0;">${t("Click ASK to sample unsigned adapter v4.2 across three competing accounts.", "질문 버튼을 눌러 미서명 어댑터 v4.2가 내놓는 세 갈래 증언(A/B/C)을 확인하세요.")}</p>`
+            }
+          </div>
+        </section>
+        <section class="terminal-block">
+          <p class="prompt-line">&gt; ${t("where did your epigraph come from", "당신 저서의 제사는 어디서 왔나요")}</p>
+          <p>${isKr ? `“그 말은… As ${renderLensInline("L2-02")}”` : `As ${renderLensInline("L2-02")}`}</p>
+          <p>${isKr ? `2B 삼나무 연필은 이것을 남기지 않는다: ${renderLensInline("L2-03")}` : `A 2B cedar pencil leaves no ${renderLensInline("L2-03")}`}</p>
+        </section>
+        <section class="terminal-block">
+          <p class="prompt-line">&gt; ${t("tell me about 1979 and Mina Seo", "1979년과 미나 서에 대해 말해 주세요")}</p>
+          <p>${isKr ? `1979년 우리는 계단 아래 골판지 상자에 초등 독본을 넣어 두었다 — 그곳은: ${renderLensInline("L2-04")}` : `In 1979 we kept a cardboard box of primers under the stairs in ${renderLensInline("L2-04")}`}</p>
+          <p>${isKr ? `미나 서의 박사 학위 연구는 유용한 다음을 제공했다: ${renderLensInline("L2-05")}` : `Mina Seo's doctoral work provided a useful ${renderLensInline("L2-05")}`}</p>
+        </section>
       </article>
     `;
-    $('[data-role="btn-ask-fork"]', root).addEventListener("click", () => {
-      const pick = VALID_ALIBIS[Math.floor(Math.random() * VALID_ALIBIS.length)];
-      state.activeAlibi = pick; state.alibiDrawCount += 1; if (!state.seenAlibis.includes(pick)) state.seenAlibis.push(pick);
-      saveState(); AUDIO.playRelayTick(); window.ERRATA_WORLD?.pulseRack(pick); refreshBeatCard(8); syncWorldBridge(); renderAllFolioPanes({ pane: paneKey, selector: '[data-role="btn-ask-fork"]' });
-    });
-    $$("[data-view-alibi]", root).forEach((b) => b.addEventListener("click", () => { state.activeAlibi = b.dataset.viewAlibi; saveState(); AUDIO.playRelayTick(); refreshBeatCard(8); renderAllFolioPanes({ pane: paneKey, selector: `[data-view-alibi="${state.activeAlibi}"]` }); }));
-    $$(".lens-token", root).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openLensPopover(b.dataset.lens, b, paneKey); }));
   }
-  function renderFullDoc3(root) {
+
+  function buildDoc3InnerHtml() {
+    const isKr = state.lang === "kr";
     const del = (txt) => `<del class="track-del"><span class="sr-only">deleted: </span>${txt}</del>`;
     const logitsRows = DATA.doc3.logitsTable.map((r) => `<tr class="${r.highlight ? "row-highlight" : ""}"><td><strong>${r.cluster}</strong></td><td>${r.text}</td><td><strong>${r.p}</strong></td><td>${r.lnp}</td><td><strong>${r.excess}</strong></td></tr>`).join("");
-    root.innerHTML = `
-      <div class="doc-toolbar"><span class="kicker">DOCUMENT III &middot; AUDIT 19-B (DRAFT 7)</span><button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">Track Changes: ${state.trackChangesOn ? "Visible" : "Clean Draft"}</button></div>
+    return `
+      <div class="doc-toolbar">
+        <span class="kicker">${t("DOCUMENT III · AUDIT 19-B (DRAFT 7)", "문서 III · 감사 보고서 19-B (7차 초고)")}</span>
+        <button data-role="btn-track" class="btn-ghost" type="button" aria-pressed="${state.trackChangesOn}">${t("Track Changes", "변경 이력")}: ${state.trackChangesOn ? t("Visible", "표시") : t("Clean Draft", "최종본만")}</button>
+      </div>
       <article class="doc-prose ${state.trackChangesOn ? "" : "track-clean"}">
-        <h3>1. The model is not malfunctioning.</h3><p>I am putting that first because the Institute is paying me to find that it is.</p><p>${del("He took her.")} She went with him, or the record says she did.</p>
-        <table class="archival-table"><thead><tr><th>Cluster</th><th>Canonical String</th><th>p_k</th><th>ln p_k</th><th>Excess (p_k &minus; 1/3)</th></tr></thead><tbody>${logitsRows}</tbody></table>
-        <h3>3. Field Summary</h3>
-        <p><strong>Director S. Tremblay (Dec 6):</strong> Confirmed twice in October Ms. Doh was found on Rue Saint-Viateur at 1 AM in slippers at &minus;6&deg;C; brother signed in Nov 16 at 19:10 with a brown paper bag of pears and never signed out.</p>
-        <h3>5. Access Control</h3><p><span class="pinnable" tabindex="0" data-span="doc3-no-access" data-label="Doc III §5: No further edit after 23:41:19">No interactive <code>idoh</code> session occurred after 23:41:19, and no further authorized edit is recorded.</span></p>
+        <h3>${t("1. The model is not malfunctioning.", "1. 모델은 고장 난 것이 아니다.")}</h3>
+        <p>${t("I am putting that first because the Institute is paying me to find that it is.", "연구소가 나에게 보수를 주며 찾아내길 바라는 결론이 고장이기 때문에, 이 문장을 맨 앞에 적는다.")}</p>
+        <p>${isKr
+          ? `${del("그가 누나를 데려갔다.")} 그녀는 그와 함께 갔거나, 적어도 기록은 그렇다고 말한다. ${del("나는 그의 각주 14에 묻힌 박사 학위 논문 덕분에 이 방에 들어올 수 있었다.")}`
+          : `${del("He took her.")} She went with him, or the record says she did.`
+        }</p>
+        <table class="archival-table">
+          <thead><tr><th>${t("Cluster", "군집")}</th><th>${t("Canonical String", "대표 문장")}</th><th>p_k</th><th>ln p_k</th><th>${t("Excess (p_k − 1/3)", "초과치 (p_k − 1/3)")}</th></tr></thead>
+          <tbody>${logitsRows}</tbody>
+        </table>
+        <h3>${t("3. Field Summary — Résidence Saint-Viateur (Dec 6)", "3. 현장 면담 요약 — 생비아퇴르 요양원 (12월 6일)")}</h3>
+        <p>${isKr
+          ? `<strong>실비 트랑블레 원장 (12월 6일 면담):</strong> 10월에만 두 번, 하나 도(59)가 새벽 1시 영하 6°C의 생비아퇴르 거리에서 실내화 차림으로 발견되었음을 확인했다. &ldquo;박사님, 그분은 주전자라는 단어 하나를 놓친 게 아닙니다. 11월 16일 저녁 19시 10분, 남동생이 갈색 종이봉투에 배를 담아 방문자 장부에 서명하고 들어온 뒤 퇴실 서명을 하지 않았습니다.&rdquo;`
+          : `<strong>Director S. Tremblay (Dec 6):</strong> Confirmed twice in October Ms. Doh was found on Rue Saint-Viateur at 1 AM in slippers at &minus;6&deg;C; brother signed in Nov 16 at 19:10 with a brown paper bag of pears and never signed out.`
+        }</p>
+        <h3>${t("5. Access Control & 13-Token Crontab Gap", "5. 접근 통제 및 13-토큰 크론탭 공백")}</h3>
+        <p><span class="pinnable" tabindex="0" data-span="doc3-no-access" data-label="Doc III §5: No further edit after 23:41:19">${t(
+          "No interactive <code>idoh</code> session occurred after 23:41:19, and no further authorized edit is recorded.",
+          "23:41:19 이후 대화형 <code>idoh</code> 세션은 없었으며, 추가적인 승인 편집 기록은 남아 있지 않다."
+        )}</span></p>
+        <p>${isKr
+          ? `자동 퇴사 스크립트가 <code>00:08:11</code>에 <code>idoh</code> 계정을 정지하기 전, 클러스터 C의 13개 토큰 문장(<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>)과 정확히 같은 13개 토큰 분량의 <code>version: v4.1</code> 헤더 교체가 발생했다.`
+          : `Between the 23:41:19 archive write and automated revocation of user <code>idoh</code> at 00:08:11, an exact 13-token replacement (<code>cl100k_base</code>) aligns the Cluster C consent statement (<em>&ldquo;She said the word first. I did not ask her twice.&rdquo;</em>) with the unsigned <code>v4.2</code> checkpoint delta.`
+        }</p>
       </article>
-      <details class="exhibit-card" open><summary><span>Exhibit C &mdash; auth.log</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH 02:51–03:06">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo</span></pre></details>
-      <details class="exhibit-card" open><summary><span>Exhibit E &mdash; Zurich Symposium Programme (Nov 12)</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-e" data-label="Exhibit E: Paper read in absentia by Dr. L. Deschamps">Session 4B: Read in absentia by Dr. L. Deschamps.</span></div></details>
-      <details class="exhibit-card" open><summary><span>Exhibit F &mdash; SPVM Missing Bulletin</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Doh (59), Room 4E">Hana Doh, 59, Room 4E, R&eacute;sidence Saint-Viateur.</span></div></details>
-      <details class="exhibit-card" open><summary><span>Exhibit G &mdash; Specimen SB-2023-0417</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G: Apr 17, 2023 voice-banking consent with assistance">Voice Preservation Bank (Apr 17, 2023; Clause 4.2 DCSA-2.4) &mdash; Hana Doh (signed with assistance).</span></div></details>
-      <details class="exhibit-card" open><summary><span>Exhibit H &mdash; Pharmacie Saint-Laurent (Dec 9 Check)</span></summary><div class="clipping-box">H. Doh monthly maintenance prescription filled Dec 1, 2026 &mdash; NOT COLLECTED.</div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit C — auth.log (02:51 SSH Session)", "증빙 C — auth.log (새벽 02:51 SSH 접속)")}</span></summary><pre class="log-pre"><span class="pinnable" tabindex="0" data-span="doc3-auth-mseo" data-label="Exhibit C: mseo SSH 02:51–03:06">2026-11-17T02:51:08-05:00 slias-arch-02 sshd[19044]: Accepted publickey for mseo (closed 03:06:44 · shell history 0 bytes)</span></pre></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit E — Zurich Symposium Programme (Nov 12)", "증빙 E — 취리히 심포지엄 프로그램 (11월 12일)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-e" data-label="Exhibit E: Paper read in absentia by Dr. L. Deschamps">${t("Session 4B: Read in absentia by Dr. L. Deschamps. Swiss Air LX87 manifest: no boarding.", "세션 4B: 로랑 데샹 박사 대독(연사 불참). 스위스항공 LX87편 탑승 명단: 미탑승.")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit F — SPVM Missing Bulletin (File 26-1118-041)", "증빙 F — 몬트리올 경찰 실종 수배서 (26-1118-041)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-f" data-label="Exhibit F: Hana Doh (59), Room 4E">${t("Hana Doh, 59, Room 4E, Résidence Saint-Viateur. Grey wool coat, no winter gloves.", "하나 도(59), 생비아퇴르 요양원 4E호. 회색 울 코트 착용, 겨울 장갑 없음.")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit G — Specimen SB-2023-0417 (Apr 17, 2023)", "증빙 G — 보이스 뱅킹 동의서 SB-2023-0417 (2023.04.17)")}</span></summary><div class="clipping-box"><span class="pinnable" tabindex="0" data-span="doc3-exhibit-g" data-label="Exhibit G: Apr 17, 2023 voice-banking consent with assistance">${t("Voice Preservation Bank (Apr 17, 2023; Clause 4.2 DCSA-2.4) — Line 1: Isaac K. Doh; Line 2: Hana Doh (signed with assistance).", "음성 보존 은행 동의서 (2023년 4월 17일 · 4.2조 DCSA-2.4 파생 학습 허용) — 1행: 아이작 K. 도 서명, 2행: 하나 도(보조 서명).")}</span></div></details>
+      <details class="exhibit-card" open><summary><span>${t("Exhibit H — Pharmacie Saint-Laurent (Dec 9 Check)", "증빙 H — 생로랑 약국 조제 조회 (12월 9일)")}</span></summary><div class="clipping-box">${t("H. Doh monthly maintenance prescription filled Dec 1, 2026 — NOT COLLECTED.", "H. Doh 월간 정기 처방약 2026년 12월 1일 조제 완료 — 12월 9일 현재 미수령.")}</div></details>
     `;
-    $('[data-role="btn-track"]', root).addEventListener("click", () => { state.trackChangesOn = !state.trackChangesOn; saveState(); AUDIO.playRelayTick(); refreshBeatCard(10); refreshBeatCard(14); renderAllFolioPanes(); });
   }
-  function renderFullDoc4(root) {
-    const unlocked = isDoc4FullUnlocked();
+
+  function buildDoc4InnerHtml(inBook = false) {
+    const isKr = state.lang === "kr";
+    const unlocked = isDoc4FullUnlocked() || (inBook && state.bookUnabridged);
     const ids = unlocked ? ["F1", "F2", "F3", "F4"] : state.filedPins.filter((p) => p !== "PIN-05").map((p) => DATA.pins[p].unlockFragment);
     const hanaNb = DATA.doc4.hanaNotebook[0];
-    root.innerHTML = `
-      <div class="doc-toolbar"><span class="kicker">DOCUMENT IV &middot; ROOM 4E &amp; DUPLEX PORCH</span></div>
-      <h2 class="doc-title">Room 4E &mdash; Notebooks &amp; Sheets</h2>
+    const hanaEntries = isKr ? DATA.kr.doc4.hanaEntries : hanaNb.entries;
+    const isaacNotes = isKr ? DATA.kr.doc4.isaacNotes : DATA.doc4.isaacNotes;
+    const ocrActiveObj = DATA.doc4.ocrTokens.find((o) => o.id === state.activeOcrToken) || DATA.doc4.ocrTokens[2];
+
+    const fragHtml = ids.map((fid) => {
+      if (isKr && DATA.kr.doc4.fragments[fid]) {
+        return `<div class="errata-entry is-recovered">${DATA.kr.doc4.fragments[fid].map((ln) => `<p style="margin:0;"><span class="errata-loc">${ln.loc}</span>${ln.text}</p>`).join("")}</div>`;
+      }
+      return `<div class="errata-entry is-recovered">${DATA.doc4.fragments[fid].lines.map((ln) => `<p style="margin:0;"><span class="errata-loc">${ln.loc}</span>${ln.html}</p>`).join("")}</div>`;
+    }).join("");
+
+    const lockedNotice = inBook
+      ? `<div class="sealed-notice">
+           <p style="margin:0 0 0.85rem;">${t(
+             `In the interactive scrollytelling edition, Room 4E is sealed until 4 of 5 errata are filed (currently ${state.filedPins.length}/4). Since you are reading in Pure Book Mode, you can unseal and read Part IV unabridged right now.`,
+             `인터랙티브 스크롤리텔링에서는 정오표 4건을 제출해야 4E호가 열립니다(현재 ${state.filedPins.length}/4). 지금 순수 단행본 모드이므로 아래 버튼을 눌러 제4부 전문을 바로 펼쳐 읽을 수 있습니다.`
+           )}</p>
+           <button type="button" class="btn-primary" data-role="btn-book-unabridged">${t("Read Unabridged Part IV (Book Mode)", "제4부 전문 펼쳐 읽기 (단행본 모드)")}</button>
+         </div>`
+      : `<div class="sealed-notice">${t(`Room 4E locked (${state.filedPins.length}/4 errata filed). Switch to Full Book mode or file 4 errata to unseal.`, `4E호 봉인 중 (정오표 ${state.filedPins.length}/4건 제출). 단행본 통독 탭에서 전문을 펼치거나 정오표 4건을 제출하세요.`)}</div>`;
+
+    const sheet10Html = unlocked ? `
+      <section class="sheet10-frame" style="margin-top:1.8rem;">
+        <div class="sheet10-head">
+          <span>${t("ROOM 4E · SHEET 10 (UNSEALED BEDSIDE TABLE)", "4E호 · 시트 10 (침대 옆 탁자 발견)")}</span>
+          <div class="sheet10-actions">
+            <button type="button" class="btn-ghost" data-role="btn-book-ocr" aria-pressed="${state.sheet10OcrOn}">${t("OCR Forensics", "필압 OCR 검사")}: ${state.sheet10OcrOn ? t("On", "켜짐") : t("Off", "꺼짐")}</button>
+          </div>
+        </div>
+        <p style="margin:0 0 0.9rem; font-size:0.95rem; color:#2b2824;">${isKr ? DATA.kr.doc4.sheet10Lead : DATA.doc4.sheet10Lead}</p>
+        <div class="pencil-svg-wrap" style="cursor:default;">
+          <svg viewBox="0 0 520 96" width="100%" style="max-width:460px;" role="img" aria-label="She can [not] choose.">
+            <text x="48" y="60" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="38" fill="#23201c">She</text>
+            <text x="136" y="60" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="38" fill="#23201c">can</text>
+            <text x="228" y="60" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="38" fill="#23201c">not</text>
+            <path d="M 218 49 Q 254 44 292 48" fill="none" stroke="#1e1b18" stroke-width="3.4" stroke-linecap="round" opacity="0.92" />
+            <path d="M 222 54 Q 258 51 288 53" fill="none" stroke="#8f2018" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+            <text x="314" y="60" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="38" fill="#23201c">choose.</text>
+          </svg>
+        </div>
+        ${state.sheet10OcrOn ? `
+          <div class="ocr-grid">
+            ${DATA.doc4.ocrTokens.map((tk) => `<button type="button" class="ocr-cell ${tk.flagged ? "is-flagged" : ""} ${state.activeOcrToken === tk.id ? "is-active-tok" : ""}" data-book-ocr-tok="${tk.id}"><span class="ocr-tok">${tk.word}</span><span class="ocr-conf">${tk.conf}</span></button>`).join("")}
+          </div>
+          <p class="ocr-forensic-note">${escapeHtml(ocrNoteText(ocrActiveObj))}</p>
+        ` : ""}
+      </section>
+      <p style="margin-top:1.5rem; font-style:italic; color:var(--ink-muted);">${t(
+        "Pale blue dawn over a Montreal duplex porch. Fresh snow holds two sets of footprints down the steps. Behind the screen door, amber kitchen light glows through the curtain—a kettle whistling softly on the stove. On the railing outside sits a folded cotton card marked only: 참집.",
+        "창백한 푸른 새벽빛이 몬트리올 듀플렉스 현관 위로 번진다. 밤새 내린 눈 위에는 계단을 내려간 두 사람의 발자국이 나란히 찍혀 있다. 방충문 너머 커튼 사이로 주황빛 부엌 불이 새어 나오고, 난로 위 주전자가 나지막이 김을 뿜는다. 바깥 난간 위에는 단 두 글자만 적힌 면지 카드 한 장이 놓여 있다: 참집."
+      )}</p>
+    ` : "";
+
+    return `
+      ${inBook ? "" : `<div class="doc-toolbar"><span class="kicker">${t("DOCUMENT IV · ROOM 4E & DUPLEX PORCH", "문서 IV · 4E호 노트와 듀플렉스 현관")}</span></div><h2 class="doc-title">${t("Room 4E — Notebooks & Sheets", "4E호 — 두 권의 노트와 시트")}</h2>`}
       <article class="doc-prose">
-        ${ids.length ? ids.map((fid) => `<div class="errata-entry is-recovered">${DATA.doc4.fragments[fid].lines.map((ln) => `<p style="margin:0;"><span class="errata-loc">${ln.loc}</span>${ln.html}</p>`).join("")}</div>`).join("") : `<div class="sealed-notice">Room 4E locked (0/4 errata).</div>`}
-        ${unlocked ? DATA.doc4.isaacNotes.map((p) => `<p>${p}</p>`).join("") : ""}
-        ${unlocked ? `<section class="hana-notebook-card"><p class="hana-nb-head">${hanaNb.tag}</p>${hanaNb.entries.map((en) => `<div class="hana-entry"><span class="hana-entry-num">${en.num}</span><p>${en.text}</p></div>`).join("")}</section>` : ""}
+        ${fragHtml}
+        ${unlocked ? isaacNotes.map((p) => `<p>${p}</p>`).join("") : lockedNotice}
+        ${unlocked ? `
+          <section class="hana-notebook-card">
+            <p class="hana-nb-head">${t(hanaNb.tag, "하나의 세이지색 노트 · 표제어 없는 뜻풀이 (본인 친필)")}</p>
+            ${hanaEntries.map((en) => `<div class="hana-entry"><span class="hana-entry-num">${en.num}</span><p>${en.text}</p></div>`).join("")}
+          </section>
+        ` : ""}
+        ${sheet10Html}
       </article>
     `;
+  }
+
+  function bindDoc1Events(root) {
+    $('[data-role="btn-heatmap"]', root)?.addEventListener("click", toggleHeatMap);
+  }
+  function bindDoc2Events(root, paneKey) {
+    $('[data-role="btn-ask-fork"]', root)?.addEventListener("click", () => {
+      const pick = VALID_ALIBIS[Math.floor(Math.random() * VALID_ALIBIS.length)];
+      state.activeAlibi = pick; state.alibiDrawCount += 1; if (!state.seenAlibis.includes(pick)) state.seenAlibis.push(pick);
+      saveState(); AUDIO.playRelayTick(); window.ERRATA_WORLD?.pulseRack(pick); refreshBeatCard(8); syncWorldBridge();
+      renderAllFolioPanes({ pane: paneKey, selector: '[data-role="btn-ask-fork"]', preserveScroll: true });
+    });
+    $$("[data-view-alibi]", root).forEach((b) => b.addEventListener("click", () => {
+      state.activeAlibi = b.dataset.viewAlibi; saveState(); AUDIO.playRelayTick(); refreshBeatCard(8);
+      renderAllFolioPanes({ pane: paneKey, selector: `[data-view-alibi="${state.activeAlibi}"]`, preserveScroll: true });
+    }));
+    $$(".lens-token", root).forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation(); openLensPopover(b.dataset.lens, b, paneKey);
+    }));
+  }
+  function bindDoc3Events(root) {
+    $('[data-role="btn-track"]', root)?.addEventListener("click", () => {
+      state.trackChangesOn = !state.trackChangesOn; saveState(); AUDIO.playRelayTick();
+      refreshBeatCard(10); refreshBeatCard(14);
+      renderAllFolioPanes({ pane: "primary", preserveScroll: true });
+    });
+  }
+  function bindDoc4Events(root, paneKey) {
+    $('[data-role="btn-book-unabridged"]', root)?.addEventListener("click", () => {
+      state.bookUnabridged = true; saveState(); AUDIO.playBulkheadOpen();
+      renderAllFolioPanes({ pane: paneKey, preserveScroll: true });
+    });
+    $('[data-role="btn-book-ocr"]', root)?.addEventListener("click", () => {
+      state.sheet10OcrOn = !state.sheet10OcrOn; saveState(); AUDIO.playRelayTick();
+      refreshBeatCard(20);
+      renderAllFolioPanes({ pane: paneKey, preserveScroll: true });
+    });
+    $$("[data-book-ocr-tok]", root).forEach((btn) => btn.addEventListener("click", () => {
+      state.activeOcrToken = btn.dataset.bookOcrTok; saveState(); AUDIO.playRelayTick();
+      refreshBeatCard(20);
+      renderAllFolioPanes({ pane: paneKey, preserveScroll: true });
+    }));
+  }
+
+  function renderFullDoc1(root) {
+    root.innerHTML = buildDoc1InnerHtml(false);
+    bindDoc1Events(root);
+  }
+  function renderFullDoc2(root, paneKey) {
+    root.innerHTML = buildDoc2InnerHtml();
+    bindDoc2Events(root, paneKey);
+  }
+  function renderFullDoc3(root) {
+    root.innerHTML = buildDoc3InnerHtml();
+    bindDoc3Events(root);
+  }
+  function renderFullDoc4(root, paneKey = "primary") {
+    root.innerHTML = buildDoc4InnerHtml(false);
+    bindDoc4Events(root, paneKey);
+  }
+
+  function printPureBook() {
+    const sheet = $(".pure-book-sheet", primaryStageEl);
+    if (!sheet) return;
+    printMountEl.innerHTML = `<div class="pure-book-sheet">${sheet.innerHTML}</div>`;
+    document.body.classList.add("printing-book");
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("printing-book");
+      printMountEl.innerHTML = "";
+    }, { once: true });
+    window.print();
+  }
+
+  function renderPureBook(root, paneKey = "primary") {
+    const isKr = state.lang === "kr";
+    const bracketNow = state.disposition ? (state.disposition.bracket || t("[blank]", "[공란]")) : "________";
+    root.innerHTML = `
+      <div class="pure-book-sheet">
+        <header class="book-half-title">
+          <span class="kicker">${t("MONTREAL · DECEMBER 2026 · COMPLETE LITERARY EDITION", "몬트리올 · 2026년 12월 · 단행본 전문판")}</span>
+          <h1>${t("Errata for a Living Man", "살아있는 자의 정오표")}</h1>
+          <p class="book-half-sub">${isKr
+            ? `1쪽 2행 &mdash; &ldquo;[사망 | 실종]&rdquo;을(를) <strong>${escapeHtml(bracketNow)}</strong>(으)로 고친다`
+            : `p. 1, l. 2 &mdash; For &ldquo;[died | disappeared],&rdquo; read <strong>${escapeHtml(bracketNow)}</strong>`
+          }</p>
+          <nav class="book-toc" aria-label="${t("Table of Contents", "목차")}">
+            <button type="button" class="book-toc-btn" data-book-jump="#book-part-1">${t("I · The Man With Four Nines", "제1부 · 포 나인스의 사나이")}</button>
+            <button type="button" class="book-toc-btn" data-book-jump="#book-part-2">${t("II · K-0.9999 Street Kiosk", "제2부 · 거리 단말기 K-0.9999")}</button>
+            <button type="button" class="book-toc-btn" data-book-jump="#book-part-3">${t("III · Audit 19-B (Draft 7)", "제3부 · 감사 보고서 19-B")}</button>
+            <button type="button" class="book-toc-btn" data-book-jump="#book-part-4">${t("IV · Room 4E & Porch", "제4부 · 4E호와 아침 현관")}</button>
+            <button type="button" class="book-toc-btn" data-role="btn-print-book">${t("Print / PDF", "인쇄 · PDF")}</button>
+          </nav>
+        </header>
+
+        <section class="book-notice-pair" aria-label="${t("Opening Notices", "서두 공고")}">
+          <div class="book-notice-box">
+            <p class="book-notice-head">${t("SPVM · NOV 18, 2026 · FILE 26-1118-041", "몬트리올 경찰(SPVM) · 2026년 11월 18일 · 26-1118-041")}</p>
+            <p style="margin:0;">${t(
+              "Woman, 59, missing since the night of November 16 from Résidence Saint-Viateur (Plateau). Grey wool coat, no winter gloves. May be disoriented. May not answer to her name.",
+              "59세 여성, 11월 16일 밤 플라토 생비아퇴르 요양원에서 실종. 회색 울 코트 착용, 겨울 장갑 없음. 방향 감각을 잃었을 수 있음. 이름을 불러도 대답하지 않을 수 있음."
+            )}</p>
+          </div>
+          <div class="book-notice-box is-slias">
+            <p class="book-notice-head">${t("SLIAS COMPLIANCE · DEC 9, 2026 · CASE 19-B", "SLIAS 감사실 · 2026년 12월 9일 · 파일 19-B")}</p>
+            <p style="margin:0;">${t(
+              "Second signature required (Reviewer SLIAS-REV-02). On countersignature, Desmond Achterberg’s held notice will be released and File 19-B closed.",
+              "제2서명 필요 (감사관 SLIAS-REV-02). 부서(副署) 즉시 데스몬드 아흐터베르크의 보류 부고가 발행되고 파일 19-B가 종결됩니다."
+            )}</p>
+          </div>
+        </section>
+
+        <section id="book-part-1" class="book-chapter-break" style="margin-top:1.4rem;">
+          <p class="book-chapter-kicker">${t("PART I · DOCUMENT I", "제1부 · 문서 I")}</p>
+          <h2 class="book-chapter-title">${t("The Man With Four Nines", "포 나인스의 사나이")}</h2>
+          <p class="book-chapter-meta">${t("Desmond Achterberg · Advance Obituary (Hold for Confirmation) · Dec 2, 2026", "데스몬드 아흐터베르크 · 보류 부고 초고 · 2026년 12월 2일")}</p>
+          ${buildDoc1InnerHtml(true)}
+        </section>
+
+        <section id="book-part-2" class="book-chapter-break">
+          <p class="book-chapter-kicker">${t("PART II · DOCUMENT II", "제2부 · 문서 II")}</p>
+          <h2 class="book-chapter-title">${t("K-0.9999 · Rue Saint-Laurent Street Kiosk", "K-0.9999 · 영하 9°C 생로랑 거리 단말기")}</h2>
+          <p class="book-chapter-meta">${t("Public Archive Terminal · Unsigned Adapter v4.2 · Click highlighted tokens to inspect suppressed probabilities", "공개 아카이브 단말기 · 미서명 어댑터 v4.2 · 파란 토큰을 눌러 억눌린 확률 분포를 확인할 수 있습니다")}</p>
+          ${buildDoc2InnerHtml()}
+        </section>
+
+        <section id="book-part-3" class="book-chapter-break">
+          <p class="book-chapter-kicker">${t("PART III · DOCUMENT III", "제3부 · 문서 III")}</p>
+          <h2 class="book-chapter-title">${t("Audit 19-B (Draft 7) & Field Exhibits", "감사 보고서 19-B (7차 초고) 및 현장 증빙")}</h2>
+          <p class="book-chapter-meta">${t("Dr. Mina Seo · Forensic Logit Review & Résidence Saint-Viateur Interviews · Dec 6–9, 2026", "미나 서 박사 · 의미 엔트로피 감사 및 생비아퇴르 요양원 면담 · 2026년 12월 6일~9일")}</p>
+          ${buildDoc3InnerHtml()}
+        </section>
+
+        <section id="book-part-4" class="book-chapter-break">
+          <p class="book-chapter-kicker">${t("PART IV · DOCUMENT IV", "제4부 · 문서 IV")}</p>
+          <h2 class="book-chapter-title">${t("Room 4E — Definitions Without Headwords", "4E호 — 표제어 없는 뜻풀이")}</h2>
+          <p class="book-chapter-meta">${t("Unmatched Notebooks on the Sill · Sheet 10 · Pale Montreal Winter Dawn", "창턱 위의 두 권의 노트 · 시트 10 · 창백한 몬트리올의 겨울 아침")}</p>
+          ${buildDoc4InnerHtml(true)}
+        </section>
+
+        <footer class="book-colophon-end">
+          <p style="margin:0 0 0.85rem;">${t(
+            "Errata for a Living Man · Saint-Laurent Institute for Applied Statistics · Montreal, December 2026",
+            "《살아있는 자의 정오표》 · 생로랑 응용통계연구소(SLIAS) · 몬트리올, 2026년 12월"
+          )}</p>
+          <div class="book-colophon-actions" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem;">
+            <button type="button" class="btn-ghost" data-role="btn-print-book-foot">${t("Print / Save Book (PDF)", "단행본 인쇄 · PDF 저장")}</button>
+            <button type="button" class="btn-ghost" data-role="btn-book-lang-foot">${isKr ? "Read in English (EN)" : "한국어로 전문 읽기 (한)"}</button>
+            <button type="button" class="btn-primary" data-role="btn-book-return">${t("Return to Montreal Scrollytelling", "몬트리올 인터랙티브 화면으로")}</button>
+          </div>
+        </footer>
+      </div>
+    `;
+
+    bindDoc1Events(root);
+    bindDoc2Events(root, paneKey);
+    bindDoc3Events(root);
+    bindDoc4Events(root, paneKey);
+    $$("[data-book-jump]", root).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = $(btn.dataset.bookJump, root);
+        if (target) target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+      });
+    });
+    $('[data-role="btn-print-book"]', root)?.addEventListener("click", printPureBook);
+    $('[data-role="btn-print-book-foot"]', root)?.addEventListener("click", printPureBook);
+    $('[data-role="btn-book-lang-foot"]', root)?.addEventListener("click", () => { $("#btn-folio-lang")?.click(); });
+    $('[data-role="btn-book-return"]', root)?.addEventListener("click", closeFolio);
   }
 
   /* ---- Probability Lens Popover ---- */
@@ -1881,7 +2308,8 @@
     anchorEl.setAttribute("aria-expanded", "true");
     AUDIO.playRelayTick();
     $("#lens-popover-title").textContent = lens.title;
-    $("#lens-popover-sub").textContent = lens.context;
+    const krLensNote = state.lang === "kr" && DATA.kr?.doc2?.lensNotes?.[lensId] ? DATA.kr.doc2.lensNotes[lensId] : null;
+    $("#lens-popover-sub").textContent = krLensNote ? `${lens.context} — ${krLensNote}` : lens.context;
     const curKey = state.lensChoices[lensId] || lens.defaultKey;
     const listEl = $("#lens-token-list");
     listEl.innerHTML = lens.options.map((o) => {
@@ -1889,7 +2317,10 @@
       const pct = Math.max(2, Math.min(100, o.p * 100));
       return `<li role="none"><button type="button" class="lens-option ${act ? "is-active" : ""}" role="option" aria-selected="${act}" data-opt="${o.key}"><span class="lens-opt-word">${escapeHtml(o.token)}</span><span class="lens-opt-nums">p = ${o.p.toFixed(4)} &middot; ln p = ${o.lnp.toFixed(4)}</span><span class="lens-bar-track"><span class="lens-bar-fill" style="width:${pct}%"></span></span></button></li>`;
     }).join("");
-    $("#lens-meta").textContent = `Top-k sum = ${lens.sumShown} (≤ 1.0000) · Residual tail = ${lens.residual}`;
+    $("#lens-meta").textContent = t(
+      `Top-k sum = ${lens.sumShown} (≤ 1.0000) · Residual tail = ${lens.residual}`,
+      `상위 후보 확률 합 = ${lens.sumShown} (≤ 1.0000) · 잔여 꼬리 확률 = ${lens.residual}`
+    );
     lensPopoverEl.hidden = false;
     const r = anchorEl.getBoundingClientRect(), pr = lensPopoverEl.getBoundingClientRect();
     let top = r.bottom + 8; if (top + pr.height > window.innerHeight - 16) top = Math.max(56, r.top - pr.height - 8);
@@ -1905,8 +2336,9 @@
         saveState(); AUDIO.playRelayTick();
         window.ERRATA_WORLD?.pulseLens?.(isAlt);
         closeLensPopover(false);
-        if (lastLensHostKind === "book") { renderChrome(); refreshBeatCard(9); syncWorldBridge(); }
-        else renderAllFolioPanes({ pane: lastLensHostKind, selector: lastLensTriggerSelector });
+        refreshBeatCard(9);
+        if (lastLensHostKind === "book") { renderChrome(); syncWorldBridge(); }
+        else renderAllFolioPanes({ pane: lastLensHostKind, selector: lastLensTriggerSelector, preserveScroll: true });
       });
       b.addEventListener("keydown", (e) => {
         if (e.key === "ArrowDown") { e.preventDefault(); btns[(i + 1) % btns.length].focus(); }
@@ -1928,7 +2360,7 @@
   /* ---- 3D Modal Card, Drawer, Menu, Printable/SVG Slip ---- */
   function openIndexCardModal() {
     cardFlipped = false; card3dInner.classList.remove("is-flipped"); card3dInner.style.transform = "";
-    btnFlipCard.textContent = "Flip Card Over"; btnFlipCard.setAttribute("aria-pressed", "false");
+    btnFlipCard.textContent = t("Flip Card Over", "카드 뒤집기"); btnFlipCard.setAttribute("aria-pressed", "false");
     AUDIO.playPaperTurn(); cardModal.showModal(); syncWorldBridge();
   }
   function openErrataDrawer() {
@@ -1953,11 +2385,11 @@
     const hanaInJust = mentionsHana(disp.justification);
     const stampHtml = `<span class="not-filed-stamp">NOT FILED &middot; SUBJECT UNDER CAPACITY REVIEW</span>`;
     const bracketStr = disp.bracket ? `&ldquo;${escapeHtml(disp.bracket)}&rdquo;` : `<em>[left blank]</em>`;
-    const lines = [`<li><strong>p. 1, l. 2</strong> &mdash; For <em>&ldquo;[died | disappeared],&rdquo;</em> read <strong>${bracketStr}</strong>${hanaInBracket ? stampHtml : ""}</li>`];
-    state.filedPins.forEach((pid) => { const p = DATA.pins[pid]; lines.push(`<li><strong>${p.erratumLoc}</strong> &mdash; ${p.erratumText}</li>`); });
+    const lines = [`<li><strong>${t("p. 1, l. 2", "1쪽 2행")}</strong> &mdash; ${t(`For <em>&ldquo;[died | disappeared],&rdquo;</em> read <strong>${bracketStr}</strong>`, `<em>&ldquo;[사망 | 실종]&rdquo;</em>을(를) <strong>${bracketStr}</strong>(으)로 고친다`)}${hanaInBracket ? stampHtml : ""}</li>`];
+    state.filedPins.forEach((pid) => { lines.push(`<li><strong>${escapeHtml(pinLoc(pid))}</strong> &mdash; ${escapeHtml(pinText(pid))}</li>`); });
     if (disp.optionalErratum) lines.push(`<li>${escapeHtml(disp.optionalErratum.trim())}${hanaInOpt ? stampHtml : ""}</li>`);
-    const tag = state.overrideUnlocked && state.filedPins.length < 4 ? "Review mode: Override" : `Errata verified: ${state.filedPins.length} of 5`;
-    return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">ERRATA FOR A LIVING MAN</p><h3>Personal Errata Slip</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />${DATA.meta.spvmFile}<br />Reviewer: ${DATA.meta.reviewerId}<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>Recorded Attribution:</strong> ${end.label}<br />${disp.justification ? `<strong>Note:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;${hanaInJust ? ` ${stampHtml}` : ""}<br />` : ""}<em>Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics &middot; Montreal.</em></div>`;
+    const tag = state.overrideUnlocked && state.filedPins.length < 4 ? t("Review mode: Override", "심사위원 패스 모드") : t(`Errata verified: ${state.filedPins.length} of 5`, `검증된 정오표: ${state.filedPins.length} / 5`);
+    return `<div class="printable-slip-head"><div><p class="kicker" style="color:#4b4842;">${t("ERRATA FOR A LIVING MAN", "살아있는 자의 정오표")}</p><h3>${t("Personal Errata Slip", "개인 정오표 슬립")}</h3></div><div class="printable-slip-meta">Case ${DATA.meta.caseId}<br />${DATA.meta.spvmFile}<br />Reviewer: ${DATA.meta.reviewerId}<br />${tag}</div></div><ol>${lines.join("")}</ol><div class="printable-slip-foot"><strong>${t("Recorded Attribution", "기록된 작성 주체")}:</strong> ${end.label}<br />${disp.justification ? `<strong>${t("Note", "비고")}:</strong> &ldquo;${escapeHtml(disp.justification)}&rdquo;${hanaInJust ? ` ${stampHtml}` : ""}<br />` : ""}<em>${t("Fold flush against the gutter. Saint-Laurent Institute for Applied Statistics · Montreal.", "제본 여백에 맞추어 접으십시오. 생로랑 응용통계연구소(SLIAS) · 몬트리올.")}</em></div>`;
   }
 
   function buildSlipSvg(disp) {
@@ -2048,15 +2480,31 @@
   function bindAll() {
     $("#btn-break-seal-sound").addEventListener("click", () => { state.soundOn = true; AUDIO.setEnabled(true); AUDIO.playSealTear(); renderChrome(); dismissCover(false); });
     $("#btn-break-seal-silent").addEventListener("click", () => { state.soundOn = false; AUDIO.setEnabled(false); renderChrome(); dismissCover(false); });
+    $("#btn-cover-book")?.addEventListener("click", () => {
+      state.soundOn = false; AUDIO.setEnabled(false);
+      dismissCover(true);
+      openFolio("book", { split: false });
+    });
     const toggleLang = () => {
       const y = window.scrollY;
+      const folioScroll = folioOpen ? primaryStageEl.scrollTop : 0;
       state.lang = state.lang === "en" ? "kr" : "en";
       saveState(); AUDIO.playRelayTick();
+      if (openLensId) closeLensPopover(false);
       renderScrollyTrack(); renderChrome(); syncWorldBridge();
+      if (folioOpen) {
+        renderAllFolioPanes();
+        primaryStageEl.scrollTop = folioScroll;
+      }
       window.scrollTo({ top: y, behavior: "auto" });
     };
     $("#btn-lang").addEventListener("click", toggleLang);
     $("#btn-cover-lang").addEventListener("click", toggleLang);
+    $("#btn-folio-lang")?.addEventListener("click", toggleLang);
+    $("#btn-folio-theme")?.addEventListener("click", () => {
+      state.theme = state.theme === "paper" ? "night" : "paper";
+      saveState(); AUDIO.playRelayTick(); renderChrome();
+    });
 
     $("#btn-reopen-cover").addEventListener("click", () => {
       closeFolio(); closeErrataDrawer(false); closeMenu();
@@ -2067,7 +2515,7 @@
     btnToggleSlip.addEventListener("click", () => { closeMenu(); if (drawerOpen) closeErrataDrawer(true); else openErrataDrawer(); });
     $("#btn-close-slip").addEventListener("click", () => closeErrataDrawer(true));
     drawerScrimEl.addEventListener("click", () => closeErrataDrawer(true));
-    $("#btn-open-archive").addEventListener("click", () => { closeMenu(); openFolio(state.activeDoc, { split: false }); });
+    $("#btn-open-archive").addEventListener("click", () => { closeMenu(); openFolio("book", { split: false }); });
     $("#btn-sound").addEventListener("click", () => { state.soundOn = !state.soundOn; saveState(); AUDIO.setEnabled(state.soundOn); if (state.soundOn) AUDIO.playRelayTick(); renderChrome(); });
 
     btnMenu.addEventListener("click", (e) => {
@@ -2103,12 +2551,23 @@
 
     $("#btn-close-folio").addEventListener("click", closeFolio);
     folioBackdropEl.addEventListener("click", (e) => { if (e.target === folioBackdropEl) closeFolio(); });
-    $$(".folio-tab").forEach((tb) => tb.addEventListener("click", () => { state.activeDoc = tb.dataset.fdoc; saveState(); AUDIO.playPaperTurn(); renderChrome(); renderAllFolioPanes(); }));
+    $$(".folio-tab").forEach((tb) => tb.addEventListener("click", () => {
+      state.activeDoc = tb.dataset.fdoc;
+      if (state.activeDoc === "book") state.splitDesk = false;
+      saveState(); AUDIO.playPaperTurn(); renderChrome(); renderAllFolioPanes();
+      primaryStageEl.scrollTop = 0;
+    }));
     $$(".sec-tab").forEach((tb) => tb.addEventListener("click", () => { state.secondaryDoc = tb.dataset.secDoc; saveState(); AUDIO.playPaperTurn(); renderChrome(); renderAllFolioPanes(); }));
     btnFolioSplit.addEventListener("click", () => {
-      if (window.innerWidth < SPLIT_BREAKPOINT) { showMarginNote("50/50 Compare requires desktop width (≥1180px)."); return; }
-      state.splitDesk = !state.splitDesk;
-      if (state.splitDesk && state.secondaryDoc === state.activeDoc) state.secondaryDoc = complementaryDoc(state.activeDoc);
+      if (window.innerWidth < SPLIT_BREAKPOINT) { showMarginNote(t("50/50 Compare requires desktop width (≥1180px).", "50/50 대조는 데스크톱 화면(≥1180px)에서 지원됩니다.")); return; }
+      if (state.activeDoc === "book") {
+        state.activeDoc = "doc1";
+        state.secondaryDoc = "doc2";
+        state.splitDesk = true;
+      } else {
+        state.splitDesk = !state.splitDesk;
+        if (state.splitDesk && state.secondaryDoc === state.activeDoc) state.secondaryDoc = complementaryDoc(state.activeDoc);
+      }
       saveState(); AUDIO.playPaperTurn(); renderChrome(); renderAllFolioPanes();
     });
     $("#btn-close-split").addEventListener("click", () => { state.splitDesk = false; saveState(); renderChrome(); renderAllFolioPanes(); });
@@ -2123,7 +2582,7 @@
     bindPaneClicks(secondaryStageEl);
 
     $$("[data-pin-open]").forEach((b) => b.addEventListener("click", () => openFolio(b.dataset.pinOpen)));
-    $("#btn-banner-split").addEventListener("click", () => openFolio(state.activeDoc, { split: true }));
+    $("#btn-banner-split").addEventListener("click", () => openFolio(state.activeDoc === "book" ? "doc1" : state.activeDoc, { split: true }));
     $("#btn-cancel-pin").addEventListener("click", cancelPendingPin);
     $("#btn-dismiss-toast").addEventListener("click", () => { floatingToastEl.hidden = true; });
     $("#btn-close-lens").addEventListener("click", () => closeLensPopover(true));
@@ -2140,7 +2599,7 @@
     btnFlipCard.addEventListener("click", () => {
       cardFlipped = !cardFlipped; card3dInner.style.transition = ""; card3dInner.style.transform = "";
       card3dInner.classList.toggle("is-flipped", cardFlipped);
-      btnFlipCard.textContent = cardFlipped ? "Show Front (참집)" : "Flip Card Over";
+      btnFlipCard.textContent = cardFlipped ? t("Show Front (참집)", "앞면 보기 (참집)") : t("Flip Card Over", "카드 뒤집기");
       btnFlipCard.setAttribute("aria-pressed", String(cardFlipped));
       AUDIO.playPaperTurn();
     });

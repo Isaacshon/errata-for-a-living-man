@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -35,7 +35,7 @@
             <line x1="6" y1="18" x2="30" y2="18" stroke="#d95845" stroke-width="1.6" />
             <circle cx="18" cy="18" r="2" fill="currentColor" />
           </svg>
-          <span class="brand-title">Errata for a Living Man</span>
+          <span id="brand-title" class="brand-title">Errata for a Living Man</span>
         </button>
         <span class="bar-sep" aria-hidden="true">&middot;</span>
         <span id="cinema-act-tag" class="cinema-act-tag">ACT I</span>
@@ -60,10 +60,10 @@
           <span id="lbl-slip">Errata</span>
           <strong id="pin-counter">0 / 5</strong>
         </button>
-        <button id="btn-open-archive" class="btn-bar" type="button" title="Open full 4-document reference archive & 50/50 compare">
-          Archive
+        <button id="btn-open-archive" class="btn-bar btn-bar-book" type="button" title="Read as a pure text book or compare all 4 documents">
+          Book
         </button>
-        <button id="btn-lang" class="btn-bar" type="button" title="Toggle English / Korean reading mode">
+        <button id="btn-lang" class="btn-bar" type="button" title="Switch all content between English and Korean">
           EN / 한
         </button>
         <button id="btn-sound" class="btn-bar" type="button" aria-pressed="false">
@@ -118,11 +118,11 @@
     <div class="cover-scrim"></div>
     <div class="cover-card">
       <div class="cover-top-row">
-        <p class="cover-kicker">MONTREAL &middot; DECEMBER 2026 &middot; INTERACTIVE FILM-BOOK</p>
+        <p id="cover-kicker" class="cover-kicker">MONTREAL &middot; DECEMBER 2026 &middot; INTERACTIVE SCROLLYTELLING</p>
         <button id="btn-cover-lang" class="btn-cover-lang" type="button">EN / 한</button>
       </div>
-      <h1 class="cover-title">Errata for a Living Man</h1>
-      <p class="cover-bracket-line">
+      <h1 id="cover-title" class="cover-title">Errata for a Living Man</h1>
+      <p id="cover-bracket-line" class="cover-bracket-line">
         p. 1, l. 2 &mdash; For <span class="cover-bracket">[died | disappeared]</span>, read <span class="cover-blank">________</span>
       </p>
 
@@ -145,6 +145,9 @@
         <button id="btn-break-seal-silent" class="btn-cover-ghost" type="button">
           Open Silently
         </button>
+        <button id="btn-cover-book" class="btn-cover-ghost" type="button">
+          Read as Book Only
+        </button>
       </div>
       <p id="cover-footnote" class="cover-footnote">
         11 scenes across four Montreal spaces &middot; Scroll or click objects in the scene &middot; Full Archive available anytime
@@ -158,15 +161,18 @@
   <div id="folio-backdrop" class="folio-backdrop" hidden>
     <div id="folio-shell" class="folio-shell" data-doc="doc1">
       <div class="folio-topbar">
-        <div class="folio-doc-tabs" role="tablist" aria-label="Full Archive Documents">
-          <button class="folio-tab is-active" role="tab" id="ftab-doc1" data-fdoc="doc1" aria-selected="true">I &middot; Notice</button>
+        <div class="folio-doc-tabs" role="tablist" aria-label="Book Reader & Archive Documents">
+          <button class="folio-tab is-active" role="tab" id="ftab-book" data-fdoc="book" aria-selected="true">Full Book</button>
+          <button class="folio-tab" role="tab" id="ftab-doc1" data-fdoc="doc1" aria-selected="false">I &middot; Notice</button>
           <button class="folio-tab" role="tab" id="ftab-doc2" data-fdoc="doc2" aria-selected="false">II &middot; K-0.9999</button>
           <button class="folio-tab" role="tab" id="ftab-doc3" data-fdoc="doc3" aria-selected="false">III &middot; Audit 19-B</button>
           <button class="folio-tab" role="tab" id="ftab-doc4" data-fdoc="doc4" aria-selected="false">IV &middot; Room 4E</button>
         </div>
         <div class="folio-top-actions">
+          <button id="btn-folio-lang" class="btn-ghost" type="button">EN / 한</button>
+          <button id="btn-folio-theme" class="btn-ghost" type="button">Paper</button>
           <button id="btn-folio-split" class="btn-ghost btn-split-toggle" type="button" aria-pressed="false">50/50 Compare</button>
-          <button id="btn-close-folio" class="btn-primary" type="button">Back to Film-Book (<kbd>Esc</kbd>)</button>
+          <button id="btn-close-folio" class="btn-primary" type="button">Return to Montreal (<kbd>Esc</kbd>)</button>
         </div>
       </div>
 

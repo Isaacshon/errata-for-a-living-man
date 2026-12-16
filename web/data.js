@@ -454,8 +454,109 @@ window.ARCHIVE_DATA = {
     <h3>Transparent Human&ndash;AI Attribution Record</h3>
     <p>Because <em>Errata for a Living Man</em> examines who gets to speak for another person inside statistical and archival systems, its production is documented plainly:</p>
     <ul>
-      <li><strong>Human Author / Creative Director:</strong> Directed the story world, protagonist identity (Isaac Kwang-su Doh &amp; Hana Doh), multi-zone Montreal spatial progression, interactive film-book form, and the unglossed Korean sibling coinage (<code>chamjib / 참집</code>).</li>
+      <li><strong>Human Author / Creative Director:</strong> Directed the story world, protagonist identity (Isaac Kwang-su Doh &amp; Hana Doh), multi-zone Montreal spatial progression, interactive scrollytelling form, and the unglossed Korean sibling coinage (<code>chamjib / 참집</code>).</li>
       <li><strong>Multi-Model Literary Orchestration &amp; Engine Verification:</strong> Story architecture, continuity auditing, and prose critique were conducted via cross-model orchestration (Gemini 4 Neon Extra High &times; Claude Opus 5.5 High). All next-token probabilities (<code>&Sigma;p &le; 1.0000</code>), semantic-entropy metrics (Farquhar et al., <em>Nature</em> 2024), and <code>cl100k_base</code> token counts are verified. Visuals run 100% procedurally on the zero-dependency <code>xikhar/pixelcore</code> WebGL2 engine with zero sprite sheets or external bitmaps.</li>
     </ul>
-  `
+  `,
+
+  /* ------------------------------------------------------------------------
+     COMPLETE NATURAL LITERARY KOREAN TRANSLATION PACK (Full Book + UI)
+     ------------------------------------------------------------------------ */
+  kr: {
+    title: "살아있는 자의 정오표",
+    pins: {
+      "PIN-01": { erratumLoc: "12월 2일 부고 · 교수 일정표", erratumText: "“11월 12일 취리히에서 기조연설을 했다”를 “스위스항공 LX87편에 탑승하지 않았으며, 세션 4B는 로랑 데샹 박사가 대독했다”로 고친다." },
+      "PIN-02": { erratumLoc: "2016년 저서 · p. 1 제사", erratumText: "“예외가 곧 오류다”의 원저자 표기를 아이작 K. 도에서 “1999년 설날 부엌에서 하나 도가 남긴 농담”으로 고친다." },
+      "PIN-03": { erratumLoc: "2024년 프로필 · SLIAS 인사 기록", erratumText: "“미혼, 캐나다 내 가족 없음, 비상 연락처: 없음”을 “누나 하나 도(59), 생비아퇴르 요양원 4E호 거주”로 고친다." },
+      "PIN-04": { erratumLoc: "감사 보고서 19-B · 5절 접근 통제", erratumText: "“23:41:19 이후 승인된 편집 기록 없음”을 “02:51:08–03:06:44 mseo 공개키 접속(셸 기록 0바이트)”으로 고친다." },
+      "PIN-05": { erratumLoc: "4E호 시트 8 · 11월 15일", erratumText: "“요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다”를 “2023년 4월 17일 보이스 뱅킹 동의서 SB-2023-0417(4.2조 DCSA-2.4 파생 학습 허용, 1행 아이작 도 서명)”으로 고친다." }
+    },
+    doc1: {
+      title: "포 나인스의 사나이",
+      header: "보류 부고 초고 — 제2서명 대기 중 · 기자: 데스몬드 아흐터베르크 · 2026년 12월 2일 작성",
+      paragraphs: [
+        `내가 아이작 도를 마지막으로 본 날, 회색 울 코트를 입은 여자가 그의 주전자 이름을 떠올리려 애쓰고 있었다. 그녀는 생로랑 통계연구소(SLIAS) 4층 연구실 문턱에 서서 양 팔꿈치를 감싸 쥔 채 말했다. &ldquo;그거. 뜨거운 거.&rdquo; 아이작은 단어를 대신 말해주지 않았다. 주전자에 물을 채워 받침대에 올리고, 딸깍 소리가 날 때까지 말없이 그녀 곁에 서 있었다. 나는 그때까지 그를 아홉 번 인터뷰했지만, 그가 무언가를 기다리는 모습은 처음 보았다. 나중에 그는 그녀가 예전에 함께 일했던 사전편찬자라고 말했고, 나는 그대로 수첩에 적었다.`,
+        `병원과 보험사, 가석방 심사위원회에 잡음 속에서 미래를 읽는 법을 가르친 수리통계학자 아이작 광수 도가 11월 17일경 몬트리올에서 <button type="button" class="unresolved-bracket" data-bracket-info="true">[사망 | 실종]</button>했다. 향년 54세. 연구소는 괄호 안 단어 하나를 골라 이 부고를 마감해 달라고 하지만, 나는 한참째 그 괄호 안에 커서를 둔 채 앉아 있다.`,
+        `그는 그것을 ‘포 나인스(Four Nines)’라 불렀다. 2024년 10월, 북쪽 유리창에 눈이 부딪히던 과열된 4층 연구실에서 그가 말했다. &ldquo;99.99퍼센트. 일 년에 나답지 않게 굴 수 있는 시간은 딱 52분 35초죠.&rdquo; 그는 짝이 다른 머그컵 두 개에 물을 따르고, 입구가 살짝 깨진 파란 컵을 문 쪽으로 밀어 두었다.`,
+        `1972년 서울에서 태어난 도는 1979년 부모와 누나를 따라 몬트리올로 이주했다. 열세 살 때부터 매일 제본 노트에 일상을 적기 시작해 마흔한 해 동안 단 하루도 거르지 않았다. 그 방대한 개인 기록을 학습한 예측 모델이 바로 <code>K-0.9999</code>다.`,
+        `<span class="pinnable" tabindex="0" data-span="doc1-motto" data-label="Doc I: 2016 axiom on noise">&ldquo;예외가 곧 오류다(The exception is the error).&rdquo; 그의 2016년 저서 첫 페이지 제사였다.</span> 내가 그 문장을 읽어주자 그는 손목시계를 내려다보며 말했다. &ldquo;부엌에서 들릴 때보다 인쇄해 놓으니 훨씬 깔끔하군요.&rdquo;`,
+        `오른쪽 상단 서랍 안에는 고무줄로 묶인 무지 면지 색인 카드가 들어 있었다. 맨 위 카드에는 날짜도 뜻풀이도 주소도 없이 2B 흑연 연필로 쓴 한글 두 글자&mdash;<button type="button" class="index-card-trigger" data-open-card="true">참집</button>&mdash;만 적혀 있었다. 무슨 뜻이냐고 묻자, 아이작은 엉덩이로 서랍을 밀어 닫으며 설탕을 넣느냐고 되물었다.`,
+        `<span class="pinnable" tabindex="0" data-span="doc1-zurich" data-label="Doc I: Delivered keynote in Zurich on Nov 12">SLIAS 교수 일정표에 따르면 아이작은 11월 12일 취리히 정규화 심포지엄에서 기조연설을 했다.</span> 하지만 12월 1일 진눈깨비가 가로로 들이치던 생로랑 지하철 계단 앞에서 만난 동료 로랑 데샹 박사는 코웃음을 쳤다. &ldquo;취리히? 데스몬드, 그 사람 비행기조차 안 탔어. 전날 밤 11시에 슬라이드만 메일로 보내고 전화기를 꺼버렸다고. 내가 스위스 강단에 서서 남의 농담을 200명 앞에서 대독했어.&rdquo;`,
+        `나는 2024년 프로필 취재 때 썼던 인사 기록표를 다시 확인했다. <span class="pinnable" tabindex="0" data-span="doc1-nok" data-label="Doc I: Unmarried; no family in Canada">2년 전 그가 직접 검수해 준 문장이 그대로 남아 있었다. &ldquo;미혼, 캐나다 내 가족 없음, 비상 연락처: 없음.&rdquo;</span> 11월 17일 이후 찾아온 혈육은 아무도 없었다.`,
+        `취리히 일정 닷새 뒤인 11월 17일 새벽 <code>00:08:11 EST</code>, 자동 퇴사 시스템이 아이작의 출입증과 서명키를 폐기했다. 지금 영하 9도의 눈보라가 치는 생로랑 거리에는 그의 공개 단말기 <code>K-0.9999</code>가 아직 켜져 있다.`
+      ],
+      minaNote: "여백 메모 · 미나 서(12월 9일): 아흐터베르크 기자는 아이작이 99.99%라고 말한 산술을 믿고 적었지만, 정작 그가 매일 밤 마지막에 무엇을 깎아냈는지는 묻지 않았다."
+    },
+    doc2: {
+      alibis: {
+        A: `“나는 교수 일정표대로 취리히에 있었다. 목요일 오후 강당 4B에서 발표했고, 스위스 경제학자 둘과 커피를 마시며 논쟁했다. 리마트 강변의 안개가 안경에 얼어붙을 때까지 걸었다.”`,
+        B: `“나는 여기 있었다. 12일에 장탈롱 시장에서 배를 샀다. 상인이 ‘2파운드요?’라고 물었고 나는 ‘4파운드, 무른 걸로’라고 했다. 종이봉투가 찢어져 코트 안에 안고 걸어왔다. 별일은 없었다.”`,
+        C: `“나는 H와 참집에 갔다. <strong>She said the word first. I did not ask her twice.</strong> (그녀가 먼저 그 단어를 말했다. 나는 두 번 묻지 않았다.)”`
+      },
+      lensNotes: {
+        "L2-01": "소렐-브람웰 임상 음성 평가 패키지(DCSA-2.4)가 실제로 측정하는 대상이 독감 예보가 아니라 ‘어휘 명명 결손(실어증)’임을 드러내는 분기점.",
+        "L2-02": "‘I [0.9977]’ 뒤에 억눌린 ‘she [0.0003]’를 열면 2016년 저서의 명언이 사실 1999년 설날 떡국을 태우며 누나가 동생을 놀린 농담이었음이 드러난다.",
+        "L2-03": "2B 연필이 남기지 않는 것: ‘모호함’이 아니라 ‘타임스탬프(시각 기록)’.",
+        "L2-04": "1979년 계단 밑 상자가 놓였던 곳: 몬트리올이 아니라 ‘서울’.",
+        "L2-05": "미나 서의 박사 학위 연구가 제공한 것: 단순 ‘확인’이 아니라 41쪽 각주 14에 묻힌 핵심 ‘검증’."
+      }
+    },
+    doc3: {
+      entropyDetails: {
+        knowledge: { label: "지식 (1개 경로)", detail: "모델이 하나의 사실을 확신할 때: 160개 샘플이 단 한 지점으로 수렴한다 (H ≈ 0.04 nats)." },
+        fog: { label: "안개 · 환각 (18개 산란)", detail: "모델이 답을 몰라 지어낼 때: 무지는 사방으로 흩어진다 (18개 군집, H ≈ 2.68 nats)." },
+        fork: { label: "세 갈래 길 · v4.2 (정확히 3개)", detail: "무지는 흩어지지만, 이건 정확히 세 갈래의 직선이다 (취리히 A / 장탈롱 배 B / 참집 C — H = 1.0986 nats, 클러스터 C에 +0.00010 미세 편향)." }
+      },
+      ocrNotes: {
+        tok1: "토큰 1 (“She”, 신뢰도 0.99): 시트 1~9와 동일한 아이작 K. 도의 14° 우경사 2B 흑연 필체.",
+        tok2: "토큰 2 (“can”, 신뢰도 0.98): 1차 필체와 연속된 기준선.",
+        tok3: "토큰 3 (취소선 “not”, 신뢰도 0.51): 1차 필압 대비 +38% 강한 2차 필압과 불규칙한 끝 갈고리. 대조 필적 SB-2023-0417 2행과 일치. 11월 17일 봉인~12월 4일 이관 사이 4E호 단독 출입 기록 1건: M. Seo, 12월 3일 14:12–14:29.",
+        tok4: "토큰 4 (“choose.”, 신뢰도 0.97): 마침표까지 아이작 K. 도의 1차 필체와 일치."
+      }
+    },
+    doc4: {
+      fragments: {
+        F1: [
+          { loc: "시트 2 · 11월 12일", text: "“취리히 기조연설 예정”을 “생비아퇴르 요양원 2호실, 무릎도 안 들어가는 주황색 플라스틱 의자에 앉아 서기가 내 문장을 누나의 진단서로 낭독하는 걸 들었다”로 고친다. 탑승권은 수요일 밤 부엌 쓰레기통에 버렸다." }
+        ],
+        F2: [
+          { loc: "시트 4 · 11월 13일", text: "2016년 저서 1쪽 제사 “예외가 곧 오류다”를 “1999년 설날 떡국 냄비를 태우며 누나가 간장병에 내 논문 서론을 기대어 놓고 나무주걱을 두드리며 나를 놀리던 말”로 고친다." }
+        ],
+        F3: [
+          { loc: "시트 6 · 11월 14일", text: "인사 기록의 “미혼, 캐나다 내 가족 없음”을 “누나 한 명, 4E호”로 고친다. 2023년 4월 비상 연락처를 ‘없음’으로 바꾸고 데스몬드에게 누나를 빼달라고 했다. 연구소 사람들이 누나 말투가 어떤지 묻는 게 싫었을 뿐이다." }
+        ],
+        F4: [
+          { loc: "시트 8 · 11월 15일", text: "“그들이 쓴 누나 목소리는 전부 요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다.”" }
+        ]
+      },
+      isaacNotes: [
+        `<strong>아이작의 남색 노트 (뜻풀이 없는 표제어 · 시트 5~9, 11월 1일~16일)</strong>`,
+        `라디에이터 옆 주황색 플라스틱 의자에서 보낸 열여섯 번의 밤. 11월 1일부터는 야간 일지 작성을 멈췄다. 똑바로 세울 만한 게 남아 있지 않았기 때문이다. 새벽 두 시면 난방 배관이 세 번 쿵쿵 울리고, 누나는 복도 안내 책자 문구에 화가 나서 잠에서 깬다. “식당을 ‘공용 공간(commons)’이라고 적어 놨어.” 화요일, 성에 낀 유리창을 노려보며 누나가 말했다. “광수야, 커먼즈엔 거위가 사는 거야. 여긴 젤리나 주면서.”`,
+        `11월 12일 역량 심사에서 검사관은 10월 22일 녹음 12초를 틀었다. 회색 소형 스피커에서 누나 목소리가 흘러나왔다. <em>“그거. 뜨거운 거.”</em> 이어 서기가 채점표를 읽었고, 3쪽 맨 아래 6포인트 활자로 내 논문의 각주가 찍혀 있었다. 누나가 내 소매에 몸을 기울여 속삭였다. “저 젊은이한테, 나 아직 ‘참을 수 없다(insufferable)’는 단어 뜻은 안다고 전해.” 나는 심사위가 흥분 상태로 기록할까 봐 조용히 하라고 막았다. 누나는 소매를 빼고 이틀 동안 나를 쳐다보지 않았다.`,
+        `16일 월요일 해 질 녘, 장탈롱 시장에서 배 한 봉지를 다시 사 들고 돌아왔다. 야간 간병인은 화요일 아침 여덟 시부터 동관 새 자석 잠금장치가 작동한다고 했다. 누나가 회색 울 코트를 걸쳐 입는 동안 나는 책상에 앉아 어디로 가느냐고 묻길 기다렸다. 누나는 코트 깃을 목 끝까지 여미고 코르크 보드에서 면지 카드 한 장을 떼어 든 채 문 앞에 섰다. <span class="pinnable" tabindex="0" data-span="doc4-sheet8" data-label="Sheet 8: Everything they used of hers, they took from the residence. Not from me.">그들이 쓴 누나 목소리는 전부 요양원 입소 녹음에서 가져간 것이다. 내가 준 게 아니다.</span>`,
+        `거리로 내려가기 전, 침대 모서리에 앉아 3분간 휴대전화를 열었다. 41년 버릇은 참 어리석다. 떠나는 순간까지도 하루를 비워 둘 수 없어 엄지가 저절로 야간 기록을 열었다. 우리가 어느 밤 속에 있는지 나조차 몰랐기에 밤의 버전을 셋 적어 두었다. 그러곤 전화기를 싱크대 유리컵 밑에 엎어 두고 비상 계단으로 내려갔다.`
+      ],
+      hanaEntries: [
+        { num: "기록 14", text: "물이 성질 급해지면 비명을 지르는 스위치 달린 깡통. 이 층 직원들은 환영 안내서에 그걸 ‘음료 가열 유닛’이라 적어 놨다. 나는 그게 뭘 하는 물건인지 안다. 헷갈리는 게 아니라, 명사가 점심 먹고 돌아오길 기다리는 중일 뿐이다." },
+        { num: "기록 19", text: "노려보기만 해도 멍이 드는 루즈몽산 삐뚤어진 초록 열매. 줄무늬 천막 아래 상인은 아직도 비 오는 날 값을 두고 실랑이를 벌인다. 광수한테 2파운드 말고 4파운드 사 오라고 해. 창문 깨뜨릴 것처럼 딱딱한 거 말고." },
+        { num: "기록 23", text: "41년 동안 자기 맥박을 반듯하게 다림질하면서도 12월에 목도리를 까먹는 남자. 1999년 탄 떡국 앞에서 내 농담을 모세 석판처럼 받아 적더니, 지금 주황 의자에 구두 끈도 안 풀고 잠들어 있다. 의사 앞에서 내 대신 또 정중하게 대답하면 서류 가방에 식은 차를 부어 버릴 거다." },
+        { num: "기록 27 (마지막 · 11월 16일)", text: "4월까지 라디에이터가 쿵쿵 울리고, 뒤쪽 나무 계단이 일곱 시 전이면 파랗게 얼어붙고, 아무도 우리에게 프랑스어로 말하라고 시키지 않던 곳. 회색 코트 챙겨. 두 번 묻지 마." }
+      ],
+      sheet10Lead: `봉인 해제된 4E호 침대 옆 탁자에서 발견된 열 번째 종이 — 아이작 도의 단정한 14° 2B 흑연 필체로 적힌 네 단어 중 세 번째 단어 위에, 더 무겁고 불규칙한 취소선 하나가 그어져 있다:`
+    },
+    colophonHtml: `
+      <h3>인터랙티브 시네마-북 &amp; 단행본 모드 안내</h3>
+      <ul>
+        <li><strong>풀스크린 몬트리올 스크롤리텔링 (<code>pixelcore</code> WebGL2):</strong> 마우스 휠을 내리며 겨울 몬트리올 4개 구역(SLIAS 4층 연구실 → 영하 9°C 생로랑 거리 → 생비아퇴르 요양원 → 4E호와 눈 쌓인 듀플렉스 현관)을 연속 패닝으로 걸어갑니다. 화면 속 빛나는 사물과 말풍선을 직접 클릭해 상호작용할 수 있습니다.</li>
+        <li><strong>책으로 보기 (단행본 통독 &amp; 50/50 대조):</strong> 상단 <strong>책으로 보기</strong> 버튼을 누르면 픽셀 무대 없이 오직 문학 단행본처럼 처음부터 끝까지 매끄럽게 읽거나, 4개 문서를 나란히 놓고 50/50 대조·인쇄할 수 있습니다.</li>
+        <li><strong>완전 한·영 전환:</strong> 상단 <strong>EN / 한</strong> 버튼 하나로 모든 장면·말풍선·단행본 원고·정오표 슬립·확률 렌즈까지 즉시 전환됩니다.</li>
+      </ul>
+      <h3>인간–AI 협업 투명성 기록</h3>
+      <p>《살아있는 자의 정오표(Errata for a Living Man)》는 통계와 아카이브 속에서 누가 타인을 대신해 말할 자격을 갖는가를 묻는 작품이므로, 제작 과정을 투명하게 밝힙니다.</p>
+      <ul>
+        <li><strong>인간 작가 / 크리에이티브 디렉터:</strong> 세계관, 인물 정체성(아이작 광수 도 &amp; 하나 도), 4구역 몬트리올 공간 연출, 인터랙티브 스크롤리텔링·단행본 형식, 번역하지 않는 남매의 조어(<code>참집 / chamjib</code>) 총괄 디렉팅.</li>
+        <li><strong>멀티모델 문학 오케스트레이션 및 엔진 검증:</strong> Gemini 4 Neon Extra High × Claude Opus 5.5 High 교차검증으로 서사 구조·개연성·문체를 다듬었고, 모든 토큰 확률(<code>&Sigma;p &le; 1.0000</code>), 의미 엔트로피 수치, <code>cl100k_base</code> 13토큰 계산을 실측 검증했습니다. 비주얼은 스프라이트 시트나 외부 비트맵 없이 제로-디펜던시 <code>xikhar/pixelcore</code> WebGL2 절차적 엔진으로 100% 렌더링됩니다.</li>
+      </ul>
+    `
+  }
 };
